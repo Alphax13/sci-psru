@@ -25,7 +25,9 @@ const postSchema = z.object({
   observedTimeLabel: z.string().nullable(),
   image: z
     .object({
-      url: z.string().regex(/^\/images\/facebook\/[a-f0-9]{20}\.webp$/),
+      url: z
+        .string()
+        .regex(/^\/(?:images\/facebook|facebook\/image)\/[a-f0-9]{20}\.webp$/),
       alt: z.string(),
       width: z.number().int().positive(),
       height: z.number().int().positive(),
@@ -35,7 +37,7 @@ const postSchema = z.object({
 const snapshotSchema = z.object({
   checkedAt: z.iso.datetime(),
   source: z.literal(facebookPageUrl),
-  method: z.literal("public-plugin-preview"),
+  method: z.enum(["public-plugin-preview", "graph-api"]),
   items: z.array(postSchema).max(10),
 });
 export type FacebookPost = z.infer<typeof postSchema>;
@@ -54,7 +56,12 @@ export function getFacebookPosts(): ContentResult<FacebookPost> {
     return unavailable;
   const result = snapshotSchema.safeParse({
     ...mapping("meta").facebook,
-    items: values("facebook"),
+    items: values("facebook")
+      .filter((p) => !p.hidden && !p.inactive)
+      .sort((a, b) =>
+        String(b.publishedAt ?? "").localeCompare(String(a.publishedAt ?? "")),
+      )
+      .slice(0, 5),
   });
   if (
     !result.success ||
@@ -67,6 +74,8 @@ export function getFacebookPosts(): ContentResult<FacebookPost> {
     items: result.data.items,
     source: facebookPageUrl,
     checkedAt: result.data.checkedAt,
-    message: "สำเนาโพสต์จากเพจ Facebook ของคณะ ณ วันที่ตรวจสอบ ไม่ใช่ข้อมูลสด",
+    message: result.data.items.length
+      ? "สำเนาโพสต์จากเพจ Facebook ของคณะ ณ วันที่ตรวจสอบ ไม่ใช่ข้อมูลสด"
+      : "ยังไม่มีโพสต์ที่เปิดให้แสดง",
   };
 }

@@ -7,6 +7,7 @@ import { authorized, signIn, signOut } from "@/lib/cms/auth";
 import { transaction } from "@/lib/cms/db";
 import { sectionKey, sections } from "@/lib/cms/sections";
 import { sanitizeFacultyContent } from "@/lib/validation/faculty-content";
+import { syncFacebook } from "@/lib/integrations/facebook-sync";
 
 const field = (data: FormData, key: string) =>
   String(data.get(key) ?? "").trim();
@@ -23,11 +24,34 @@ export async function logout() {
 async function guard() {
   if (!(await authorized())) redirect("/admin");
 }
+export async function refreshFacebook() {
+  await guard();
+  await syncFacebook(true);
+  revalidatePath("/");
+  redirect("/admin?section=facebook");
+}
+export async function toggleFacebook(data: FormData) {
+  await guard();
+  const code = field(data, "code");
+  const hidden = field(data, "hide") === "1";
+  transaction((sql) => {
+    const result = sql
+      .prepare(
+        "UPDATE content SET payload=json_set(payload,'$.hidden',json(?)),revision=revision+1 WHERE section='facebook' AND code=?",
+      )
+      .run(JSON.stringify(hidden), code);
+    if (result.changes)
+      sql
+        .prepare("INSERT INTO audit(action,target) VALUES(?,?)")
+        .run(hidden ? "hide" : "show", "facebook/" + code);
+  });
+  finish("facebook");
+}
 function finish(section: string): never {
   revalidatePath("/", "layout");
   redirect("/admin?section=" + section + "&saved=1");
 }
-async function processPhoto(file: FormDataEntryValue | null) {
+async function processPhoto(file: FormDataEntryValue | null, portrait = false) {
   if (!file || typeof file === "string" || !file.size) return null;
   if (file.size > 4000000) throw Error();
   const input = sharp(Buffer.from(await file.arrayBuffer()), {
@@ -38,7 +62,10 @@ async function processPhoto(file: FormDataEntryValue | null) {
     throw Error();
   return input
     .rotate()
-    .resize(1600, 1600, { fit: "inside", withoutEnlargement: true })
+    .resize(portrait ? 720 : 1600, portrait ? 960 : 1600, {
+      fit: "inside",
+      withoutEnlargement: true,
+    })
     .webp({ quality: 84 })
     .toBuffer();
 }
@@ -135,6 +162,10 @@ export async function saveRecord(data: FormData) {
   if (!section) redirect("/admin");
   const code = field(data, "code");
   try {
+    const portrait =
+      section === "people"
+        ? await processPhoto(data.get("portrait"), true)
+        : null;
     transaction((sql) => {
       const row = sql
         .prepare(
@@ -143,6 +174,21 @@ export async function saveRecord(data: FormData) {
         .get(section, code, Number(field(data, "revision")));
       if (!row) throw Error();
       const updated = JSON.parse(String(row.payload));
+      if (section === "facebook") updated.customTitle = true;
+      if (section === "people") {
+        if (portrait) {
+          const version = Number(field(data, "revision")) + 1;
+          sql
+            .prepare(
+              "INSERT INTO portraits(code,version,image) VALUES(?,?,?) ON CONFLICT(code) DO UPDATE SET version=excluded.version,image=excluded.image",
+            )
+            .run(code, version, portrait);
+          updated.image = "/personnel/photo/" + code + "/" + version;
+        } else if (data.has("removePortrait")) {
+          sql.prepare("DELETE FROM portraits WHERE code=?").run(code);
+          updated.image = null;
+        }
+      }
       for (const key of sections[section].fields) {
         const value = field(data, key);
         switch (key) {

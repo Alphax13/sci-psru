@@ -193,6 +193,7 @@ export function PersonnelDirectory({
                       {person.image ? (
                         <Image
                           src={person.image}
+                          unoptimized={person.image.startsWith("/personnel/photo/")}
                           alt={`ภาพ${person.name}`}
                           width={360}
                           height={480}

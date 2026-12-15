@@ -42,7 +42,9 @@ const schema = z.object({
                 .nullable(),
               image: z
                 .string()
-                .regex(/^\/images\/personnel\/[a-f0-9]{20}\.webp$/)
+                .regex(
+                  /^(?:\/images\/personnel\/[a-f0-9]{20}\.webp|\/personnel\/photo\/(?:executive|chairs|academic|support)-\d+\/\d+)$/,
+                )
                 .nullable(),
             }),
           )

@@ -1,5 +1,33 @@
 import Link from "next/link";
-import { LockKeyhole, LogOut, Plus, SquarePen } from "lucide-react";
+import Image from "next/image";
+import {
+  LockKeyhole,
+  LogOut,
+  Plus,
+  SquarePen,
+  ExternalLink,
+  Newspaper,
+  Layers,
+  Landmark,
+  Users,
+  BookOpen,
+  LayoutGrid,
+  MessagesSquare,
+  Images,
+  History,
+  Search,
+  Menu,
+  type LucideIcon,
+} from "lucide-react";
+import { site } from "@/config/site";
+import { MobileMenu } from "./mobile-menu";
+import { Portrait } from "./portrait";
+import {
+  facebookSettings,
+  facebookStatus,
+} from "@/lib/integrations/facebook-sync";
+import { mapping } from "@/lib/cms/db";
+import { SyncButton } from "./sync-button";
 import { authorized, ready } from "@/lib/cms/auth";
 import { db, records } from "@/lib/cms/db";
 import { categories } from "@/lib/cms/news";
@@ -11,6 +39,8 @@ import {
   saveArticle,
   saveRecord,
   saveCategory,
+  refreshFacebook,
+  toggleFacebook,
 } from "./actions";
 import "./admin.css";
 import { ArticleForm } from "./article-form";
@@ -27,6 +57,52 @@ const tabs = {
   ),
   audit: "ประวัติการแก้ไข",
 };
+const icons: Record<string, LucideIcon> = {
+  news: Newspaper,
+  categories: Layers,
+  pages: Landmark,
+  people: Users,
+  programs: BookOpen,
+  services: LayoutGrid,
+  facebook: MessagesSquare,
+  album: Images,
+  audit: History,
+};
+function Masthead({ signedIn = false }: { signedIn?: boolean }) {
+  return (
+    <header className="cms-head">
+      <div className="container">
+        <div className="cms-brand">
+          <Image
+            src="/images/faculty-logo.png"
+            alt=""
+            width={56}
+            height={56}
+            priority
+          />
+          <div>
+            <strong>{site.name}</strong>
+            <span>{site.university}</span>
+          </div>
+        </div>
+        <div className="cms-tools">
+          <Link href="/">
+            <ExternalLink size={17} />
+            ดูเว็บไซต์
+          </Link>
+          {signedIn && (
+            <form action={logout}>
+              <button>
+                <LogOut size={17} />
+                ออกจากระบบ
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}
 const when = (date: string) =>
   new Date(date).toLocaleString("th-TH", {
     timeZone: "Asia/Bangkok",
@@ -54,10 +130,12 @@ export default async function Admin({
   const { error, saved } = params;
   if (!(await authorized()))
     return (
-      <main id="main" className="cms container" lang="th">
+      <main id="main" className="cms" lang="th">
+        <Masthead />
         <section className="cms-login">
-          <LockKeyhole size={30} />
-          <h1>จัดการเว็บไซต์</h1>
+          <LockKeyhole size={28} />
+          <h1>ระบบจัดการเว็บไซต์</h1>
+          <p>สำหรับผู้ดูแลเว็บไซต์คณะวิทยาศาสตร์และเทคโนโลยี</p>
           {ready() ? (
             <form action={login}>
               <label>
@@ -83,31 +161,31 @@ export default async function Admin({
     );
   const group = sectionKey(section);
   return (
-    <main id="main" className="cms container" lang="th">
-      <div className="cms-heading">
-        <div>
-          <small>SCI PSRU / ADMIN</small>
-          <h1>จัดการเว็บไซต์</h1>
-        </div>
-        <form action={logout}>
-          <button>
-            <LogOut size={16} />
-            ออกจากระบบ
-          </button>
-        </form>
-      </div>
-      <div className="cms-grid">
+    <main id="main" className="cms" lang="th">
+      <Masthead signedIn />
+      <div className="cms-grid container">
         <nav aria-label="ระบบจัดการ">
-          {Object.entries(tabs).map(([id, label]) => (
-            <Link
-              prefetch={false}
-              key={id}
-              href={"/admin?section=" + id}
-              aria-current={section === id ? "page" : undefined}
-            >
-              {label}
-            </Link>
-          ))}
+          <h1>ระบบจัดการเว็บไซต์</h1>
+          <MobileMenu key={section}>
+            <Menu size={18} />
+            เมนูจัดการ
+          </MobileMenu>
+          <div id="cms-navigation">
+            {Object.entries(tabs).map(([id, label]) => {
+              const Icon = icons[id];
+              return (
+                <Link
+                  prefetch={false}
+                  key={id}
+                  href={"/admin?section=" + id}
+                  aria-current={section === id ? "page" : undefined}
+                >
+                  <Icon size={19} aria-hidden />
+                  {label}
+                </Link>
+              );
+            })}
+          </div>
         </nav>
         <section>
           {saved && <p role="status">บันทึกเรียบร้อยแล้ว</p>}
@@ -162,12 +240,15 @@ function Filter({ q, group }: { q: string; group: string }) {
   return (
     <form action="/admin" className="cms-filter">
       <input type="hidden" name="section" value={group} />
-      <input
-        aria-label="ค้นหารายการ"
-        name="q"
-        defaultValue={q}
-        placeholder="ค้นหารายการ"
-      />
+      <div>
+        <Search size={18} aria-hidden />
+        <input
+          aria-label="ค้นหารายการ"
+          name="q"
+          defaultValue={q}
+          placeholder={group === "news" ? "ค้นหาข่าว" : "ค้นหารายการ"}
+        />
+      </div>
       <button>ค้นหา</button>
     </form>
   );
@@ -283,39 +364,120 @@ function News({ edit, q }: { edit?: string; q: string }) {
   }
   const rows = db()
     .prepare(
-      "SELECT id,title,state,updated FROM articles WHERE instr(lower(title),lower(?)) ORDER BY updated DESC",
+      `WITH news AS (
+        SELECT a.id,a.title,a.body,a.state,a.updated,
+        (SELECT group_concat(c.name, ' · ') FROM categories c WHERE c.id=a.category OR c.id IN
+        (SELECT category FROM article_categories WHERE article=a.id)) AS labels
+        FROM articles a
+      ) SELECT id,title,state,updated,labels FROM news
+      WHERE instr(lower(title),lower(?)) OR instr(lower(body),lower(?)) OR instr(lower(labels),lower(?))
+      ORDER BY updated DESC,id DESC`,
     )
-    .all(q);
+    .all(q, q, q);
   return (
     <>
+      <h2>ข่าวสาร</h2>
       <div className="cms-heading">
-        <h2>ข่าวสาร</h2>
         <Link className="cms-primary" href="/admin?edit=new">
           <Plus size={18} />
           เขียนข่าว
         </Link>
+        <Filter group="news" q={q} />
       </div>
-      <Filter group="news" q={q} />
-      {!rows.length && <p>ยังไม่มีข่าวในรายการนี้</p>}
-      {rows.map((r) => (
-        <div key={Number(r.id)} className="cms-row">
-          <div>
-            <strong>{String(r.title)}</strong>
-            <small>
-              {states[String(r.state) as keyof typeof states]} ·{" "}
-              {when(String(r.updated))}
-            </small>
-          </div>
-          {r.state === "published" && (
-            <Link href={"/news/" + r.id}>เปิดข่าว</Link>
-          )}
-          <Link href={"/admin?edit=" + r.id}>
-            <SquarePen size={16} />
-            แก้ไข
-          </Link>
+      {!rows.length ? (
+        <div className="cms-empty">
+          <Newspaper size={32} />
+          <p>{q ? "ไม่พบข่าวที่ตรงกับคำค้น" : "ยังไม่มีข่าวในรายการนี้"}</p>
+          {q && <Link href="/admin">ล้างคำค้น</Link>}
         </div>
-      ))}
+      ) : (
+        <table className="cms-news">
+          <thead>
+            <tr>
+              {["ลำดับ", "ชื่อข่าว", "หมวดข่าว", "สถานะ", "แก้ไขล่าสุด", "จัดการ"].map(
+                (t) => (
+                  <th key={t} scope="col">
+                    {t}
+                  </th>
+                ),
+              )}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={Number(r.id)}>
+                <td>{i + 1}</td>
+                <th scope="row">
+                  <Link prefetch={false} href={"/admin?edit=" + r.id}>
+                    {String(r.title)}
+                  </Link>
+                </th>
+                <td>{String(r.labels)}</td>
+                <td>
+                  <span className="cms-state" data-state={String(r.state)}>
+                    {states[String(r.state) as keyof typeof states]}
+                  </span>
+                </td>
+                <td>
+                  <time dateTime={String(r.updated)}>
+                    {when(String(r.updated))}
+                  </time>
+                </td>
+                <td>
+                  {r.state === "published" && (
+                    <Link href={"/news/" + r.id}>เปิดข่าว</Link>
+                  )}
+                  <Link prefetch={false} href={"/admin?edit=" + r.id}>
+                    <SquarePen size={16} />
+                    แก้ไข
+                  </Link>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
     </>
+  );
+}
+function FacebookControls() {
+  const { problem, auto } = facebookSettings();
+  const status = facebookStatus();
+  const meta = mapping("meta").facebook;
+  const messages = {
+    running: "กำลังดึงโพสต์…",
+    success:
+      "รับโพสต์สาธารณะ " +
+      status.count +
+      " รายการ" +
+      (status.missing ? " · โหลดภาพไม่ได้ " + status.missing + " รายการ" : ""),
+    error: "ดึงข้อมูลไม่สำเร็จ ยังคงใช้ข้อมูลเดิม",
+    empty: "ไม่พบโพสต์ใหม่จาก API ยังคงใช้ข้อมูลเดิม",
+    access: "ตรวจสอบสิทธิ์ Token และเพจของคณะ ยังคงใช้ข้อมูลเดิม",
+  };
+  return (
+    <div className="cms-facebook">
+      <div>
+        <strong>
+          {problem
+            ? "ยังไม่เชื่อมต่อ Facebook"
+            : auto
+              ? "ดึงโพสต์อัตโนมัติทุก 30 นาที"
+              : "ปิดการดึงอัตโนมัติ"}
+        </strong>
+        {problem && <p>{problem}</p>}
+        <small>ข้อมูลล่าสุด {when(String(meta.checkedAt))}</small>
+        {status.result && (
+          <p role="status">
+            {messages[status.result]}{" "}
+            {status.attempt && when(new Date(status.attempt).toISOString())}
+          </p>
+        )}
+      </div>
+      <form action={refreshFacebook}>
+        <SyncButton disabled={!!problem} />
+      </form>
+    </div>
   );
 }
 function Content({
@@ -327,17 +489,34 @@ function Content({
   edit?: string;
   q: string;
 }) {
-  const rows = records(group);
+  const rows = records(group).filter(
+    (r) => group !== "facebook" || !r.data.inactive,
+  );
+  if (group === "facebook")
+    rows.sort((a, b) =>
+      String(b.data.publishedAt ?? "").localeCompare(
+        String(a.data.publishedAt ?? ""),
+      ),
+    );
   const row = rows.find((r) => r.code === edit);
   const config = sections[group];
   return (
     <>
       <h2>{config.label}</h2>
+      {group === "facebook" && !row && <FacebookControls />}
       {row ? (
         <form action={saveRecord}>
           <input type="hidden" name="section" value={group} />
           <input type="hidden" name="code" value={row.code} />
           <input type="hidden" name="revision" value={row.revision} />
+          {group === "people" && (
+            <Portrait
+              key={row.code + ":" + row.revision}
+              current={
+                typeof row.data.image === "string" ? row.data.image : null
+              }
+            />
+          )}
           {config.fields.map((key) => {
             const raw = row.data[key],
               value = Array.isArray(raw) ? raw.join("\n") : String(raw ?? "");
@@ -388,8 +567,26 @@ function Content({
               <div className="cms-row" key={code}>
                 <div>
                   {label}
-                  <small>{String(data.group ?? data.path ?? code)}</small>
+                  <small>
+                    {group === "facebook"
+                      ? (data.hidden ? "ซ่อนอยู่" : "เปิดให้แสดง") +
+                        (data.publishedAt
+                          ? " · " + when(String(data.publishedAt))
+                          : "")
+                      : String(data.group ?? data.path ?? code)}
+                  </small>
                 </div>
+                {group === "facebook" && (
+                  <form action={toggleFacebook}>
+                    <input type="hidden" name="code" value={code} />
+                    <input
+                      type="hidden"
+                      name="hide"
+                      value={data.hidden ? "0" : "1"}
+                    />
+                    <button>{data.hidden ? "แสดงโพสต์" : "ซ่อนโพสต์"}</button>
+                  </form>
+                )}
                 <Link
                   href={
                     "/admin?section=" +

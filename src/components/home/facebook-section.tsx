@@ -46,6 +46,7 @@ export function FacebookSection() {
                   {post.image ? (
                     <Image
                       src={post.image.url}
+                      unoptimized={post.image.url.startsWith("/facebook/image/")}
                       alt={post.image.alt}
                       fill
                       sizes="(max-width: 599px) 90vw, (max-width: 1023px) 45vw, (max-width: 1179px) 30vw, 300px"

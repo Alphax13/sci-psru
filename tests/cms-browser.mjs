@@ -63,6 +63,8 @@ try {
   };
   await page.goto("/admin");
   await expect(main.locator("input[name=password]")).toBeVisible();
+  if (process.env.CAPTURE_ADMIN)
+    await page.screenshot({ path: "docs/admin-login.png" });
   await page.fill("[name=password]", password);
   await click("เข้าสู่ระบบ");
   await main.getByText("เขียนข่าว", { exact: true }).click();
@@ -112,9 +114,59 @@ try {
   await expect(main).toContainText("บันทึกเรียบร้อย");
   await page.goto("/services");
   await expect(main).toContainText("ทดสอบบริการ");
+  const person = "/admin?section=people&edit=executive-7";
+  await page.goto(person);
+  const portrait = page.locator("input[name=portrait]");
+  await portrait.setInputFiles({
+    name: "invalid.png",
+    mimeType: "image/png",
+    buffer: Buffer.from("invalid"),
+  });
+  await expect(main.getByRole("alert")).toBeVisible();
+  await click("ยกเลิกการเลือกรูป");
+  await portrait.setInputFiles("public/images/faculty-logo.png");
+  await expect(main.getByAltText("ตัวอย่างรูปใหม่")).toBeVisible();
+  await click("ยกเลิกการเลือกรูป");
+  await expect(main.getByAltText("รูปบุคลากรปัจจุบัน")).toBeVisible();
+  await portrait.setInputFiles("public/images/faculty-logo.png");
+  await expect(main.getByAltText("ตัวอย่างรูปใหม่")).toBeVisible();
+  await click("บันทึกการแก้ไข");
+  await expect(main).toContainText("บันทึกเรียบร้อย");
+  await page.goto("/personnel");
+  const photo = main.locator('[data-personnel-id="executive-7"] img');
+  await expect(photo).toHaveAttribute(
+    "src",
+    /^\/personnel\/photo\/executive-7\/\d+$/,
+  );
+  const url = await photo.getAttribute("src");
+  expect((await page.request.get(url)).headers()["content-type"]).toBe(
+    "image/webp",
+  );
+  await page.goto(person);
+  await page.fill("input[name=name]", "ทดสอบแก้ไขบุคลากร");
+  await click("บันทึกการแก้ไข");
+  await expect(main).toContainText("บันทึกเรียบร้อย");
+  await page.goto(person);
+  await expect(main.getByAltText("รูปบุคลากรปัจจุบัน")).toHaveAttribute("src", url);
+  await page.check("input[name=removePortrait]");
+  await click("บันทึกการแก้ไข");
+  await expect(main).toContainText("บันทึกเรียบร้อย");
+  await check(url, 404);
+  await page.goto("/admin?q=" + encodeURIComponent("ข่าววิจัย"));
+  await expect(main.locator("tbody tr")).toHaveCount(1);
+  await page.goto("/admin?q=" + encodeURIComponent("เนื้อหาทดสอบ"));
+  await expect(main.locator("tbody tr")).toHaveCount(1);
   await page.goto("/admin");
   for (const width of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 860 });
+    if (width === 375) {
+      await click("เมนูจัดการ");
+      await expect(page.locator("#cms-navigation")).toBeVisible();
+      await click("เมนูจัดการ");
+      await expect(page.locator("#cms-navigation")).toBeHidden();
+      if (process.env.CAPTURE_ADMIN)
+        await page.screenshot({ path: "docs/admin-mobile.png" });
+    }
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);

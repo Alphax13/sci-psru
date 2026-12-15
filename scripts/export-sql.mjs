@@ -36,13 +36,15 @@ try {
     "articles",
     "article_categories",
     "content",
+    "portraits",
+    "facebook_images",
     "audit",
   ]) {
     if (
       !db
         .prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?")
         .get(table) &&
-      table === "article_categories"
+      ["article_categories", "portraits", "facebook_images"].includes(table)
     )
       continue;
     for (const row of db
