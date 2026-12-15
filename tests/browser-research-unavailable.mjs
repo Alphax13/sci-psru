@@ -1,0 +1,4 @@
+import {chromium} from '@playwright/test';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch();
+try{const page=await browser.newPage({viewport:{width:375,height:950}});await page.goto((process.env.RESEARCH_TEST_URL||'http://127.0.0.1:3003')+'/research',{waitUntil:'networkidle'});await page.getByRole('heading',{name:'ขณะนี้ไม่สามารถโหลดผลงานได้',exact:true}).waitFor();assert.equal(await page.locator('.publication-card').count(),0);assert.ok(await page.getByRole('link',{name:'สืบค้นจากพอร์ทัลต้นทาง',exact:true}).isVisible());assert.ok(await page.locator('.research-news li').count()>0);await page.screenshot({path:`${process.env.TEMP||'C:/Windows/Temp'}/sci-research-unavailable.png`,fullPage:true});console.log('PASS: research unavailable is honest; editorial news remains independently available.')}finally{await browser.close()}

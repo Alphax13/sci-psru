@@ -1,0 +1,113 @@
+{
+  "checkedAt": "2026-12-13T00:00:00+07:00",
+  "items": [
+    {
+      "id": "u1",
+      "name": "วท.บ.เคมี",
+      "level": "bachelor",
+      "year": 2569,
+      "admissionStatus": "unknown",
+      "url": "https://science.psru.ac.th/program/",
+      "pdfUrl": "https://drive.google.com/file/d/1VMtiKoq4mrROvvzUnYYTng43mESw1dPZ/view?usp=drive_link"
+    },
+    {
+      "id": "u2",
+      "name": "วท.บ.ฟิสิกส์และอุปกรณ์ทางการแพทย์",
+      "level": "bachelor",
+      "year": 2570,
+      "admissionStatus": "unknown",
+      "url": "https://science.psru.ac.th/program/",
+      "pdfUrl": "https://drive.google.com/file/d/16e2GEkVfFhsAsZ3cu2ogbhsFGGrEazSE/view?usp=drive_link"
+    },
+    {
+      "id": "u3",
+      "name": "วท.บ.ชีววิทยา",
+      "level": "bachelor",
+      "year": 2568,
+      "admissionStatus": "unknown",
+      "url": "https://science.psru.ac.th/program/",
+      "pdfUrl": "https://drive.google.com/file/d/1WXTC8eDwUEjGSgx_uuBsYi6KT-cQlxAW/view?usp=drive_link"
+    },
+    {
+      "id": "u4",
+      "name": "วท.บ.จุลชีววิทยา",
+      "level": "bachelor",
+      "year": 2569,
+      "admissionStatus": "unknown",
+      "url": "https://science.psru.ac.th/program/",
+      "pdfUrl": "https://drive.google.com/file/d/10ilrnWpI-ogu08QXh_Iu6xBHoyqVV2GG/view?usp=drive_link"
+    },
+    {
+      "id": "u5",
+      "name": "วท.บ.คณิตศาสตร์",
+      "level": "bachelor",
+      "year": 2569,
+      "admissionStatus": "unknown",
+      "url": "https://science.psru.ac.th/program/",
+      "pdfUrl": "https://drive.google.com/file/d/1p88-gF7APWET-GGXrolb68vGl4o6zQXs/view?usp=drive_link"
+    },
+    {
+      "id": "u7",
+      "name": "วท.บ.วิทยาการคอมพิวเตอร์",
+      "level": "bachelor",
+      "year": 2569,
+      "admissionStatus": "unknown",
+      "url": "https://science.psru.ac.th/program/",
+      "pdfUrl": "https://drive.google.com/file/d/1XCm6883mYbIekKNysAdUUAyd_0PyhzC7/view?usp=drive_link"
+    },
+    {
+      "id": "u8",
+      "name": "วท.บ.เทคโนโลยีสารสนเทศ",
+      "level": "bachelor",
+      "year": 2569,
+      "admissionStatus": "unknown",
+      "url": "https://science.psru.ac.th/program/",
+      "pdfUrl": "https://drive.google.com/file/d/1P3e878tNZJKg2eoh_in5fprMj2k9tehu/view?usp=drive_link"
+    },
+    {
+      "id": "u9",
+      "name": "วท.บ.วิทยาศาสตร์สิ่งแวดล้อม",
+      "level": "bachelor",
+      "year": 2569,
+      "admissionStatus": "unknown",
+      "url": "https://science.psru.ac.th/program/",
+      "pdfUrl": "https://drive.google.com/file/d/10KnwPLSnPbcUXJky4bMq1yDzbXMK_Djx/view?usp=drive_link"
+    },
+    {
+      "id": "u10",
+      "name": "ศศ.บ.คหกรรมศาสตร์",
+      "level": "bachelor",
+      "year": 2569,
+      "admissionStatus": "unknown",
+      "url": "https://science.psru.ac.th/program/",
+      "pdfUrl": "https://drive.google.com/file/d/1kf2f9D4KL3LTJ1jA4TaNPpIx7ntjmpIV/view?usp=drive_link"
+    },
+    {
+      "id": "u12",
+      "name": "ส.บ.สาธารณสุขศาสตร์",
+      "level": "bachelor",
+      "year": 2569,
+      "admissionStatus": "unknown",
+      "url": "https://science.psru.ac.th/program/",
+      "pdfUrl": "https://drive.google.com/file/d/1WQtycaO0Uvl7KEtVKXVFbtBIwV79G9gv/view?usp=drive_link"
+    },
+    {
+      "id": "g1",
+      "name": "ศศ.ม.คหกรรมศาสตร์",
+      "level": "master",
+      "year": 2567,
+      "admissionStatus": "unknown",
+      "url": "https://science.psru.ac.th/program/",
+      "pdfUrl": null
+    },
+    {
+      "id": "g2",
+      "name": "ปร.ด.คหกรรมศาสตร์",
+      "level": "doctoral",
+      "year": 2567,
+      "admissionStatus": "unknown",
+      "url": "https://science.psru.ac.th/program/",
+      "pdfUrl": null
+    }
+  ]
+}

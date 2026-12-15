@@ -1,0 +1,195 @@
+import Link from "next/link";
+import {
+  BookOpen,
+  BriefcaseBusiness,
+  FileText,
+  ArrowUpRight,
+  Info,
+  CalendarDays,
+  Clock3,
+  GraduationCap,
+} from "lucide-react";
+import { site } from "@/config/site";
+import { programLevels } from "./model";
+import type { ProgramDetails } from "@/types/content";
+function SourcePage({
+  program,
+  page,
+}: {
+  program: ProgramDetails;
+  page: number | null;
+}) {
+  if (!program.document || !page) return null;
+  return (
+    <p className="program-evidence">
+      <a href={program.document.viewerUrl}>
+        สรุปจากเอกสาร PDF หน้า {page} (นับจากหน้าแรก)
+        <ArrowUpRight size={14} aria-hidden="true" />
+      </a>
+    </p>
+  );
+}
+export function ProgramDetail({ program }: { program: ProgramDetails }) {
+  const document = program.document;
+  return (
+    <>
+      <header className="program-detail-hero">
+        <span>{programLevels[program.level]}</span>
+        <h1>{program.name}</h1>
+        <p>
+          <CalendarDays size={18} aria-hidden="true" />
+          ปีหลักสูตร พ.ศ. {program.year}
+        </p>
+      </header>
+      <div className="program-detail-grid">
+        <div className="program-detail-main">
+          <section
+            className="program-detail-section"
+            aria-labelledby="overview-title"
+          >
+            <h2 id="overview-title">
+              <BookOpen size={24} aria-hidden="true" />
+              เกี่ยวกับหลักสูตร
+            </h2>
+            {program.overview ? (
+              <>
+                <p>{program.overview}</p>
+                <SourcePage program={program} page={program.overviewPage} />
+              </>
+            ) : (
+              <div className="program-missing">
+                <Info size={20} aria-hidden="true" />
+                <p>
+                  {document?.status === "review-required"
+                    ? "ข้อมูลในเอกสารอ้างอิงต้องตรวจสอบเพิ่มเติม จึงยังไม่แสดงคำอธิบายหลักสูตรจากเอกสารนี้"
+                    : "ยังไม่มีคำอธิบายหลักสูตรจากเอกสารที่ตรวจสอบได้ กรุณาติดต่อคณะหรือดูแหล่งข้อมูลต้นทาง"}
+                </p>
+              </div>
+            )}
+          </section>
+          <section
+            className="program-detail-section"
+            aria-labelledby="careers-title"
+          >
+            <h2 id="careers-title">
+              <BriefcaseBusiness size={24} aria-hidden="true" />
+              แนวทางอาชีพ
+            </h2>
+            {program.careerPaths ? (
+              <>
+                <p className="program-section-intro">
+                  ตัวอย่างแนวทางจากเอกสารหลักสูตร
+                </p>
+                <ul className="program-careers">
+                  {program.careerPaths.map((career) => (
+                    <li key={career}>{career}</li>
+                  ))}
+                </ul>
+                <SourcePage program={program} page={program.careersPage} />
+                <p className="program-evidence">
+                  ตรวจสอบเงื่อนไขของแต่ละตำแหน่งและวิชาชีพเพิ่มเติมกับหน่วยงานที่เกี่ยวข้อง
+                </p>
+              </>
+            ) : (
+              <p className="program-missing">
+                ยังไม่มีข้อมูลแนวทางอาชีพที่ยืนยันได้สำหรับรายการนี้
+              </p>
+            )}
+          </section>
+          <section
+            className="program-detail-section"
+            aria-labelledby="documents-title"
+          >
+            <h2 id="documents-title">
+              <FileText size={24} aria-hidden="true" />
+              เอกสารหลักสูตร
+            </h2>
+            {document ? (
+              <>
+                <div className="program-document">
+                  <FileText size={28} strokeWidth={1.6} aria-hidden="true" />
+                  <div>
+                    <h3>{document.title}</h3>
+                    <p>
+                      {document.status === "checked"
+                        ? "ตรวจอ่านไฟล์ PDF จากลิงก์ที่คณะเผยแพร่แล้ว"
+                        : "เอกสารอ้างอิงต้องตรวจสอบเพิ่มเติม"}
+                    </p>
+                    <a className="text-link" href={document.viewerUrl}>
+                      เปิดเอกสารอ้างอิง
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                    {document.pdfUrl && (
+                      <a
+                        className="text-link program-pdf-link"
+                        href={document.pdfUrl}
+                      >
+                        เปิดไฟล์ PDF ต้นฉบับ
+                        <ArrowUpRight size={16} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+                <div
+                  className={`program-document-note ${document.status === "review-required" ? "review-required" : ""}`}
+                  role="note"
+                >
+                  <Info size={20} aria-hidden="true" />
+                  <p>
+                    {document.note ||
+                      "ใช้เอกสารตามรุ่นที่แหล่งข้อมูลเผยแพร่ และตรวจสอบฉบับที่ใช้จริงกับคณะก่อนนำไปอ้างอิง"}
+                  </p>
+                </div>
+              </>
+            ) : (
+              <div className="program-missing">
+                <Info size={20} aria-hidden="true" />
+                <p>ยังไม่มีลิงก์เอกสารหลักสูตรที่ตรวจสอบได้ในชุดข้อมูลนี้</p>
+              </div>
+            )}
+          </section>
+        </div>
+        <aside className="program-facts" aria-labelledby="facts-title">
+          <h2 id="facts-title">ข้อมูลหลักสูตร</h2>
+          <dl>
+            <div>
+              <dt>
+                <GraduationCap size={18} aria-hidden="true" />
+                ระดับการศึกษา
+              </dt>
+              <dd>{programLevels[program.level]}</dd>
+            </div>
+            <div>
+              <dt>
+                <CalendarDays size={18} aria-hidden="true" />
+                ปีหลักสูตร
+              </dt>
+              <dd>พ.ศ. {program.year}</dd>
+            </div>
+            <div>
+              <dt>
+                <Clock3 size={18} aria-hidden="true" />
+                สถานะรับสมัคร
+              </dt>
+              <dd>รอยืนยันจากประกาศล่าสุด</dd>
+            </div>
+          </dl>
+          <a className="button" href={site.admissionUrl}>
+            ตรวจสอบการรับสมัคร
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+          <p className="program-evidence">
+            กำหนดการ คุณสมบัติ และจำนวนรับ ใช้ตามประกาศรับสมัครของมหาวิทยาลัย
+          </p>
+          <a className="text-link" href={program.url}>
+            ข้อมูลหลักสูตรจากคณะ
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+          <Link className="text-link" href="/programs">
+            สำรวจหลักสูตรอื่น
+          </Link>
+        </aside>
+      </div>
+    </>
+  );
+}

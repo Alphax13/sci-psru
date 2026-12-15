@@ -1,0 +1,199 @@
+.home-page .album-section {
+  background: #f4f6fa;
+}
+.album-section .section-heading p {
+  max-width: 760px;
+}
+.album-carousel {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.album-stage {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr 0.82fr;
+  gap: 32px;
+  align-items: center;
+  padding: 24px 20px 32px;
+  min-width: 0;
+  touch-action: pan-y;
+}
+.album-current {
+  position: relative;
+  height: 480px;
+  min-width: 0;
+}
+.album-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border: 12px solid white;
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 14px 32px #0b19301c;
+}
+.album-photo img {
+  object-fit: contain;
+}
+.album-preview {
+  position: relative;
+  height: 370px;
+  min-width: 0;
+  background: white;
+  border: 10px solid white;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px #0b193010;
+  transition: box-shadow 0.2s;
+}
+.album-preview img {
+  object-fit: contain;
+}
+.album-preview-previous {
+  transform: rotate(-3deg);
+}
+.album-preview-next {
+  transform: rotate(3deg);
+}
+.album-preview:hover {
+  box-shadow: 0 10px 24px #0b193026;
+}
+.album-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-inline: 20px;
+  margin-top: 12px;
+}
+.album-count {
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-size: 25px;
+  font-weight: 750;
+}
+.album-count > span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.album-transport {
+  display: flex;
+  gap: 10px;
+}
+.album-control {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 50%;
+  color: var(--navy);
+}
+.album-control:hover {
+  border-color: var(--navy);
+}
+.album-play {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.album-control:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.album-original {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.album-original:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.album-thumbnails {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 630px;
+  margin: 24px auto 0;
+  overflow-x: auto;
+  padding: 8px 6px;
+}
+.album-thumbnails button {
+  flex: 0 0 64px;
+  height: 76px;
+  padding: 4px;
+  background: white;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.album-thumbnails button[aria-current="true"] {
+  border-color: #ad7a00;
+}
+.album-thumbnails img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.album-section .source-note {
+  text-align: center;
+}
+@media (max-width: 1023px) {
+  .album-stage {
+    gap: 20px;
+    padding-inline: 12px;
+  }
+  .album-current {
+    height: 400px;
+  }
+  .album-preview {
+    height: 300px;
+  }
+}
+@media (max-width: 767px) {
+  .album-stage {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px 10px 20px;
+  }
+  .album-preview {
+    display: none;
+  }
+  .album-current {
+    height: 420px;
+  }
+  .album-photo {
+    border-width: 10px;
+  }
+  .album-controls {
+    padding-inline: 0;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .album-count {
+    font-size: 23px;
+  }
+  .album-original {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+  .album-control {
+    width: 46px;
+    height: 46px;
+  }
+  .album-thumbnails {
+    gap: 8px;
+  }
+  .album-thumbnails button {
+    flex-basis: 56px;
+    height: 66px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .album-preview-previous,
+  .album-preview-next {
+    transform: none;
+  }
+}

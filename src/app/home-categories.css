@@ -1,0 +1,165 @@
+/* Category bands share spacing and headings; related content stays together. */
+.home-page .faculty-video-section {
+  padding-bottom: 32px;
+}
+.faculty-video-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+  align-items: center;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.faculty-video-copy {
+  padding: 32px;
+}
+.faculty-video-copy h2 {
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1.6;
+}
+.faculty-video-copy p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+  margin-block: 16px 24px;
+}
+.faculty-video-copy small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 16px;
+}
+.faculty-video-player {
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  background: #0b1930;
+  width: 100%;
+}
+.faculty-video-player iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  border: 0;
+}
+@media (max-width: 767px) {
+  .faculty-video-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .faculty-video-copy {
+    padding: 24px;
+  }
+}
+.home-page .learning-category {
+  background: #eaf3fc;
+  margin-top: 40px;
+  padding-bottom: 64px;
+}
+.home-page .learning-category .programs-section {
+  padding-bottom: 40px;
+}
+.home-page .admission-category .student-admission {
+  grid-template-columns: 1fr 0.85fr;
+  min-height: 0;
+  background: #fff7de;
+  border: 0;
+  border-radius: 12px;
+}
+.home-page .admission-category .student-admission-copy {
+  padding: 36px 48px;
+}
+.home-page .admission-category .student-admission-media {
+  width: min(100%, 420px);
+  justify-self: center;
+  padding-top: 16px;
+}
+.home-page .stories-category {
+  background: white;
+  padding-block: 72px;
+}
+.home-page .stories-category > .section {
+  padding-block: 0;
+  background: transparent;
+}
+.home-page .stories-category > .section + .section {
+  margin-top: 48px;
+}
+.home-page .stories-category > .section + .section > .container {
+  border-top: 1px solid var(--border);
+  padding-top: 40px;
+}
+.home-page .stories-category > .section:not(:first-child) .section-heading h2 {
+  font-size: clamp(24px, 2.2vw, 30px);
+}
+@media (min-width: 1180px) {
+  .stories-category .facebook-post-card:last-child:nth-child(4n + 1) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+  .stories-category
+    .facebook-post-card:last-child:nth-child(4n + 1)
+    .facebook-post-media {
+    flex: 0 0 calc((100% - 72px) / 4);
+  }
+  .stories-category .facebook-post-card:last-child:nth-child(4n + 1) h3 {
+    min-height: 0;
+    -webkit-line-clamp: 3;
+  }
+}
+.home-page .research-section {
+  background: #eaf3fc;
+  color: var(--navy);
+  padding-block: 72px;
+}
+.home-page .research-section h2 span,
+.home-page .research-section .research-symbol,
+.home-page .research-section .text-link {
+  color: #075c50;
+}
+.home-page .research-section p {
+  color: var(--muted);
+}
+.home-page .research-stories,
+.home-page .research-story {
+  border-color: #c6d6e6;
+}
+.home-page .research-story:hover {
+  color: #075c50;
+}
+.home-page .research-section :focus-visible {
+  outline-color: var(--blue);
+}
+.home-page .smart-section {
+  background: #f4f6fa;
+}
+.home-page .smart-card {
+  background: transparent;
+}
+@media (max-width: 767px) {
+  .home-page .learning-category {
+    margin-top: 24px;
+    padding-bottom: 40px;
+  }
+  .home-page .learning-category .programs-section {
+    padding-bottom: 24px;
+  }
+  .home-page .admission-category .student-admission {
+    grid-template-columns: 1fr;
+  }
+  .home-page .admission-category .student-admission-copy {
+    padding: 28px 24px 0;
+  }
+  .home-page .stories-category,
+  .home-page .research-section {
+    padding-block: 48px;
+  }
+  .home-page .stories-category > .section + .section {
+    margin-top: 32px;
+  }
+  .home-page .stories-category > .section + .section > .container {
+    padding-top: 28px;
+  }
+}

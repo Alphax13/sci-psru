@@ -1,0 +1,1969 @@
+{
+  "checkedAt": "2026-12-14T02:01:11.619Z",
+  "groups": [
+    {
+      "id": "executive",
+      "label": "คณะผู้บริหาร",
+      "source": "https://science.psru.ac.th/executive/",
+      "items": [
+        {
+          "id": "executive-7",
+          "group": "executive",
+          "section": "คณะผู้บริหาร",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.กฤษ สุจริตตั้งธรรม",
+          "details": [
+            "คณบดี"
+          ],
+          "email": "sut_krit@yahoo.com",
+          "source": "https://science.psru.ac.th/executive/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/9.jpg",
+          "image": "/images/personnel/3728a03d92d5e878ec3f.webp"
+        },
+        {
+          "id": "executive-10",
+          "group": "executive",
+          "section": "คณะผู้บริหาร",
+          "name": "รองศาสตราจารย์ ดร.อัญชนา ปรีชาวรพันธ์",
+          "details": [
+            "รองคณบดี ฝ่ายวิชาการและวิจัย"
+          ],
+          "email": "anchanaph@psru.ac.th",
+          "source": "https://science.psru.ac.th/executive/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2025/06/6-10-724x1024-1.jpg",
+          "image": "/images/personnel/30b45224bfeea35cd860.webp"
+        },
+        {
+          "id": "executive-11",
+          "group": "executive",
+          "section": "คณะผู้บริหาร",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.เรืองวุฒิ ชุติมา",
+          "details": [
+            "รองคณบดี ฝ่ายวางแผนและประกันคุณภาพ"
+          ],
+          "email": "ruangwut@psru.ac.th",
+          "source": "https://science.psru.ac.th/executive/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2025/06/7-8.jpg",
+          "image": "/images/personnel/946e5256bfac4590ea0c.webp"
+        },
+        {
+          "id": "executive-12",
+          "group": "executive",
+          "section": "คณะผู้บริหาร",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ไกรลาส มาตรมูล",
+          "details": [
+            "รองคณบดี ฝ่ายพัฒนานักศึกษาและนวัตกรรม"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/executive/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2025/06/5-5.jpg",
+          "image": "/images/personnel/69337875612601bfc204.webp"
+        },
+        {
+          "id": "executive-13",
+          "group": "executive",
+          "section": "คณะผู้บริหาร",
+          "name": "นางสมควร คำลือ",
+          "details": [
+            "หัวหน้าสำนักงานคณบดี"
+          ],
+          "email": "somkuan.k@psru.ac.th",
+          "source": "https://science.psru.ac.th/executive/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2025/06/Dicut.jpg",
+          "image": "/images/personnel/822cd77b6da49b8bc319.webp"
+        },
+        {
+          "id": "executive-14",
+          "group": "executive",
+          "section": "ผู้ช่วยคณบดี",
+          "name": "รองศาสตราจารย์ ดร.นววรรณ ทองมี",
+          "details": [
+            "ผู้ช่วยคณบดี ผู้อำนวยการศูนย์วิทยาศาสตร์"
+          ],
+          "email": "navavan_new@hotmail.com",
+          "source": "https://science.psru.ac.th/executive/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2025/07/4-5.jpg",
+          "image": "/images/personnel/956979edbd5c942ff154.webp"
+        },
+        {
+          "id": "executive-15",
+          "group": "executive",
+          "section": "ผู้ช่วยคณบดี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.อรรถพล รอดแก้ว",
+          "details": [
+            "ผู้ช่วยคณบดี ฝ่ายสร้างสรรค์วัฒนธรรม และส่งเสริมการเป็นผู้ประกอบการ"
+          ],
+          "email": "atthaphol_rn@psru.ac.th",
+          "source": "https://science.psru.ac.th/executive/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2025/07/287555550_429625615680486_6959807676300347010_n-1.jpg",
+          "image": "/images/personnel/a8968a62ebc68cc5d2e4.webp"
+        },
+        {
+          "id": "executive-16",
+          "group": "executive",
+          "section": "ผู้ช่วยคณบดี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.อรรถพล ภูมิลา",
+          "details": [
+            "ผู้ช่วยคณบดี ฝ่ายภูมิทัศน์และการอนุรักษ์พลังงาน"
+          ],
+          "email": "atpa@psru.ac.th",
+          "source": "https://science.psru.ac.th/executive/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2025/07/4-8.jpg",
+          "image": "/images/personnel/a156d2fb3c0fbdb34195.webp"
+        },
+        {
+          "id": "executive-17",
+          "group": "executive",
+          "section": "ผู้ช่วยคณบดี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.วิรัชยา อินทะกันฑ์",
+          "details": [
+            "ผู้ช่วยคณบดี ฝ่ายยุทธศาสตร์ พันธกิจสัมพันธ์ และภาพลักษณ์องค์กร"
+          ],
+          "email": "wirachya.i@psru.ac.th",
+          "source": "https://science.psru.ac.th/executive/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2025/07/4-2.jpg",
+          "image": "/images/personnel/b056395a7755d0b057ef.webp"
+        }
+      ]
+    },
+    {
+      "id": "chairs",
+      "label": "ประธานหลักสูตร",
+      "source": "https://science.psru.ac.th/chairman_major/",
+      "items": [
+        {
+          "id": "chairs-1",
+          "group": "chairs",
+          "section": "ประธานหลักสูตรสาขาวิชา (ปริญญาตรี)",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.พัทวัฒน์ สีขาว",
+          "details": [
+            "สาขาวิชาเคมี"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/chairman_major/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2025/07/456766302_982088247002579_4024068554494445235_n.jpg",
+          "image": "/images/personnel/8c0893eac2c646cc8ef7.webp"
+        },
+        {
+          "id": "chairs-2",
+          "group": "chairs",
+          "section": "ประธานหลักสูตรสาขาวิชา (ปริญญาตรี)",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.กาญจนา ธนนพคุณ",
+          "details": [
+            "สาขาวิชาชีววิทยา"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/chairman_major/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2025/01/8-7.jpg",
+          "image": "/images/personnel/983eecc8f12fd200c3ba.webp"
+        },
+        {
+          "id": "chairs-3",
+          "group": "chairs",
+          "section": "ประธานหลักสูตรสาขาวิชา (ปริญญาตรี)",
+          "name": "รองศาสตราจารย์ ดร.จิตติพร ตังควิเวชกุล",
+          "details": [
+            "สาขาวิชาคณิตศาสตร์"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/chairman_major/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2025/01/7-7.jpg",
+          "image": "/images/personnel/e47ff8031454ccf70d3b.webp"
+        },
+        {
+          "id": "chairs-4",
+          "group": "chairs",
+          "section": "ประธานหลักสูตรสาขาวิชา (ปริญญาตรี)",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ฐิติพร เจาะจง",
+          "details": [
+            "สาขาวิชาฟิสิกส์"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/chairman_major/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2025/05/11-1.jpg",
+          "image": "/images/personnel/8610c66f91bcd9819460.webp"
+        },
+        {
+          "id": "chairs-5",
+          "group": "chairs",
+          "section": "ประธานหลักสูตรสาขาวิชา (ปริญญาตรี)",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.สุวิมล ทาริวงศ์",
+          "details": [
+            "สาขาวิชาบูรณาการสุขภาพ ความงาม และสปา"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/chairman_major/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2024/10/%E0%B8%94%E0%B8%B5%E0%B9%84%E0%B8%8B%E0%B8%99%E0%B9%8C%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%B1%E0%B8%87%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD-20-1.jpg",
+          "image": "/images/personnel/09d7b3fa43cd846ab4e3.webp"
+        },
+        {
+          "id": "chairs-6",
+          "group": "chairs",
+          "section": "ประธานหลักสูตรสาขาวิชา (ปริญญาตรี)",
+          "name": "ผู้ช่วยศาสตราจารย์ ร.ต.อ.หญิง ดร.กิ่งแก้ว สำรวยรื่น",
+          "details": [
+            "สาขาวิชาสาธารณสุขศาสตร์"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/chairman_major/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2025/06/IMG_4569.jpg",
+          "image": "/images/personnel/a6ea41f47312c93fd245.webp"
+        },
+        {
+          "id": "chairs-7",
+          "group": "chairs",
+          "section": "ประธานหลักสูตรสาขาวิชา (ปริญญาตรี)",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.มนตรา ศรีษะแย้ม",
+          "details": [
+            "สาขาวิชาจุลชีววิทยา"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/chairman_major/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2023/08/IMG_3944.jpeg",
+          "image": "/images/personnel/55e8c7b2e732c571fda4.webp"
+        },
+        {
+          "id": "chairs-8",
+          "group": "chairs",
+          "section": "ประธานหลักสูตรสาขาวิชา (ปริญญาตรี)",
+          "name": "ผศ.อรอุมา พร้าโมต",
+          "details": [
+            "สาขาวิชาวิทยาการคอมพิวเตอร์"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/chairman_major/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/6-5.jpg",
+          "image": "/images/personnel/62089b63aecf2864977b.webp"
+        },
+        {
+          "id": "chairs-9",
+          "group": "chairs",
+          "section": "ประธานหลักสูตรสาขาวิชา (ปริญญาตรี)",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.อรชร ฉิมจารย์",
+          "details": [
+            "สาขาวิชาวิทยาศาสตร์สิ่งแวดล้อม"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/chairman_major/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2023/03/5-1-1.jpg",
+          "image": "/images/personnel/7608c117db24e623c26f.webp"
+        },
+        {
+          "id": "chairs-10",
+          "group": "chairs",
+          "section": "ประธานหลักสูตรสาขาวิชา (ปริญญาตรี)",
+          "name": "อาจารย์ ดร.กุลชญา สิ่วหงวน",
+          "details": [
+            "สาขาวิชาคหกรรมศาสตร์"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/chairman_major/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2023/03/5-2.jpg",
+          "image": "/images/personnel/5f187b059af340965911.webp"
+        },
+        {
+          "id": "chairs-11",
+          "group": "chairs",
+          "section": "ประธานหลักสูตรสาขาวิชา (ปริญญาตรี)",
+          "name": "รองศาสตราจารย์ ดร.ณัฏฐินี ดีแท้",
+          "details": [
+            "สาขาวิชาวิทยาการข้อมูลและการจัดการสารสนเทศ"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/chairman_major/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2025/05/489-1.jpg",
+          "image": "/images/personnel/9fb270e71bc26f6766e8.webp"
+        },
+        {
+          "id": "chairs-12",
+          "group": "chairs",
+          "section": "ประธานหลักสูตรสาขาวิชา (ปริญญาตรี)",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ธงรบ อักษร",
+          "details": [
+            "สาขาวิชาเทคโนโลยีสารสนเทศ"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/chairman_major/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2024/03/7885.jpg",
+          "image": "/images/personnel/10a6a96ba1a750455555.webp"
+        },
+        {
+          "id": "chairs-13",
+          "group": "chairs",
+          "section": "ประธานหลักสูตรสาขาวิชา (ปริญญาตรี)",
+          "name": "รศ.ดร.วิโรจน์ ติ๊กจ๊ะ",
+          "details": [
+            "สาขาวิชาวิทยาศาสตร์ศึกษา"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/chairman_major/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/08/5-6.jpg",
+          "image": "/images/personnel/fba6ee0cfa87a1ad7a59.webp"
+        },
+        {
+          "id": "chairs-14",
+          "group": "chairs",
+          "section": "ประธานหลักสูตรสาขาวิชา (ปริญญาโท)",
+          "name": "อาจารย์ ดร.กีรติญา สอนเนย",
+          "details": [
+            "สาขาวิชาคหกรรมศาสตร์"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/chairman_major/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2024/06/6-3.jpg",
+          "image": "/images/personnel/36d8a33d029a4f174f12.webp"
+        },
+        {
+          "id": "chairs-15",
+          "group": "chairs",
+          "section": "ประธานหลักสูตรสาขาวิชา (ปริญญาโท)",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ภรภัทร สำอางค์",
+          "details": [
+            "สาขาวิทยาศาสตร์และเทคโนโลยีศึกษา"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/chairman_major/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2023/03/9-727x1024-1.jpg",
+          "image": "/images/personnel/a90ded86246cbc5dfeae.webp"
+        },
+        {
+          "id": "chairs-17",
+          "group": "chairs",
+          "section": "ประธานหลักสูตรสาขาวิชา (ปริญญาเอก)",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ศุภนิช เจริญสุข",
+          "details": [
+            "สาขาวิทยาศาสตร์และเทคโนโลยีศึกษา"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/chairman_major/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/25.jpg",
+          "image": "/images/personnel/e03f18f162fcffa80152.webp"
+        },
+        {
+          "id": "chairs-18",
+          "group": "chairs",
+          "section": "ประธานหลักสูตรสาขาวิชา (ปริญญาเอก)",
+          "name": "รองศาสตราจารย์ ดร.จิราพัทธ์ แก้วศรีทอง",
+          "details": [
+            "สาขาวิชาคหกรรมศาสตร์"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/chairman_major/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/26.jpg",
+          "image": "/images/personnel/f8d6f85ce51101695c93.webp"
+        }
+      ]
+    },
+    {
+      "id": "academic",
+      "label": "บุคลากรสายวิชาการ",
+      "source": "https://science.psru.ac.th/staff_academic/",
+      "items": [
+        {
+          "id": "academic-1",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.พิทักษ์ อยู่มี",
+          "details": [
+            "สาขาวิชาเคมี"
+          ],
+          "email": "p_yoomee@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/1-9.jpg",
+          "image": "/images/personnel/1b9a03a32bec9cd0c6e8.webp"
+        },
+        {
+          "id": "academic-2",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.เฉลิมพร ทองพูน",
+          "details": [
+            "สาขาวิชาเคมี"
+          ],
+          "email": "cthongpoon@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/4-9.jpg",
+          "image": "/images/personnel/3dfb77ad4dd810617e4a.webp"
+        },
+        {
+          "id": "academic-3",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "รองศาสตราจารย์ ดร.วิษณุ ธงไชย",
+          "details": [
+            "สาขาวิชาเคมี"
+          ],
+          "email": "wisanuthongchai@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/3-9.jpg",
+          "image": "/images/personnel/9e64bdfd180cc71e1148.webp"
+        },
+        {
+          "id": "academic-4",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ปณิธาน สุระยศ",
+          "details": [
+            "สาขาวิชาเคมี"
+          ],
+          "email": "panitan@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/9-9.jpg",
+          "image": "/images/personnel/be15c300dfaa24fbb0f4.webp"
+        },
+        {
+          "id": "academic-5",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "รองศาสตราจารย์ ดร.อัญชนา ปรีชาวรพันธ์",
+          "details": [
+            "สาขาวิชาเคมี"
+          ],
+          "email": "anchanaph@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/6-10.jpg",
+          "image": "/images/personnel/096971bf365b2e6b3b10.webp"
+        },
+        {
+          "id": "academic-6",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.กุลวดี ปิ่นวัฒนะ",
+          "details": [
+            "สาขาวิชาวิทยาศาสตร์ศึกษา"
+          ],
+          "email": "pinwattana@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/7-9.jpg",
+          "image": "/images/personnel/f101b5136a3816e3950f.webp"
+        },
+        {
+          "id": "academic-7",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.อนงค์ ศรีโสภา",
+          "details": [
+            "สาขาวิชาเคมี"
+          ],
+          "email": "anongsrisopa@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/16-1.jpg",
+          "image": "/images/personnel/3f66bde3bcc2895b7faf.webp"
+        },
+        {
+          "id": "academic-8",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.กาญจนา วงศ์กระจ่าง",
+          "details": [
+            "สาขาวิชาเคมี"
+          ],
+          "email": "aoiwongkrajang@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/13.jpg",
+          "image": "/images/personnel/26303bd7aa3e1fa5590e.webp"
+        },
+        {
+          "id": "academic-9",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ยุทธศักดิ์ แช่มมุ่ย",
+          "details": [
+            "สาขาวิชาเคมี"
+          ],
+          "email": "Chammui@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2023/06/IMG_5736.jpg",
+          "image": "/images/personnel/c2d772c4de592c0b328e.webp"
+        },
+        {
+          "id": "academic-10",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "รองศาสตราจารย์ ดร.รพิพรรณ จันทร์มะณี",
+          "details": [
+            "สาขาวิชาเคมี"
+          ],
+          "email": "joy_rapiphun@yahoo.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2026/10/Rapiphun.png",
+          "image": "/images/personnel/5c34bdb3d14666f5f0e4.webp"
+        },
+        {
+          "id": "academic-11",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ภรภัทร สำอางค์",
+          "details": [
+            "สาขาวิชาเคมี"
+          ],
+          "email": "anongwan_kae@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/11-2.jpg",
+          "image": "/images/personnel/3460648c2fe0b74eed49.webp"
+        },
+        {
+          "id": "academic-12",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.พดารัตน์ นิลเจียรนัย",
+          "details": [
+            "สาขาวิชาเคมี"
+          ],
+          "email": "padaratt@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/08/290179564_1202105997013058_5579803841012559731_n.jpg",
+          "image": "/images/personnel/205b149b06e2369e36b2.webp"
+        },
+        {
+          "id": "academic-13",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.พัทวัฒน์ สีขาว",
+          "details": [
+            "สาขาวิชาเคมี"
+          ],
+          "email": "pattawat_apsc@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2024/09/456766302_982088247002579_4024068554494445235_n.jpg",
+          "image": "/images/personnel/5645a9f0830eb262b4b5.webp"
+        },
+        {
+          "id": "academic-14",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "อาจารย์มานิสา กองแก้ว",
+          "details": [
+            "สาขาวิชาเคมี"
+          ],
+          "email": "manisa.k@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/103.jpg",
+          "image": "/images/personnel/b64a85c45083f3426817.webp"
+        },
+        {
+          "id": "academic-15",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "อาจารย์ ดร.อรรถพล นาขวา",
+          "details": [
+            "สาขาวิชาชีววิทยา"
+          ],
+          "email": "auttpoln@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/1-8.jpg",
+          "image": "/images/personnel/043f1c0b20cb69edec3d.webp"
+        },
+        {
+          "id": "academic-17",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์สราวุฒิ สิทธิกูล",
+          "details": [
+            "สาขาวิชาชีววิทยา"
+          ],
+          "email": "sittigul@gotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/3-8.jpg",
+          "image": "/images/personnel/966d8e7052c09ba99763.webp"
+        },
+        {
+          "id": "academic-18",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.กาญจนา ธนนพคุณ",
+          "details": [
+            "สาขาวิชาชีววิทยา"
+          ],
+          "email": "kanjanawongkuna@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/8-7.jpg",
+          "image": "/images/personnel/9db61771097b76604add.webp"
+        },
+        {
+          "id": "academic-19",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ชนิกาญจน์ จันทร์มาทอง",
+          "details": [
+            "สาขาวิชาชีววิทยา"
+          ],
+          "email": "chanikanjunmatong@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/12721933_10156726502645192_1273411522_n.jpg",
+          "image": "/images/personnel/15844d82ff6aea117a7f.webp"
+        },
+        {
+          "id": "academic-20",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.วราภรณ์ ผาลี",
+          "details": [
+            "สาขาวิชาชีววิทยา"
+          ],
+          "email": "waraporn.noikong@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/9-8.jpg",
+          "image": "/images/personnel/e1856197e4efc1b10fcd.webp"
+        },
+        {
+          "id": "academic-21",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "รองศาสตราจารย์ ดร.ธัชคณิน จงจิตวิมล",
+          "details": [
+            "สาขาวิชาชีววิทยา"
+          ],
+          "email": "touchkanin@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/map_l.jpg",
+          "image": "/images/personnel/6381ebecb5d4330dcdc6.webp"
+        },
+        {
+          "id": "academic-22",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.เรืองวุฒิ ชุติมา",
+          "details": [
+            "สาขาวิชาชีววิทยา"
+          ],
+          "email": "ruangwut@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/7-8.jpg",
+          "image": "/images/personnel/f39c4c9fe51937870eee.webp"
+        },
+        {
+          "id": "academic-23",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.กีรติ ตันเรือน",
+          "details": [
+            "สาขาวิชาชีววิทยา"
+          ],
+          "email": "keerati.t@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/21.jpg",
+          "image": "/images/personnel/244d684131726c61f59f.webp"
+        },
+        {
+          "id": "academic-24",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.สิทธิชัย อุดก่ำ",
+          "details": [
+            "สาขาวิชาชีววิทยา"
+          ],
+          "email": "dr.won@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/20.jpg",
+          "image": "/images/personnel/c66e17a2310fde21df4a.webp"
+        },
+        {
+          "id": "academic-25",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.อรุณลักษณ์ โชตินาครินทร์",
+          "details": [
+            "สาขาวิชาชีววิทยา"
+          ],
+          "email": "siriangkanakun@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/08/IMG_5823.jpg",
+          "image": "/images/personnel/ff5231c0f28ef66dfa92.webp"
+        },
+        {
+          "id": "academic-27",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.อุไรวรรณ จิตต์บุรุษ",
+          "details": [
+            "สาขาวิชาคณิตศาสตร์"
+          ],
+          "email": "uraiwankong@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/3-7.jpg",
+          "image": "/images/personnel/a2ebd29c2271accfcc73.webp"
+        },
+        {
+          "id": "academic-28",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "รองศาสตราจารย์ ดร.วิโรจน์ ติ๊กจ๊ะ",
+          "details": [
+            "สาขาวิชาวิทยาศาสตร์ศึกษา"
+          ],
+          "email": "wirottik@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/5-6.jpg",
+          "image": "/images/personnel/5074329bf877067d1d86.webp"
+        },
+        {
+          "id": "academic-29",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.อรรถพล ภูมิลา",
+          "details": [
+            "สาขาวิชาคณิตศาสตร์"
+          ],
+          "email": "atpa@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/4-8.jpg",
+          "image": "/images/personnel/692c0a486f354a9e9656.webp"
+        },
+        {
+          "id": "academic-30",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "รองศาสตราจารย์ ดร.ไพโรจน์ เยียระยง",
+          "details": [
+            "สาขาวิชาคณิตศาสตร์"
+          ],
+          "email": "pairote0027@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/2-5.jpg",
+          "image": "/images/personnel/049ec2a1d0a3ed28bf45.webp"
+        },
+        {
+          "id": "academic-32",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "รองศาสตราจารย์ ดร.จิตติพร ตังควิเวชกุล",
+          "details": [
+            "สาขาวิชาคณิตศาสตร์"
+          ],
+          "email": "j_suwannawit@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/7-7.jpg",
+          "image": "/images/personnel/4092fb8d0a36dcdebc85.webp"
+        },
+        {
+          "id": "academic-33",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์รัชดาภรณ์ ทิมัน",
+          "details": [
+            "สาขาวิชาคณิตศาสตร์"
+          ],
+          "email": "kook_kik29@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/9-7.jpg",
+          "image": "/images/personnel/023276158c9a7015ede0.webp"
+        },
+        {
+          "id": "academic-34",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.สลิลทิพย์ แดงกองโค",
+          "details": [
+            "สาขาวิชาคณิตศาสตร์"
+          ],
+          "email": "dsalinthip@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/6-9.jpg",
+          "image": "/images/personnel/4ebc19c21f626720dcd6.webp"
+        },
+        {
+          "id": "academic-35",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "อาจารย์ชฎารัตน์ ถาปัน",
+          "details": [
+            "สาขาวิชาคณิตศาสตร์"
+          ],
+          "email": "chadarat@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/8-6.jpg",
+          "image": "/images/personnel/3688d7e621d8371a5604.webp"
+        },
+        {
+          "id": "academic-36",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.พงษ์พันธ์ จุลทา",
+          "details": [
+            "สาขาวิชาคณิตศาสตร์"
+          ],
+          "email": "pongpunjulatha@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/11-1.jpg",
+          "image": "/images/personnel/d725d2e1935936c379ac.webp"
+        },
+        {
+          "id": "academic-37",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.วรรณพร สุริยะกาศ",
+          "details": [
+            "สาขาวิชาคณิตศาสตร์"
+          ],
+          "email": "suriyakat@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/5-1-2.jpg",
+          "image": "/images/personnel/33aa7cc67bf5d5eb5e30.webp"
+        },
+        {
+          "id": "academic-38",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "รองศาสตราจารย์ ดร.ณัฏฐินี ดีแท้",
+          "details": [
+            "สาขาวิชาวิทยาการข้อมูลและการจัดการสารสนเทศ"
+          ],
+          "email": "natthineed@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2024/10/489.jpg",
+          "image": "/images/personnel/3f13c1d8a1cf65d7fe9e.webp"
+        },
+        {
+          "id": "academic-39",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.บัญชา ศรีสมบัติ",
+          "details": [
+            "สาขาวิชาวิทยาการข้อมูลและการจัดการสารสนเทศ"
+          ],
+          "email": "cha_srisombut@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/2-4.jpg",
+          "image": "/images/personnel/3f91235cf9b5bebe1749.webp"
+        },
+        {
+          "id": "academic-40",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ศุภนิช เจริญสุข",
+          "details": [
+            "สาขาวิชาวิทยาการข้อมูลและการจัดการสารสนเทศ"
+          ],
+          "email": "suppanit_nit@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/3-6.jpg",
+          "image": "/images/personnel/bdc06f2cd59b4ba63a53.webp"
+        },
+        {
+          "id": "academic-41",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ศรัญญา ทองสุข",
+          "details": [
+            "สาขาวิชาวิทยาการข้อมูลและการจัดการสารสนเทศ"
+          ],
+          "email": "s_thongsook@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/6-8.jpg",
+          "image": "/images/personnel/bd8dc6f1f5edcfca2770.webp"
+        },
+        {
+          "id": "academic-42",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ปาณิสรา หาดขุนทด",
+          "details": [
+            "สาขาวิชาวิทยาการคอมพิวเตอร์"
+          ],
+          "email": "panisara.h@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2024/07/13059.jpg",
+          "image": "/images/personnel/9a1711feafc1d88c8588.webp"
+        },
+        {
+          "id": "academic-43",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "อาจารย์เทพธิทัต เขียวคำ",
+          "details": [
+            "สาขาวิชาวิทยาการข้อมูลและการจัดการสารสนเทศ"
+          ],
+          "email": "theptithut.k@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/9-6.jpg",
+          "image": "/images/personnel/b1da943c88b62f0d928c.webp"
+        },
+        {
+          "id": "academic-44",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.เอกภพ จันทร์สุคนธ์",
+          "details": [
+            "สาขาวิชาสาธารณสุขศาสตร์"
+          ],
+          "email": "pluemrak@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/7-6.jpg",
+          "image": "/images/personnel/f4f1b81db541ab4e835c.webp"
+        },
+        {
+          "id": "academic-45",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ยุวดี ตรงต่อกิจ",
+          "details": [
+            "สาขาวิชาสาธารณสุขศาสตร์"
+          ],
+          "email": "ytrongtokit@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/4-6.jpg",
+          "image": "/images/personnel/24f27cd705b8c828232d.webp"
+        },
+        {
+          "id": "academic-47",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.กู้เกียรติ ก้อนแก้ว",
+          "details": [
+            "สาขาวิชาสาธารณสุขศาสตร์"
+          ],
+          "email": "kukietk@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/6-7.jpg",
+          "image": "/images/personnel/6c4b07bc4bf3b4a06643.webp"
+        },
+        {
+          "id": "academic-48",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.วิภาดา ศรีเจริญ",
+          "details": [
+            "สาขาวิชาสาธารณสุขศาสตร์"
+          ],
+          "email": "newwiphada@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/8-4.jpg",
+          "image": "/images/personnel/cea63b5e22a8b1e887b8.webp"
+        },
+        {
+          "id": "academic-49",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "อาจารย์อภิรักษ์ แสนใจ",
+          "details": [
+            "สาขาวิชาสาธารณสุขศาสตร์"
+          ],
+          "email": "apirak.s@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/16.jpg",
+          "image": "/images/personnel/6569c51116adb6e858bd.webp"
+        },
+        {
+          "id": "academic-50",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ธนวัตร์ คล้ายแท้",
+          "details": [
+            "ฟิสิกส์ (ฟิสิกส์และอุปกรณ์ทางการแพทย์)"
+          ],
+          "email": "kthanawat@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/2-3.jpg",
+          "image": "/images/personnel/c7307ceeaa583d58c0c5.webp"
+        },
+        {
+          "id": "academic-51",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.วสุ พันไพศาล",
+          "details": [
+            "ฟิสิกส์ (ฟิสิกส์และอุปกรณ์ทางการแพทย์)"
+          ],
+          "email": "wasu_phy@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/3-5.jpg",
+          "image": "/images/personnel/75557899a205c22dfd19.webp"
+        },
+        {
+          "id": "academic-52",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ฐิติพร เจาะจง",
+          "details": [
+            "ฟิสิกส์ (ฟิสิกส์และอุปกรณ์ทางการแพทย์)"
+          ],
+          "email": "titiporn_ant@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/11.jpg",
+          "image": "/images/personnel/2708e3556a1d65d45d7b.webp"
+        },
+        {
+          "id": "academic-53",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.นววรรณ ทองมี",
+          "details": [
+            "สาขาวิชาวิทยาศาสตร์ศึกษา"
+          ],
+          "email": "navavan_new@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/4-5.jpg",
+          "image": "/images/personnel/db9463caf865cf907376.webp"
+        },
+        {
+          "id": "academic-54",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ไกรลาส มาตรมูล",
+          "details": [
+            "สาขาวิชาวิทยาศาสตร์ศึกษา"
+          ],
+          "email": "Krailas_phy@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/5-5.jpg",
+          "image": "/images/personnel/672bb21eeeb1d644cfa8.webp"
+        },
+        {
+          "id": "academic-55",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "รองศาสตราจารย์ ดร.รัตน์ติพร สําอางค์",
+          "details": [
+            "ฟิสิกส์ (ฟิสิกส์และอุปกรณ์ทางการแพทย์)"
+          ],
+          "email": "rattiphorn_11@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/6-6.jpg",
+          "image": "/images/personnel/9ac8536f7b706ed9a7c6.webp"
+        },
+        {
+          "id": "academic-56",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ภัคกร ปานโพธิ์",
+          "details": [
+            "ฟิสิกส์ (ฟิสิกส์และอุปกรณ์ทางการแพทย์)"
+          ],
+          "email": "kpanpho@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/7-5.jpg",
+          "image": "/images/personnel/75f919fbaf2f28bc50a1.webp"
+        },
+        {
+          "id": "academic-57",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.พิชิตชัย ปิมแปง",
+          "details": [
+            "สาขาวิชาวิทยาศาสตร์ศึกษา"
+          ],
+          "email": "p.pimpang@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/8-3.jpg",
+          "image": "/images/personnel/9fe0b575794159f3cff8.webp"
+        },
+        {
+          "id": "academic-58",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.กฤษ สุจริตตั้งธรรม",
+          "details": [
+            "ฟิสิกส์ (ฟิสิกส์และอุปกรณ์ทางการแพทย์)"
+          ],
+          "email": "sut_krit@yahoo.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/9-4.jpg",
+          "image": "/images/personnel/bab1010192fd2982c81e.webp"
+        },
+        {
+          "id": "academic-59",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "อาจารย์กษมะ ดุรงค์ศักดิ์",
+          "details": [
+            "ฟิสิกส์ (ฟิสิกส์และอุปกรณ์ทางการแพทย์)"
+          ],
+          "email": "offkasama@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/10-2.jpg",
+          "image": "/images/personnel/458b7bb01984b5d5df67.webp"
+        },
+        {
+          "id": "academic-60",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.รัชนู กัดมั่น",
+          "details": [
+            "ฟิสิกส์ (ฟิสิกส์และอุปกรณ์ทางการแพทย์)"
+          ],
+          "email": "nu_katman@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/12.jpg",
+          "image": "/images/personnel/540e63177fd2d95b1f6a.webp"
+        },
+        {
+          "id": "academic-61",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.พงษ์เทพ รักผกาวงศ์",
+          "details": [
+            "สาขาวิชาวิทยาการคอมพิวเตอร์"
+          ],
+          "email": "thep.rux@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/3-4.jpg",
+          "image": "/images/personnel/5282ddcbcea142c4d91c.webp"
+        },
+        {
+          "id": "academic-62",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "รองศาสตราจารย์อุไรวรรณ์ รักผกาวงศ์",
+          "details": [
+            "สาขาวิชาวิทยาการคอมพิวเตอร์"
+          ],
+          "email": "urairux@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/7-4.jpg",
+          "image": "/images/personnel/61d5cd6bcffc278cd788.webp"
+        },
+        {
+          "id": "academic-64",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ชุติพนธ์ ศรีสวัสดิ์",
+          "details": [
+            "สาขาวิชาวิทยาการคอมพิวเตอร์"
+          ],
+          "email": "chutiphon@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/11/DSC_5413.jpg",
+          "image": "/images/personnel/b3ff0462557571582b7a.webp"
+        },
+        {
+          "id": "academic-65",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "อาจารย์ ดร.รติพร สุดเสนาะ",
+          "details": [
+            "สาขาวิชาวิทยาการคอมพิวเตอร์"
+          ],
+          "email": "psrati@yahoo.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/5-4.jpg",
+          "image": "/images/personnel/a05b9b507e854ce982f0.webp"
+        },
+        {
+          "id": "academic-66",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์อรอุมา พร้าโมต",
+          "details": [
+            "สาขาวิชาวิทยาการคอมพิวเตอร์"
+          ],
+          "email": "onbee@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/6-5.jpg",
+          "image": "/images/personnel/62089b63aecf2864977b.webp"
+        },
+        {
+          "id": "academic-67",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.พิมรินทร์ คีรินทร์",
+          "details": [
+            "สาขาวิชาวิทยาการคอมพิวเตอร์"
+          ],
+          "email": "k.song@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/8-2.jpg",
+          "image": "/images/personnel/8c02495820122cdb5346.webp"
+        },
+        {
+          "id": "academic-68",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "อาจารย์ ดร.เสกสรรค์ ศิวิลัย",
+          "details": [
+            "สาขาวิชาวิทยาการคอมพิวเตอร์"
+          ],
+          "email": "sakesan@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/9-3.jpg",
+          "image": "/images/personnel/c059b62fd6a604c1aa8c.webp"
+        },
+        {
+          "id": "academic-69",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.มนตรา ศรีษะแย้ม",
+          "details": [
+            "สาขาวิชาจุลชีววิทยา"
+          ],
+          "email": "srisagam_ssy@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2023/08/IMG_3944.jpeg",
+          "image": "/images/personnel/55e8c7b2e732c571fda4.webp"
+        },
+        {
+          "id": "academic-70",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ นฤมล เถื่อนกูล",
+          "details": [
+            "สาขาวิชาจุลชีววิทยา"
+          ],
+          "email": "to_naruemol@yahoo.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/1-5.jpg",
+          "image": "/images/personnel/e3f84a8cf11d409efb70.webp"
+        },
+        {
+          "id": "academic-71",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ปฏิพันธ์ นันทขว้าง",
+          "details": [
+            "สาขาวิชาจุลชีววิทยา"
+          ],
+          "email": "patipantom263@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/3-3.jpg",
+          "image": "/images/personnel/0293b5b0286bdc0eb5aa.webp"
+        },
+        {
+          "id": "academic-72",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.นพรัตน์ วรรณเทศ",
+          "details": [
+            "สาขาวิชาจุลชีววิทยา"
+          ],
+          "email": "wnopparat@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/4-3.jpg",
+          "image": "/images/personnel/fd91bbb5efa86fda1682.webp"
+        },
+        {
+          "id": "academic-73",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.รำไพ โกฏสืบ",
+          "details": [
+            "สาขาวิชาจุลชีววิทยา"
+          ],
+          "email": "kodsueb@yahoo.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/5-3.jpg",
+          "image": "/images/personnel/1e97f94bce52e92643bd.webp"
+        },
+        {
+          "id": "academic-74",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.สุพัตรา เจริญภักดี บดีรัฐ",
+          "details": [
+            "สาขาวิชาจุลชีววิทยา"
+          ],
+          "email": "supattra.c@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/6-4.jpg",
+          "image": "/images/personnel/a9951dd81ecb5b7e1d1d.webp"
+        },
+        {
+          "id": "academic-75",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.วิสูตร จันทร์อิฐ",
+          "details": [
+            "สาขาวิชาจุลชีววิทยา"
+          ],
+          "email": "wchanit@yahoo.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/8-1.jpg",
+          "image": "/images/personnel/f661e75e6f895de6cadc.webp"
+        },
+        {
+          "id": "academic-77",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "รองศาสตราจารย์ ดร.จิราพัทธ์ แก้วศรีทอง",
+          "details": [
+            "สาขาวิชาคหกรรมศาสตร์"
+          ],
+          "email": "jiraphat@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/2-2.jpg",
+          "image": "/images/personnel/d3ad5cd693ae556fdb49.webp"
+        },
+        {
+          "id": "academic-78",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ผกาวดี ภู่จันทร์",
+          "details": [
+            "สาขาวิชาคหกรรมศาสตร์"
+          ],
+          "email": "pakawadee00@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/3-2.jpg",
+          "image": "/images/personnel/a839b12dfb80a390d346.webp"
+        },
+        {
+          "id": "academic-79",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.วิรัชยา อินทะกันฑ์",
+          "details": [
+            "สาขาวิชาคหกรรมศาสตร์"
+          ],
+          "email": "wirachya.i@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/4-2.jpg",
+          "image": "/images/personnel/94b16726f453de513da7.webp"
+        },
+        {
+          "id": "academic-80",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "อาจารย์ ดร.กุลชญา สิ่วหงวน",
+          "details": [
+            "สาขาวิชาคหกรรมศาสตร์"
+          ],
+          "email": "Kuchaya_orli@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/5-2.jpg",
+          "image": "/images/personnel/25343ca7cb4e097d9baa.webp"
+        },
+        {
+          "id": "academic-81",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "อาจารย์ ดร.กีรติญา สอนเนย",
+          "details": [
+            "สาขาวิชาคหกรรมศาสตร์"
+          ],
+          "email": "keeratiya.s@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/6-3.jpg",
+          "image": "/images/personnel/11222a75e1b88e347546.webp"
+        },
+        {
+          "id": "academic-82",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "อาจารย์ ดร.ไพรวัลย์ ประมัย",
+          "details": [
+            "สาขาวิชาคหกรรมศาสตร์"
+          ],
+          "email": "phaiwan.p@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/7-3.jpg",
+          "image": "/images/personnel/dab707996a18ada36d12.webp"
+        },
+        {
+          "id": "academic-83",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "รองศาสตราจารย์ ดร.ธันวดี ศรีธาวิรัตน์",
+          "details": [
+            "สาขาวิชาวิทยาศาสตร์สิ่งแวดล้อม"
+          ],
+          "email": "T.srithawirat@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/7-2.jpg",
+          "image": "/images/personnel/f5db6473cb30471ac963.webp"
+        },
+        {
+          "id": "academic-84",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.อรชร ฉิมจารย์",
+          "details": [
+            "สาขาวิชาวิทยาศาสตร์สิ่งแวดล้อม"
+          ],
+          "email": "aorsung@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/5-1-1.jpg",
+          "image": "/images/personnel/d0d88c279be257836467.webp"
+        },
+        {
+          "id": "academic-85",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "รองศาสตราจารย์ ดร.สุขสมาน สังโยคะ",
+          "details": [
+            "สาขาวิชาวิทยาศาสตร์สิ่งแวดล้อม"
+          ],
+          "email": "suksaman@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/3-1-1.jpg",
+          "image": "/images/personnel/3c4e003d77048912ca5b.webp"
+        },
+        {
+          "id": "academic-86",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "รองศาสตราจารย์ ดร.ปิยะดา วชิระวงศกร",
+          "details": [
+            "สาขาวิชาวิทยาศาสตร์สิ่งแวดล้อม"
+          ],
+          "email": "piyada333@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/2-1-1.jpg",
+          "image": "/images/personnel/91dce8a4e3d4051b248a.webp"
+        },
+        {
+          "id": "academic-87",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.สุภาวดี น้อยน้ำใส",
+          "details": [
+            "สาขาวิชาวิทยาศาสตร์สิ่งแวดล้อม"
+          ],
+          "email": "Supawadeebum@hotmail.co.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/6-2.jpg",
+          "image": "/images/personnel/9650016d6a7b16ff8cbc.webp"
+        },
+        {
+          "id": "academic-88",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.กิตติพงษ์ สุวรรณราช",
+          "details": [
+            "สาขาวิชาเทคโนโลยีสารสนเทศ"
+          ],
+          "email": "kitti@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/1-3.jpg",
+          "image": "/images/personnel/503b4b8c5b454fc02ca6.webp"
+        },
+        {
+          "id": "academic-90",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "อาจารย์รติวัฒน์ ปารีศรี",
+          "details": [
+            "สาขาวิชาเทคโนโลยีสารสนเทศ"
+          ],
+          "email": "nfuzzy0@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/3-1.jpg",
+          "image": "/images/personnel/a474233ea5bec8dd92c6.webp"
+        },
+        {
+          "id": "academic-91",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ไพฑูรย์ งิ้วทั่ง",
+          "details": [
+            "สาขาวิชาเทคโนโลยีสารสนเทศ"
+          ],
+          "email": "p_ngiwetung@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/5-1.jpg",
+          "image": "/images/personnel/a518c1e4611f078eec50.webp"
+        },
+        {
+          "id": "academic-92",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ธงรบ อักษร",
+          "details": [
+            "สาขาวิชาเทคโนโลยีสารสนเทศ"
+          ],
+          "email": "auxsorn@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2024/03/7885.jpg",
+          "image": "/images/personnel/10a6a96ba1a750455555.webp"
+        },
+        {
+          "id": "academic-93",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.จารย์ภาวินี อินทร์ทอง",
+          "details": [
+            "สาขาวิชาเทคโนโลยีสารสนเทศ"
+          ],
+          "email": "pavinee.int@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/7-1.jpg",
+          "image": "/images/personnel/3c130bf871a12c87c791.webp"
+        },
+        {
+          "id": "academic-94",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.ภวัต ฉิมเล็ก",
+          "details": [
+            "สาขาวิชาเทคโนโลยีสารสนเทศ"
+          ],
+          "email": "pawatjoe@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/8.jpg",
+          "image": "/images/personnel/c0aa298471ce5a0739ae.webp"
+        },
+        {
+          "id": "academic-95",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.พงษ์พิชญ์ เลิศเจริญวุฒา",
+          "details": [
+            "สาขาวิชาเทคโนโลยีสารสนเทศ"
+          ],
+          "email": "pong_pit009@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/4-1.jpg",
+          "image": "/images/personnel/9dd83cc472a66e2cd2f8.webp"
+        },
+        {
+          "id": "academic-96",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "อาจารย์ศุภชัย คนเที่ยง",
+          "details": [
+            "สาขาวิชาเทคโนโลยีสารสนเทศ"
+          ],
+          "email": "supachai_kons@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/9-1.jpg",
+          "image": "/images/personnel/8de46a63f5b70ecd018f.webp"
+        },
+        {
+          "id": "academic-97",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "อาจารย์ ดร.ธนพงศ์ นิตยะประภา",
+          "details": [
+            "สาขาวิชาเทคโนโลยีสารสนเทศ"
+          ],
+          "email": "tanapong.tor@gmail.com",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/10-1.jpg",
+          "image": "/images/personnel/495584419d130b5761b9.webp"
+        },
+        {
+          "id": "academic-98",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.อรรถพล รอดแก้ว",
+          "details": [
+            "สาขาวิชาบูรณาการสุขภาพ ความงาม และสปา"
+          ],
+          "email": "atthaphol_rn@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/08/287555550_429625615680486_6959807676300347010_n.jpg",
+          "image": "/images/personnel/ceaf5c5ee795595bd17b.webp"
+        },
+        {
+          "id": "academic-100",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.จิตศิริน ก้อนคง",
+          "details": [
+            "สาขาวิชาบูรณาการสุขภาพ ความงาม และสปา"
+          ],
+          "email": "chitsirin@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/IMG_4166.jpg",
+          "image": "/images/personnel/0c95609860f36b713893.webp"
+        },
+        {
+          "id": "academic-101",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.สุวิมล ทาริวงศ์",
+          "details": [
+            "สาขาวิชาบูรณาการสุขภาพ ความงาม และสปา"
+          ],
+          "email": "suwimol.t@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2024/10/%E0%B8%94%E0%B8%B5%E0%B9%84%E0%B8%8B%E0%B8%99%E0%B9%8C%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%B1%E0%B8%87%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD-20.jpg",
+          "image": "/images/personnel/c8f1df914e5adbe26c06.webp"
+        },
+        {
+          "id": "academic-102",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ร.ต.อ.หญิง ดร.กิ่งแก้ว สำรวยรื่น",
+          "details": [
+            "สาขาวิชาบูรณาการสุขภาพ ความงาม และสปา"
+          ],
+          "email": "kingkaew.s@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/IMG_4569.jpg",
+          "image": "/images/personnel/31989c3a59e4b1b77784.webp"
+        },
+        {
+          "id": "academic-103",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "อาจารย์ศรีไพร พรหมชาติ",
+          "details": [
+            "สาขาวิชาคหกรรมศาสตร์"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2026/10/345267.jpg",
+          "image": "/images/personnel/b88402c22e36c65f8596.webp"
+        },
+        {
+          "id": "academic-104",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "ผู้ช่วยศาสตราจารย์ ดร.นนทพร รัตนจักร์",
+          "details": [
+            "สาขาวิชาชีววิทยา"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2026/10/Professional-Academic-Portrait.png",
+          "image": "/images/personnel/fef501ee14b37f329680.webp"
+        },
+        {
+          "id": "academic-105",
+          "group": "academic",
+          "section": "คณาจารย์คณะวิทยาศาสตร์และเทคโนโลยี",
+          "name": "อาจารย์ ดร.นาวี จันทฤทธิ์",
+          "details": [
+            "สาขาวิชาเคมี"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/staff_academic/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2024/09/460984284_848816700697597_5016204300035641257_n.jpg",
+          "image": "/images/personnel/7d39201a0a54692283ef.webp"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "label": "บุคลากรสายสนับสนุน",
+      "source": "https://science.psru.ac.th/staff_support/",
+      "items": [
+        {
+          "id": "support-1",
+          "group": "support",
+          "section": "เจ้าหน้าที่สำนักงานคณบดี",
+          "name": "นางสมควร คำลือ",
+          "details": [
+            "ตำแหน่ง : เจ้าหน้าที่บริหารงานทั่วไป",
+            "ระดับ : ชำนาญการ"
+          ],
+          "email": "somkuan.k@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/02/Dicut.jpg",
+          "image": "/images/personnel/d939271d46783b4aa0df.webp"
+        },
+        {
+          "id": "support-2",
+          "group": "support",
+          "section": "เจ้าหน้าที่สำนักงานคณบดี",
+          "name": "นางกัญญาวีร์ สมนึก",
+          "details": [
+            "ตำแหน่ง : เจ้าหน้าที่บริหารงานทั่วไป",
+            "ระดับ : ชำนาญการ"
+          ],
+          "email": "kanyawee122@gmail.com",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/3-12.jpg",
+          "image": "/images/personnel/c87d351eb08e8fc82f57.webp"
+        },
+        {
+          "id": "support-3",
+          "group": "support",
+          "section": "เจ้าหน้าที่สำนักงานคณบดี",
+          "name": "นายณัฐชานนท์ ดอนเขียวไพร",
+          "details": [
+            "ตำแหน่ง : นักวิชาการศึกษา",
+            "ระดับ : ชำนาญการ"
+          ],
+          "email": "coke3666@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/6-13.jpg",
+          "image": "/images/personnel/58289c93ff1c8f554c62.webp"
+        },
+        {
+          "id": "support-4",
+          "group": "support",
+          "section": "เจ้าหน้าที่สำนักงานคณบดี",
+          "name": "นางสาวสุกัญญา สมุทรเขตร์",
+          "details": [
+            "ตำแหน่ง : นักวิชาการศึกษา",
+            "ระดับ : ชำนาญการ"
+          ],
+          "email": "sukanya_samut@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/4-12.jpg",
+          "image": "/images/personnel/d4b44cad2152ca350a1b.webp"
+        },
+        {
+          "id": "support-5",
+          "group": "support",
+          "section": "เจ้าหน้าที่สำนักงานคณบดี",
+          "name": "นางสาวตรีรัตน์ พิทักษ์สืบสกุล",
+          "details": [
+            "ตำแหน่ง : เจ้าหน้าที่บริหารงานทั่วไป",
+            "ระดับ : ชำนาญการ"
+          ],
+          "email": "treeath_nat@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/8-9.jpg",
+          "image": "/images/personnel/548867dcf2ee2dca1ac2.webp"
+        },
+        {
+          "id": "support-8",
+          "group": "support",
+          "section": "เจ้าหน้าที่สำนักงานคณบดี",
+          "name": "นายณัฐพงศ์ หงษ์ผ้วย",
+          "details": [
+            "ตำแหน่ง : เจ้าหน้าที่บริหารงานทั่วไป",
+            "ระดับ : ชำนาญการ"
+          ],
+          "email": "nattapong.h@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2026/05/%E0%B8%93%E0%B8%B1%E0%B8%90%E0%B8%9E%E0%B8%87%E0%B8%A8%E0%B9%8C.jpg",
+          "image": "/images/personnel/cbf50612da2daa516798.webp"
+        },
+        {
+          "id": "support-9",
+          "group": "support",
+          "section": "เจ้าหน้าที่สำนักงานคณบดี",
+          "name": "ว่าที่ ร.ต.หญิง ศิริวิมล อู่ทองมาก",
+          "details": [
+            "ตำแหน่ง : เจ้าหน้าที่บริหารงานทั่วไป",
+            "ระดับ : ปฏิบัติการ"
+          ],
+          "email": "Siriwimon_Tig@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/14-2.jpg",
+          "image": "/images/personnel/c93b7d8073d6838f0ac6.webp"
+        },
+        {
+          "id": "support-33",
+          "group": "support",
+          "section": "เจ้าหน้าที่สำนักงานคณบดี",
+          "name": "นางสาวมัณทนา เป็งยาวงค์",
+          "details": [
+            "ตำแหน่ง : นักวิชาการศึกษา",
+            "ระดับ : ปฏิบัติการ"
+          ],
+          "email": "manthana.p@psru.ac.th.com",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2026/05/%E0%B8%A1%E0%B8%B1%E0%B8%93%E0%B8%97%E0%B8%99%E0%B8%B2.jpg",
+          "image": "/images/personnel/fdb6c7cef9c1bbc57c32.webp"
+        },
+        {
+          "id": "support-34",
+          "group": "support",
+          "section": "เจ้าหน้าที่สำนักงานคณบดี",
+          "name": "นายเฉลิมพล พุ่มด้วง",
+          "details": [
+            "ตำแหน่ง : ช่างเครื่องยนต์",
+            "ระดับ : ปฏิบัติการ"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2026/05/%E0%B9%80%E0%B8%89%E0%B8%A5%E0%B8%B4%E0%B8%A1%E0%B8%9E%E0%B8%A5.jpeg",
+          "image": "/images/personnel/56751263a7295690b66c.webp"
+        },
+        {
+          "id": "support-35",
+          "group": "support",
+          "section": "เจ้าหน้าที่สำนักงานคณบดี",
+          "name": "นางสาวณัฐธยาน์ เฟื่องห้อย",
+          "details": [
+            "ตำแหน่ง : นักวิชาการคอมพิวเตอร์",
+            "ระดับ : ปฏิบัติการ"
+          ],
+          "email": "nuttaya.f@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2026/10/%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%9E%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B9%80%E0%B8%97%E0%B8%A3%E0%B8%95%E0%B8%8A%E0%B8%B2%E0%B8%A2%E0%B8%AB%E0%B8%99%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%99%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%AA%E0%B8%B9%E0%B8%97%E0%B8%9A%E0%B8%99%E0%B8%9E%E0%B8%B7%E0%B9%89%E0%B8%99%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%82%E0%B8%B2%E0%B8%A7-Photoroom.png",
+          "image": "/images/personnel/44741ceebd6068f24842.webp"
+        },
+        {
+          "id": "support-19",
+          "group": "support",
+          "section": "เจ้าหน้าที่ประจำศูนย์วิทยาศาสตร์",
+          "name": "นายอนุรักษ์ จิตต์บึงพร้าว",
+          "details": [
+            "ตำแหน่ง : นักวิทยาศาสตร์",
+            "ระดับ : ปฏิบัติการ"
+          ],
+          "email": "zoom_kkk@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/6-12.jpg",
+          "image": "/images/personnel/83df4c1bdb3429b534aa.webp"
+        },
+        {
+          "id": "support-18",
+          "group": "support",
+          "section": "เจ้าหน้าที่ประจำศูนย์วิทยาศาสตร์",
+          "name": "นายวีระศักดิ์ ทองอ่อน",
+          "details": [
+            "ตำแหน่ง : นักวิทยาศาสตร์",
+            "ระดับ : ชำนาญการ"
+          ],
+          "email": "Thongonkap@gmail.com",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/4-11.jpg",
+          "image": "/images/personnel/60a53b62be0e1edcd6aa.webp"
+        },
+        {
+          "id": "support-17",
+          "group": "support",
+          "section": "เจ้าหน้าที่ประจำศูนย์วิทยาศาสตร์",
+          "name": "นางสาวศิริรัตน์ พันธ์เรือง",
+          "details": [
+            "ตำแหน่ง : นักวิทยาศาสตร์",
+            "ระดับ : ชำนาญการ"
+          ],
+          "email": "sirirat_p@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/2-8.jpg",
+          "image": "/images/personnel/89882c6b6033ad65ec14.webp"
+        },
+        {
+          "id": "support-16",
+          "group": "support",
+          "section": "เจ้าหน้าที่ประจำศูนย์วิทยาศาสตร์",
+          "name": "ดร.วันเพ็ญ ตรงต่อกิจ",
+          "details": [
+            "ตำแหน่ง : นักวิทยาศาสตร์",
+            "ระดับ : ชำนาญการ"
+          ],
+          "email": "wonphen2@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/5-8.jpg",
+          "image": "/images/personnel/19b0c3311c21bfa0e7e3.webp"
+        },
+        {
+          "id": "support-15",
+          "group": "support",
+          "section": "เจ้าหน้าที่ประจำศูนย์วิทยาศาสตร์",
+          "name": "นายเชาวลิต พึ่งแตง",
+          "details": [
+            "ตำแหน่ง : นักวิทยาศาสตร์",
+            "ระดับ : ชำนาญการ"
+          ],
+          "email": "koorama@thaimail.com",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/3-11.jpg",
+          "image": "/images/personnel/0c4fae09aa702da1d2ac.webp"
+        },
+        {
+          "id": "support-14",
+          "group": "support",
+          "section": "เจ้าหน้าที่ประจำศูนย์วิทยาศาสตร์",
+          "name": "นางสาวมาลินี เห็มลา",
+          "details": [
+            "ตำแหน่ง : เจ้าหน้าที่บริหารงานทั่วไป",
+            "ระดับ : ชำนาญการ"
+          ],
+          "email": null,
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/1-11.jpg",
+          "image": "/images/personnel/71e2c05b3dee7d9f4649.webp"
+        },
+        {
+          "id": "support-31",
+          "group": "support",
+          "section": "เจ้าหน้าที่ประจำห้องปฏิบัติการ",
+          "name": "นางสาวธัญลักษณ์ ชูศรี",
+          "details": [
+            "ตำแหน่ง : นักวิทยาศาสตร์",
+            "ระดับ : ปฏิบัติการ"
+          ],
+          "email": "Thanyalak.c@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/15-1.jpg",
+          "image": "/images/personnel/04a4c1dbbf136205ae9d.webp"
+        },
+        {
+          "id": "support-29",
+          "group": "support",
+          "section": "เจ้าหน้าที่ประจำห้องปฏิบัติการ",
+          "name": "นางสาวอรวรรณ บวบดี",
+          "details": [
+            "ตำแหน่ง : นักวิทยาศาสตร์",
+            "ระดับ : ปฏิบัติการ"
+          ],
+          "email": "ounun_aorawan@hotmail.co.th",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/16-2.jpg",
+          "image": "/images/personnel/09109c2aac4604ef2f4a.webp"
+        },
+        {
+          "id": "support-28",
+          "group": "support",
+          "section": "เจ้าหน้าที่ประจำห้องปฏิบัติการ",
+          "name": "นางสาวเพียงใจ พรหมเสน",
+          "details": [
+            "ตำแหน่ง : นักวิทยาศาสตร์",
+            "ระดับ : ปฏิบัติการ"
+          ],
+          "email": "piengjai.p@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2023/09/S__4284434.jpg",
+          "image": "/images/personnel/8f6140cabfc5a1ffbb1b.webp"
+        },
+        {
+          "id": "support-26",
+          "group": "support",
+          "section": "เจ้าหน้าที่ประจำห้องปฏิบัติการ",
+          "name": "นางสาวสุสิตรา สิงโสม",
+          "details": [
+            "ตำแหน่ง : นักวิชาการโภชนาการ",
+            "ระดับ : ชำนาญการ"
+          ],
+          "email": "gray_susi@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/7-10.jpg",
+          "image": "/images/personnel/6f391740fbbdc55c9810.webp"
+        },
+        {
+          "id": "support-25",
+          "group": "support",
+          "section": "เจ้าหน้าที่ประจำห้องปฏิบัติการ",
+          "name": "นางสาวรุ่งฤดี ล่ำชม",
+          "details": [
+            "ตำแหน่ง : นักวิชาการศึกษา",
+            "ระดับ : ปฏิบัติการ"
+          ],
+          "email": "roongrudee27@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/6-11.jpg",
+          "image": "/images/personnel/4119d96699645a2abdc5.webp"
+        },
+        {
+          "id": "support-24",
+          "group": "support",
+          "section": "เจ้าหน้าที่ประจำห้องปฏิบัติการ",
+          "name": "นางสาวสุพัตรา เอี่ยมนาค",
+          "details": [
+            "ตำแหน่ง : นักวิทยาศาสตร์",
+            "ระดับ : ชำนาญการ"
+          ],
+          "email": "saa_pl@hotmail.com",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/5-7.jpg",
+          "image": "/images/personnel/de1f5b46cbaeb1c2b370.webp"
+        },
+        {
+          "id": "support-22",
+          "group": "support",
+          "section": "เจ้าหน้าที่ประจำห้องปฏิบัติการ",
+          "name": "นายหาญณรงค์ สันติสุข",
+          "details": [
+            "ตำแหน่ง : นักวิชาการศึกษา",
+            "ระดับ : ปฏิบัติการ"
+          ],
+          "email": "hannarong.s@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2022/06/2-7.jpg",
+          "image": "/images/personnel/0e6faafbe29886556db1.webp"
+        },
+        {
+          "id": "support-11",
+          "group": "support",
+          "section": "เจ้าหน้าที่ประจำห้องปฏิบัติการ",
+          "name": "นายจารุกิตติ์ บานเช้า",
+          "details": [
+            "ตำแหน่ง : นักวิทยาศาสตร์",
+            "ระดับ : ปฏิบัติการ"
+          ],
+          "email": "Jarukit.b@psru.ac.th",
+          "source": "https://science.psru.ac.th/staff_support/",
+          "sourceImage": "https://science.psru.ac.th/wp-content/uploads/2026/07/%E0%B8%88%E0%B8%B2%E0%B8%A3%E0%B8%B8.jpg",
+          "image": "/images/personnel/211c1760aa9ff90bd24b.webp"
+        }
+      ]
+    }
+  ],
+  "imageFailures": []
+}

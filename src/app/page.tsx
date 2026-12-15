@@ -1,0 +1,114 @@
+import { Suspense } from "react";
+import { Hero } from "@/components/home/hero";
+import { NewsCenter } from "@/components/home/news-center";
+import { ProgramExplorer } from "@/components/home/program-explorer";
+import { ResearchSection } from "@/components/home/research-section";
+import { SmartSection } from "@/components/home/smart-section";
+import { FacebookSection } from "@/components/home/facebook-section";
+import { StudentAdmission } from "@/components/home/student-admission";
+import { FacultyVideo } from "@/components/home/faculty-video";
+import "./home-categories.css";
+import { AlbumSection } from "@/components/home/album-section";
+import { TextLink } from "@/components/ui/links";
+import { getWordpressNews } from "@/lib/integrations/wordpress";
+import { getPrograms } from "@/lib/integrations/programs";
+import { getResearchNews } from "@/lib/integrations/research";
+import { getSmartServices } from "@/lib/integrations/smart";
+export const revalidate = 900;
+function ContentLoading({ name }: { name: string }) {
+  return (
+    <div className="loading-state" role="status">
+      กำลังโหลด{name}จากเว็บไซต์คณะ…
+      <div className="skeleton" />
+    </div>
+  );
+}
+async function News() {
+  return <NewsCenter result={await getWordpressNews()} />;
+}
+async function Programs() {
+  return <ProgramExplorer result={await getPrograms()} />;
+}
+async function Research() {
+  return <ResearchSection result={await getResearchNews()} />;
+}
+async function Smart() {
+  return <SmartSection result={await getSmartServices()} />;
+}
+export default function Home() {
+  return (
+    <main id="main" className="home-page" tabIndex={-1}>
+      <Hero />
+      <div
+        className="home-category learning-category"
+        data-home-category="learning"
+      >
+        <section
+          className="section programs-section"
+          id="programs"
+          aria-labelledby="programs-title"
+        >
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <h2 id="programs-title">หลักสูตรและการสมัครเรียน</h2>
+                <p>สำรวจหลักสูตรวิทยาศาสตร์และเทคโนโลยีจากฐานข้อมูลคณะ</p>
+              </div>
+              <TextLink href="/programs">ดูหลักสูตรทั้งหมด</TextLink>
+            </div>
+            <Suspense fallback={<ContentLoading name="หลักสูตร" />}>
+              <Programs />
+            </Suspense>
+          </div>
+        </section>
+        <FacultyVideo />
+        <div className="container admission-category">
+          <StudentAdmission />
+        </div>
+      </div>
+      <div
+        className="home-category stories-category"
+        data-home-category="stories"
+      >
+        <section
+          className="section news-section"
+          id="news"
+          aria-labelledby="news-title"
+        >
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <h2 id="news-title">ข่าวสารและกิจกรรม</h2>
+                <p>ข่าวสาร กิจกรรม และประกาศจากคณะ</p>
+              </div>
+              <TextLink href="/news">ข่าวทั้งหมด</TextLink>
+            </div>
+            <Suspense fallback={<ContentLoading name="ข่าวสาร" />}>
+              <News />
+            </Suspense>
+          </div>
+        </section>
+        <FacebookSection />
+        <AlbumSection />
+      </div>
+      <Suspense
+        fallback={
+          <section className="container section">
+            <ContentLoading name="ข่าววิจัย" />
+          </section>
+        }
+      >
+        <Research />
+      </Suspense>
+      <Suspense
+        fallback={
+          <section className="container section">
+            <ContentLoading name="บริการ" />
+          </section>
+        }
+      >
+        <Smart />
+      </Suspense>
+    </main>
+  );
+}
