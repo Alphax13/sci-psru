@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -19,11 +20,19 @@ export default function GalleryPage() {
       <div className="faculty-intro">
         <div className="container">
           <nav className="faculty-breadcrumb" aria-label="เส้นทางหน้าเว็บ">
-            <Link href="/">หน้าแรก</Link>
-            <span aria-current="page">ภาพกิจกรรม</span>
+            <Link href="/">
+              <T text="หน้าแรก" />
+            </Link>
+            <span aria-current="page">
+              <T text="ภาพกิจกรรม" />
+            </span>
           </nav>
-          <h1>ภาพกิจกรรม</h1>
-          <p>เรื่องราวและบรรยากาศของชาวคณะวิทยาศาสตร์และเทคโนโลยี</p>
+          <h1>
+            <T text="ภาพกิจกรรม" />
+          </h1>
+          <p>
+            <T text="เรื่องราวและบรรยากาศของชาวคณะวิทยาศาสตร์และเทคโนโลยี" />
+          </p>
         </div>
       </div>
       <div className="container faculty-gallery-index">
@@ -48,7 +57,7 @@ export default function GalleryPage() {
                 <Link href={item.path}>{item.title}</Link>
               </h2>
               <Link className="text-link" href={item.path}>
-                ดูภาพกิจกรรม
+                <T text="ดูภาพกิจกรรม" />
                 <ArrowRight size={17} aria-hidden="true" />
               </Link>
             </article>
@@ -56,14 +65,18 @@ export default function GalleryPage() {
         </div>
         {!items.length && (
           <p className="empty-state" role="status">
-            ขณะนี้ไม่สามารถแสดงภาพกิจกรรมได้
+            <T text="ขณะนี้ไม่สามารถแสดงภาพกิจกรรมได้" />
           </p>
         )}
         <div className="faculty-gallery-more">
-          <h2>ความภูมิใจของชาว SCI</h2>
-          <p>ชมสไลด์ภาพจากอัลบั้ม Facebook ของคณะบนหน้าแรก</p>
+          <h2>
+            <T text="ความภูมิใจของชาว SCI" />
+          </h2>
+          <p>
+            <T text="ชมสไลด์ภาพจากอัลบั้ม Facebook ของคณะบนหน้าแรก" />
+          </p>
           <Link className="button" href="/#album">
-            ชมสไลด์ภาพ
+            <T text="ชมสไลด์ภาพ" />
           </Link>
         </div>
       </div>

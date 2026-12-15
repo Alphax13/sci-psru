@@ -5,18 +5,14 @@ const nextConfig: NextConfig = {
     ? { output: "export", trailingSlash: true, distDir: "out" }
     : {}),
   agentRules: false,
-  experimental: { agentUpgrade: false },
+  experimental: {
+    agentUpgrade: false,
+    serverActions: { bodySizeLimit: "5mb" },
+  },
   poweredByHeader: false,
   images: {
     unoptimized: process.env.STATIC_EXPORT === "true",
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "science.psru.ac.th",
-        pathname: "/wp-content/uploads/**",
-        search: "",
-      },
-    ],
+    remotePatterns: [],
   },
   async headers() {
     if (process.env.STATIC_EXPORT === "true") return [];

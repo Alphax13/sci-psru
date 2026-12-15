@@ -1,0 +1,490 @@
+{
+  "หน้าแรก": ["Home", "首页"],
+  "ภาพกิจกรรม": ["Photo gallery", "活动相册"],
+  "กำลังโหลดเอกสาร…": ["Loading documents…", "正在加载文件…"],
+  "ข้อมูลจากเว็บไซต์คณะ · นำเข้าเมื่อ": [
+    "Faculty website · Imported",
+    "学院网站 · 导入于"
+  ],
+  "· แสดงตามข้อมูลที่เผยแพร่ ณ วันที่นำเข้า": [
+    "· As published on the import date",
+    "· 以导入时发布的信息为准"
+  ],
+  "กลับไปภาพกิจกรรมทั้งหมด": ["Back to gallery", "返回活动相册"],
+  "การเข้าถึงเว็บไซต์": ["Accessibility", "无障碍访问"],
+  "เว็บไซต์นี้ออกแบบให้ใช้งานด้วยแป้นพิมพ์และโปรแกรมอ่านหน้าจอ โดยตั้งเป้าตาม WCAG 2.2 ระดับ AA ผลการทดสอบและข้อจำกัดที่พบอยู่ระหว่างการประเมินก่อนเผยแพร่": [
+    "This site supports keyboard and screen reader navigation. We aim to meet WCAG 2.2 AA and are assessing test results and limitations before launch.",
+    "本站支持键盘和屏幕阅读器，目标为 WCAG 2.2 AA，上线前正在评估测试结果和限制。"
+  ],
+  "การใช้งานด้วยแป้นพิมพ์": ["Keyboard navigation", "键盘操作"],
+  "ใช้ Tab และ Shift+Tab เพื่อย้ายโฟกัส Enter เพื่อเปิดลิงก์ และ Escape เพื่อปิดเมนูมือถือ มีลิงก์ข้ามไปยังเนื้อหาหลักที่จุดเริ่มต้นของหน้า": [
+    "Use Tab and Shift+Tab to move focus, Enter to open links and Escape to close the mobile menu. A skip link appears at the start of each page.",
+    "使用 Tab 和 Shift+Tab 移动焦点，按 Enter 打开链接，按 Escape 关闭手机菜单。页面开头提供跳至正文的链接。"
+  ],
+  "แจ้งปัญหาการเข้าถึง": ["Report an accessibility issue", "报告无障碍问题"],
+  "หากพบเนื้อหาหรือบริการที่เข้าถึงไม่ได้ โปรดแจ้งหน้าที่พบปัญหา อุปกรณ์ และเบราว์เซอร์ ผ่าน": [
+    "Please include the page, device and browser when reporting an issue via",
+    "如遇访问问题，请提供页面、设备和浏览器信息并通过以下方式联系"
+  ],
+  "ช่องทางติดต่อคณะ": ["Faculty contacts", "学院联系方式"],
+  "เอกสารและบริการภายนอกอยู่ภายใต้การดูแลของเว็บไซต์ต้นทาง": [
+    "External sites manage their own documents and services.",
+    "外部文件和服务由相应网站管理。"
+  ],
+  "กลับหน้าแรก": ["Back to home", "返回首页"],
+  "ไม่สามารถแสดงหน้านี้ได้ในขณะนี้": [
+    "Page temporarily unavailable",
+    "页面暂时无法访问"
+  ],
+  "กรุณาลองใหม่อีกครั้ง หรือกลับไปหน้าแรก": [
+    "Please try again or return home.",
+    "请重试或返回首页。"
+  ],
+  "ลองอีกครั้ง": ["Try again", "重试"],
+  "เรื่องราวและบรรยากาศของชาวคณะวิทยาศาสตร์และเทคโนโลยี": [
+    "Stories and moments from the Faculty of Science and Technology",
+    "理工学院的故事和精彩瞬间"
+  ],
+  "ดูภาพกิจกรรม": ["View photos", "查看活动照片"],
+  "ขณะนี้ไม่สามารถแสดงภาพกิจกรรมได้": [
+    "Photos are temporarily unavailable.",
+    "照片暂时无法显示。"
+  ],
+  "ความภูมิใจของชาว SCI": ["SCI achievements", "学院荣誉"],
+  "ชมสไลด์ภาพจากอัลบั้ม Facebook ของคณะบนหน้าแรก": [
+    "See the slideshow from our Facebook album on the homepage.",
+    "在首页浏览学院 Facebook 相册幻灯片。"
+  ],
+  "ชมสไลด์ภาพ": ["View slideshow", "观看幻灯片"],
+  "ข้ามไปยังเนื้อหาหลัก": ["Skip to main content", "跳至正文"],
+  "มหาวิทยาลัยราชภัฏพิบูลสงคราม": [
+    "Pibulsongkram Rajabhat University",
+    "披博颂堪皇家大学"
+  ],
+  "สำหรับนักศึกษา": ["For students", "学生专区"],
+  "ข่าวสารและกิจกรรม": ["News and events", "新闻与活动"],
+  "กำลังโหลดข่าวจากเว็บไซต์คณะ…": ["Loading faculty news…", "正在加载学院新闻…"],
+  "กำลังโหลดข่าว…": ["Loading news…", "正在加载新闻…"],
+  "ข่าวสาร": ["News", "新闻"],
+  "ติดตามข่าว ประกาศ และความเคลื่อนไหวจากคณะ": [
+    "News, announcements and updates from the faculty",
+    "学院新闻、公告与动态"
+  ],
+  "หมวดหมู่:": ["Category", "类别"],
+  "ไม่พบหน้าที่ต้องการ": ["Page not found", "找不到页面"],
+  "หน้าที่คุณกำลังค้นหาอาจถูกย้าย กรุณากลับหน้าแรกหรือใช้เมนูหลัก": [
+    "The page may have moved. Return home or use the main menu.",
+    "页面可能已移动，请返回首页或使用主菜单。"
+  ],
+  "กำลังโหลด": ["Loading ", "正在加载"],
+  "จากเว็บไซต์คณะ…": [" from the faculty website…", "（来源于学院网站）…"],
+  "หลักสูตรและการสมัครเรียน": ["Programs and admissions", "专业与招生"],
+  "สำรวจหลักสูตรวิทยาศาสตร์และเทคโนโลยีจากฐานข้อมูลคณะ": [
+    "Explore science and technology programs in the faculty database",
+    "浏览学院数据库中的科技专业"
+  ],
+  "ดูหลักสูตรทั้งหมด": ["All programs", "全部专业"],
+  "ข่าวสาร กิจกรรม และประกาศจากคณะ": [
+    "Faculty news, events and announcements",
+    "学院新闻、活动与公告"
+  ],
+  "ข่าวทั้งหมด": ["All news", "全部新闻"],
+  "กำลังโหลดรายชื่อบุคลากร…": ["Loading directory…", "正在加载人员名录…"],
+  "ไม่พบหลักสูตรที่ต้องการ": ["Program not found", "未找到专业"],
+  "รายการนี้ไม่มีอยู่ในชุดข้อมูลหลักสูตรที่ตรวจสอบแล้ว": [
+    "This entry is missing from the verified program list.",
+    "已核实的专业列表中无此条目。"
+  ],
+  "กลับหน้าหลักสูตร": ["Back to programs", "返回专业列表"],
+  "ข้อมูลหลักสูตร": ["Program information", "专业信息"],
+  "หลักสูตร": ["Programs", "专业"],
+  "สำรวจหลักสูตรในระดับเดียวกัน": [
+    "Other programs at this level",
+    "同层次的其他专业"
+  ],
+  "กำลังโหลดข้อมูลหลักสูตรที่ตรวจสอบแล้ว…": [
+    "Loading verified programs…",
+    "正在加载已核实的专业…"
+  ],
+  "ค้นพบเส้นทางที่เป็นคุณ": ["Find your path", "探索适合你的方向"],
+  "สำรวจข้อมูลหลักสูตรจากแหล่งทางการของคณะ": [
+    "Explore programs from official faculty sources",
+    "浏览学院官方专业信息"
+  ],
+  "กำลังโหลดตัวกรองหลักสูตร…": ["Loading filters…", "正在加载筛选项…"],
+  "วิจัยและนวัตกรรม": ["Research and innovation", "科研与创新"],
+  "กำลังโหลดข้อมูลสาธารณะจากพอร์ทัลคณะ…": [
+    "Loading public portal data…",
+    "正在加载学院公开数据…"
+  ],
+  "สืบค้นผลงานจากพอร์ทัลสาธารณะของคณะ": [
+    "Search the faculty’s public research portal",
+    "检索学院公开科研平台"
+  ],
+  "เปิดพอร์ทัลต้นทาง": ["Open portal", "打开原平台"],
+  "ผลงานด้านล่างเป็นสำเนา ณ เวลาสร้างเว็บไซต์ การค้นหาและข้อมูลล่าสุดเปิดที่พอร์ทัลคณะ": [
+    "These records are a snapshot from the site build. Visit the faculty portal to search the latest records.",
+    "以下记录为网站构建时的快照，请前往学院平台查询最新信息。"
+  ],
+  "บริการดิจิทัล": ["Digital services", "数字服务"],
+  "กำลังตรวจสอบข้อมูลเอกสารสาธารณะ…": [
+    "Checking public documents…",
+    "正在检查公开文件…"
+  ],
+  "เชื่อมต่อการทำงานผ่าน SCI SMART": [
+    "Work together with SCI SMART",
+    "通过 SCI SMART 协同办公"
+  ],
+  "เข้าสู่พอร์ทัลด้วยบัญชีและสิทธิ์ของคุณ": [
+    "Sign in with your account to access authorized services.",
+    "使用个人账号登录以访问获授权的服务。"
+  ],
+  "เปิด SCI SMART": ["Open SCI SMART", "打开 SCI SMART"],
+  "เลือกบริการ": ["Choose a service", "选择服务"],
+  "ทุกบริการเปิดผ่านพอร์ทัล SCI SMART": [
+    "All services open through SCI SMART",
+    "所有服务均通过 SCI SMART 访问"
+  ],
+  "เอกสาร TQF สาธารณะ": ["Public TQF documents", "TQF 公开文件"],
+  "ไปที่พอร์ทัล SCI SMART": ["Visit SCI SMART", "访问 SCI SMART"],
+  "แหล่งข้อมูล TQF สาธารณะ": ["Public TQF source", "TQF 公开数据来源"],
+  "ตรวจรูปแบบข้อมูลเมื่อ": ["Format checked on", "格式检查时间"],
+  "น.": ["local time", "当地时间"],
+  "· อาจเป็นแคช ไม่ใช่เวลาอัปเดตเอกสารต้นทาง": [
+    "· May be cached. This is the check time only.",
+    "· 数据可能来自缓存，此时间仅为检查时间。"
+  ],
+  "ชื่อ–นามสกุล": ["Full name", "姓名"],
+  "ตำแหน่ง": ["Position", "职务"],
+  "เปิดภาพต้นฉบับ": ["Open original photo", "打开原图"],
+  "ภาพที่": ["Photo", "照片"],
+  "จาก": ["of", "共"],
+  "ภาพที่นำมาแสดง": ["photos shown", "张照片"],
+  "ดูอัลบั้มทั้งหมด": ["All albums", "全部相册"],
+  "เปิดอัลบั้ม Facebook": ["Open Facebook album", "打开 Facebook 相册"],
+  "เรื่องราวจาก Facebook": ["Facebook stories", "Facebook 动态"],
+  "ข่าวสาร กิจกรรม และบรรยากาศจากเพจคณะ": [
+    "News and events from our Facebook page",
+    "学院 Facebook 新闻与活动"
+  ],
+  "ดูเพิ่มเติมบน Facebook": ["More on Facebook", "查看更多 Facebook 动态"],
+  "Facebook คณะ": ["Faculty Facebook", "学院 Facebook"],
+  "เปิดเพจ Facebook": ["Open Facebook page", "打开 Facebook 页面"],
+  "รู้จักหลักสูตรผ่านวิดีโอ": ["Explore programs on video", "专业介绍视频"],
+  "วิดีโอแนะนำหลักสูตรระดับปริญญาตรี จากช่อง scitech psru": [
+    "Undergraduate programs presented by scitech psru",
+    "scitech psru 本科专业介绍"
+  ],
+  "ดูบน YouTube": ["Watch on YouTube", "在 YouTube 观看"],
+  "เรียนรู้ ลงมือทำ และสร้างสรรค์นวัตกรรมเพื่อสังคม": [
+    "Learn by doing and innovate for society.",
+    "在实践中学习，为社会创新。"
+  ],
+  "เริ่มต้นเส้นทางของคุณที่คณะวิทยาศาสตร์และเทคโนโลยี": [
+    "Start your journey at the Faculty of Science and Technology,",
+    "从理工学院开启你的旅程"
+  ],
+  "สมัครเรียน": ["Apply", "申请入学"],
+  "สำรวจหลักสูตร": ["Explore programs", "浏览专业"],
+  "ค้นพบเรื่องราวของคณะ": ["Discover our stories", "了解学院动态"],
+  "เติบโตไปด้วยกัน ที่ SCI PSRU": [
+    "Grow together at SCI PSRU",
+    "与 SCI PSRU 共同成长"
+  ],
+  "ทั้งหมด": ["All", "全部"],
+  "อ่านรายละเอียด": ["Read more", "阅读详情"],
+  "อ่านข่าวจากเว็บไซต์คณะ": ["Faculty news website", "学院新闻网站"],
+  "ทุกระดับ": ["All levels", "所有层次"],
+  "ค้นหาหลักสูตร": ["Find a program", "搜索专业"],
+  "พบ": ["Found", "找到"],
+  "รายการในชุดข้อมูลที่ตรวจสอบ": ["verified entries", "条已核实记录"],
+  "หลักสูตร พ.ศ.": ["Curriculum year (BE)", "课程年份（佛历）"],
+  "สถานะรับสมัคร: รอยืนยัน": ["Admissions pending confirmation", "招生状态待确认"],
+  "เอกสาร": ["Documents", "文件"],
+  "· ตรวจข้อมูล": ["· Checked", "· 核实于"],
+  "ดูแหล่งข้อมูล": ["View source", "查看来源"],
+  "องค์ความรู้เพื่อสังคม": ["Knowledge for society", "知识服务社会"],
+  "ติดตามข่าววิจัยและค้นหาผลงานจากแหล่งข้อมูลของคณะ": [
+    "Follow research news and search faculty publications",
+    "关注科研新闻，检索学院研究成果"
+  ],
+  "เชื่อมโยงวิทยาศาสตร์ เทคโนโลยี และสังคม": [
+    "Connecting science, technology and society",
+    "连接科学、技术与社会"
+  ],
+  "สืบค้นผลงานวิจัย": ["Search research", "检索科研成果"],
+  "ข่าววิจัยจากคณะ": ["Faculty research news", "学院科研新闻"],
+  "ติดตามข้อมูลได้ที่เว็บไซต์คณะ": [
+    "Visit the faculty website for updates.",
+    "请访问学院网站查看最新消息。"
+  ],
+  "ดูข่าววิจัยทั้งหมด": ["All research news", "全部科研新闻"],
+  "บริการดิจิทัล เชื่อมทุกการทำงาน": ["Connected digital services", "一站式数字服务"],
+  "สำรวจบริการดิจิทัล": ["Explore services", "浏览数字服务"],
+  "เปิดผ่าน SCI SMART": ["Open in SCI SMART", "通过 SCI SMART 打开"],
+  "อนาคตของคุณ": ["Your future", "你的未来"],
+  "เริ่มต้นที่นี่": ["starts here", "从这里开始"],
+  "ค้นหาเส้นทางที่ใช่": ["Find your path", "找到适合你的道路"],
+  "กับคณะวิทยาศาสตร์และเทคโนโลยี": [
+    "with the Faculty of Science and Technology",
+    "与理工学院同行"
+  ],
+  "สมัครเรียนกับเรา": ["Apply to study with us", "申请入学"],
+  "ตรวจสอบกำหนดการและประกาศรับสมัครจากมหาวิทยาลัย": [
+    "Check university admissions dates and announcements",
+    "查看大学招生时间与公告"
+  ],
+  "เกี่ยวกับคณะ": ["About", "学院概况"],
+  "รู้จักคณะวิทยาศาสตร์": ["Meet the faculty", "了解理工学院"],
+  "เรื่องราวของคณะ": ["Our story", "学院故事"],
+  "ติดต่อคณะ": ["Contact us", "联系我们"],
+  "156 หมู่ 5 ตำบลพลายชุมพล อำเภอเมือง": [
+    "156 Moo 5, Phlai Chumphon, Mueang",
+    "市区 Phlai Chumphon 第5村156号"
+  ],
+  "จังหวัดพิษณุโลก 65000": ["Phitsanulok 65000", "彭世洛府 65000"],
+  "ข้อมูลติดต่อและแผนที่": ["Contact and map", "联系方式与地图"],
+  "สำรวจคณะ": ["Explore the faculty", "探索学院"],
+  "วิสัยทัศน์และพันธกิจ": ["Vision and mission", "愿景与使命"],
+  "หลักสูตรและการศึกษา": ["Academic programs", "专业与教学"],
+  "บุคลากร": ["People", "师资队伍"],
+  "ข้อมูลและประกาศ": ["Information and notices", "信息与公告"],
+  "บริการและเครือข่าย": ["Services and networks", "服务与网络"],
+  "รับสมัครนักศึกษา": ["Admissions", "招生"],
+  "บริการดิจิทัลและเอกสารสาธารณะ": [
+    "Digital services and public documents",
+    "数字服务与公开文件"
+  ],
+  "สถาบันวิจัยและพัฒนา": ["Research and Development Institute", "研究与发展研究所"],
+  "จุลสารคณะ": ["Faculty newsletter", "学院通讯"],
+  "สื่อการเรียนรู้": ["Learning resources", "学习资源"],
+  "คณะวิทยาศาสตร์และเทคโนโลยี": ["Faculty of Science and Technology", "理工学院"],
+  "สำรวจ SCI PSRU": ["Explore SCI PSRU", "探索 SCI PSRU"],
+  "ค้นหาเอกสาร": ["Search documents", "搜索文件"],
+  "ค้นหา": ["Search", "搜索"],
+  "รายการ": ["results", "条结果"],
+  "ล้างคำค้น": ["Clear search", "清除搜索"],
+  "ดาวน์โหลด": ["Download", "下载"],
+  "ไฟล์ต้นทางไม่พร้อมใช้งาน": ["Source file unavailable", "源文件不可用"],
+  "ไม่พบเอกสารที่ตรงกับ “": ["No documents found for “", "没有匹配的文件 “"],
+  "ค้นหาข่าว": ["Search news", "搜索新闻"],
+  "อ่านข่าวต้นฉบับ": ["Read original article", "阅读原文"],
+  "ลองโหลดอีกครั้ง": ["Reload", "重新加载"],
+  "ล้างเงื่อนไข": ["Clear filters", "清除筛选"],
+  "คำค้น:": ["Search term", "关键词"],
+  "ดูข่าวจากเว็บไซต์คณะ": ["View faculty news", "查看学院新闻"],
+  "ข้อมูลจากเว็บไซต์คณะ อาจเป็นข้อมูลแคชตามรอบอัปเดต บทความและเอกสารแนบเปิดบนเว็บไซต์ต้นฉบับ": [
+    "Faculty news may be cached. Articles and attachments open on the original site.",
+    "学院新闻可能来自缓存。文章和附件在原网站打开。"
+  ],
+  "ก่อนหน้า": ["Previous", "上一页"],
+  "ถัดไป": ["Next", "下一页"],
+  "หน้า": ["Page", "第"],
+  "เปิด JavaScript เพื่อค้นหาและแบ่งหน้าข่าว หรือ": [
+    "Enable JavaScript to search and browse pages or",
+    "启用 JavaScript 以搜索和翻页，或"
+  ],
+  "อ่านข่าวจาก WordPress เดิม": [
+    "Read the WordPress archive",
+    "浏览 WordPress 新闻存档"
+  ],
+  "บุคลากรของคณะ": ["Faculty directory", "学院人员名录"],
+  "คณะผู้บริหาร คณาจารย์ และทีมงานสายสนับสนุน": [
+    "Leadership, academic and support staff",
+    "管理团队、教师与支持人员"
+  ],
+  "คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏพิบูลสงคราม": [
+    "Faculty of Science and Technology, Pibulsongkram Rajabhat University",
+    "披博颂堪皇家大学理工学院"
+  ],
+  "ชื่อ ตำแหน่ง สาขาวิชา หรืออีเมล": [
+    "Name, position, department or email",
+    "姓名、职务、专业或电子邮箱"
+  ],
+  "· ดึงข้อมูลเมื่อ": ["· Retrieved", "· 获取于"],
+  "รายการในหมวดที่เลือก": ["entries in this category", "条所选类别的记录"],
+  "สำหรับ “": ["for “", "关键词 “"],
+  "· บุคคลเดียวอาจปรากฏในหลายหมวด": [
+    "· People may appear in multiple categories.",
+    "· 同一人可能出现在多个类别中。"
+  ],
+  "เลือกหมวดอื่นหรือลองค้นหาด้วยชื่อและสาขาวิชา": [
+    "Try another category or search by name or department.",
+    "请选择其他类别，或按姓名、专业搜索。"
+  ],
+  "ดูรายชื่อทุกหมวด": ["All categories", "全部类别"],
+  "ดูหน้าต้นทาง": ["Original page", "原页面"],
+  "ต้นทางไม่ได้ระบุอีเมล": ["No email listed", "未提供电子邮箱"],
+  "แหล่งข้อมูลทางการ": ["Official sources", "官方来源"],
+  "รายชื่อตามที่ปรากฏบนเว็บไซต์คณะ ณ วันที่ดึงข้อมูล การแสดงรายชื่อไม่ใช่การยืนยันสถานะการปฏิบัติงานปัจจุบัน": [
+    "Listings reflect the faculty website on the retrieval date. Current employment is unconfirmed.",
+    "名录以获取当天学院网站的信息为准，当前任职状态未经确认。"
+  ],
+  "ไปยังบริการดิจิทัลสำหรับบุคลากร": ["Staff digital services", "教职工数字服务"],
+  "ปีหลักสูตร พ.ศ.": ["Curriculum year (BE)", "课程年份（佛历）"],
+  "ดูรายละเอียด": ["View details", "查看详情"],
+  "ขณะนี้ไม่สามารถแสดงข้อมูลหลักสูตรได้": [
+    "Programs temporarily unavailable",
+    "专业信息暂不可用"
+  ],
+  "กรุณาอ่านข้อมูลจากฐานข้อมูลหลักสูตรคณะ และตรวจสอบประกาศรับสมัครล่าสุด": [
+    "Check the faculty database and latest admissions announcements.",
+    "请查看学院专业数据库和最新招生公告。"
+  ],
+  "ฐานข้อมูลหลักสูตรคณะ": ["Faculty program database", "学院专业数据库"],
+  "รายการในชุดข้อมูลอ้างอิง": ["reference entries", "条参考记录"],
+  "ไม่พบหลักสูตรที่ตรงกับคำค้น": ["No matching programs", "没有匹配的专业"],
+  "ลองใช้ชื่อหรือปีหลักสูตรอื่น หรือเลือกดูทุกระดับการศึกษา": [
+    "Try another name or year, or select all levels.",
+    "请尝试其他名称、年份或选择所有层次。"
+  ],
+  "ตรวจข้อมูล": ["Checked", "核实于"],
+  "· ปีที่แสดงเป็นปีหลักสูตร ไม่ใช่กำหนดการรับสมัคร": [
+    "· Years refer to curricula. See admissions notices for dates.",
+    "· 年份指课程年份，招生时间请查看招生公告。"
+  ],
+  "ดูแหล่งข้อมูลหลักสูตรคณะ": ["Program source", "专业信息来源"],
+  "สรุปจากเอกสาร PDF หน้า": ["Summary from PDF page", "摘要来自 PDF 第"],
+  "(นับจากหน้าแรก)": ["(counting from the first page)", "页（从第一页起算）"],
+  "เกี่ยวกับหลักสูตร": ["About the program", "专业简介"],
+  "แนวทางอาชีพ": ["Career paths", "职业方向"],
+  "ตัวอย่างแนวทางจากเอกสารหลักสูตร": [
+    "Examples from the curriculum",
+    "课程文件中的职业示例"
+  ],
+  "ตรวจสอบเงื่อนไขของแต่ละตำแหน่งและวิชาชีพเพิ่มเติมกับหน่วยงานที่เกี่ยวข้อง": [
+    "Check specific job and professional requirements with the relevant organization.",
+    "请向相关机构确认岗位和职业要求。"
+  ],
+  "ยังไม่มีข้อมูลแนวทางอาชีพที่ยืนยันได้สำหรับรายการนี้": [
+    "No verified career information is available.",
+    "暂无已核实的职业信息。"
+  ],
+  "เอกสารหลักสูตร": ["Curriculum documents", "课程文件"],
+  "เปิดเอกสารอ้างอิง": ["Open reference", "打开参考文件"],
+  "เปิดไฟล์ PDF ต้นฉบับ": ["Open original PDF", "打开原始 PDF"],
+  "ยังไม่มีลิงก์เอกสารหลักสูตรที่ตรวจสอบได้ในชุดข้อมูลนี้": [
+    "No verified curriculum document link is available.",
+    "暂无已核实的课程文件链接。"
+  ],
+  "ระดับการศึกษา": ["Study level", "教育层次"],
+  "ปีหลักสูตร": ["Curriculum year", "课程年份"],
+  "พ.ศ.": ["BE", "佛历"],
+  "สถานะรับสมัคร": ["Admissions status", "招生状态"],
+  "รอยืนยันจากประกาศล่าสุด": ["Awaiting confirmation", "等待最新公告确认"],
+  "ตรวจสอบการรับสมัคร": ["Check admissions", "查看招生信息"],
+  "กำหนดการ คุณสมบัติ และจำนวนรับ ใช้ตามประกาศรับสมัครของมหาวิทยาลัย": [
+    "See university notices for dates, eligibility and available places.",
+    "时间、资格和名额以大学招生公告为准。"
+  ],
+  "ข้อมูลหลักสูตรจากคณะ": ["Faculty program information", "学院专业信息"],
+  "สำรวจหลักสูตรอื่น": ["Explore other programs", "浏览其他专业"],
+  "ค้นหาผลงาน": ["Search publications", "搜索研究成果"],
+  "ชื่อผลงาน หรือวารสาร": ["Title or journal", "成果名称或期刊"],
+  "ปีเผยแพร่ (ค.ศ.)": ["Publication year (CE)", "发表年份（公历）"],
+  "ทุกปี": ["All years", "全部年份"],
+  "(ปีที่ระบุใน URL)": ["(year in URL)", "（网址中的年份）"],
+  "ฐานข้อมูล/ประเภท": ["Database or type", "数据库或类型"],
+  "ทุกฐานข้อมูล/ประเภท": ["All databases and types", "所有数据库和类型"],
+  "ผลงานจากพอร์ทัลคณะ": ["Faculty portal publications", "学院平台研究成果"],
+  "ปีเผยแพร่:": ["Publication year", "发表年份"],
+  "แหล่งเผยแพร่ / เอกสารอ้างอิง:": ["Source / reference", "来源与参考文献"],
+  "อ่านรายละเอียดต้นทาง": ["Original details", "查看原文详情"],
+  "สืบค้นจากพอร์ทัลต้นทาง": ["Search original portal", "检索原平台"],
+  "ที่มาข้อมูลและการอัปเดต": ["Sources and updates", "来源与更新"],
+  "แสดงเฉพาะข้อมูลการเผยแพร่จากหน้าสาธารณะของพอร์ทัลคณะ ข้อมูลอาจเป็นแคชตามรอบอัปเดต อ่านรายละเอียดและเอกสารที่เว็บไซต์ต้นทาง": [
+    "Only public publication records are shown. Data may be cached. Visit the original site for details and documents.",
+    "仅展示公开发表记录，数据可能来自缓存。详情及文件请访问原网站。"
+  ],
+  "(เวลาไทย)": ["(Thai time)", "（泰国时间）"],
+  "ดูผลสืบค้นจากแหล่งข้อมูลต้นทาง": [
+    "View original search results",
+    "查看原始搜索结果"
+  ],
+  "แหล่งข้อมูลด้านวิจัยและนวัตกรรม": [
+    "Research and innovation resources",
+    "科研与创新资源"
+  ],
+  "พอร์ทัลวิจัยของคณะ": ["Faculty research portal", "学院科研平台"],
+  "ข่าวและประกาศจากหมวดข่าววิจัยบนเว็บไซต์คณะ": [
+    "Research news and notices from the faculty website",
+    "学院网站科研新闻及公告"
+  ],
+  "อ่านข่าวที่เว็บไซต์ต้นทาง": ["Read news at source", "查看新闻原文"],
+  "วิจัย": ["Research", "科研"],
+  "ติดต่อเรา": ["Contact", "联系我们"],
+  "งานวิจัย": ["Research", "科研"],
+  "บริการนักศึกษา": ["Student services", "学生服务"],
+  "บริการบุคลากร": ["Staff services", "教职工服务"],
+  "ประวัติความเป็นมา": ["History", "历史沿革"],
+  "วิสัยทัศน์/พันธกิจ/ปรัชญา": ["Vision, mission and philosophy", "愿景、使命与理念"],
+  "โครงสร้างองค์กร": ["Organization", "组织架构"],
+  "ตราสัญลักษณ์": ["Emblem", "院徽"],
+  "คณะกรรมการ": ["Committees", "委员会"],
+  "ข้อมูลสาธารณะ": ["Public information", "信息公开"],
+  "ข่าวประชาสัมพันธ์": ["Announcements", "公告"],
+  "ข้อมูลสาธารณะ / ความโปร่งใส": [
+    "Public information and transparency",
+    "信息公开与透明度"
+  ],
+  "ข่าวจัดซื้อจัดจ้าง": ["Procurement", "采购公告"],
+  "ข่าวรับสมัครงาน": ["Vacancies", "招聘信息"],
+  "สื่อเผยแพร่": ["Publications", "出版物"],
+  "ดาวน์โหลดเอกสาร": ["Downloads", "文件下载"],
+  "ปริญญาตรี": ["Bachelor’s", "本科"],
+  "ปริญญาโท": ["Master’s", "硕士"],
+  "ปริญญาเอก": ["Doctoral", "博士"],
+  "คณะผู้บริหาร": ["Leadership", "管理团队"],
+  "ประธานหลักสูตร": ["Program chairs", "专业负责人"],
+  "บุคลากรสายวิชาการ": ["Academic staff", "教学人员"],
+  "บุคลากรสายสนับสนุน": ["Support staff", "支持人员"],
+  "ครุภัณฑ์และทรัพย์สิน": ["Equipment and assets", "设备与资产"],
+  "เอกสารมาตรฐานหลักสูตร": ["Curriculum standards", "课程标准文件"],
+  "ห้องและพื้นที่ใช้งาน": ["Rooms and facilities", "房间与场地"],
+  "ระบบงานวิจัย": ["Research management", "科研管理"],
+  "ภาระงานบุคลากร": ["Staff workload", "教职工工作量"],
+  "เปิดเมนูหลัก": ["Open main menu", "打开主菜单"],
+  "ปิดเมนู": ["Close menu", "关闭菜单"],
+  "เมนูหลัก": ["Main menu", "主菜单"],
+  "เมนูหลักบนมือถือ": ["Mobile navigation", "移动导航"],
+  "เมนูเกี่ยวกับคณะ": ["About the faculty", "学院概况菜单"],
+  "คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏพิบูลสงคราม หน้าแรก": [
+    "Faculty of Science and Technology, PSRU home",
+    "披博颂堪皇家大学理工学院首页"
+  ],
+  "ค้นหาชื่อ ตำแหน่ง สาขาวิชา หรืออีเมล": [
+    "Name, position, department or email",
+    "姓名、职务、专业或电子邮箱"
+  ],
+  "ค้นหาชื่อหลักสูตร": ["Program name", "专业名称"],
+  "ชื่อเอกสาร กลุ่มงาน หรืองาน": ["Document, group or unit", "文件、部门或工作组"],
+  "ชื่อหลักสูตร หรือปีหลักสูตร": ["Program name or year", "专业名称或年份"],
+  "ค้นหาจากคำสำคัญ": ["Keyword", "关键词"],
+  "ข่าวกิจกรรม": ["Events", "活动"],
+  "ข่าววิจัย": ["Research news", "科研新闻"],
+  "ค้นหาบุคลากร": ["Find people", "搜索人员"],
+  "หมวดบุคลากร": ["Staff categories", "人员类别"],
+  "แหล่งข้อมูลบุคลากร": ["Directory sources", "人员信息来源"],
+  "กรองหมวดข่าว": ["Filter news", "筛选新闻"],
+  "ภาพก่อนหน้า": ["Previous image", "上一张"],
+  "ภาพถัดไป": ["Next image", "下一张"],
+  "นักศึกษา": ["Students", "学生"],
+  "ประชาชนทั่วไป": ["Public", "公众"],
+  "บริการ": ["Services", "服务"],
+  "แสดงรายการน้อยลง": ["Show fewer", "收起"],
+  "แสดงหลักสูตรในชุดข้อมูลทั้งหมด": ["Show all programs", "显示所有专业"],
+  "ยังไม่มีข่าวในหมวดนี้": ["No news in this category yet.", "此类别暂无新闻。"],
+  "ขณะนี้ไม่สามารถโหลดข่าววิจัยได้": [
+    "Research news is temporarily unavailable.",
+    "科研新闻暂不可用。"
+  ],
+  "ยังไม่มีข่าววิจัยเผยแพร่ในขณะนี้": ["No research news yet.", "暂无科研新闻。"],
+  "ยังไม่สามารถแสดงข้อมูลหลักสูตรได้ กรุณาใช้ฐานข้อมูลหลักสูตรคณะ": [
+    "Programs unavailable. Please visit the faculty database.",
+    "专业信息暂不可用，请访问学院数据库。"
+  ],
+  "ไม่พบหลักสูตรที่ตรงกับคำค้น ลองใช้คำอื่นหรือเลือกระดับการศึกษาใหม่": [
+    "No matches. Try another keyword or study level.",
+    "未找到匹配结果，请更换关键词或教育层次。"
+  ]
+}

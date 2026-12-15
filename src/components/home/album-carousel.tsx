@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/language";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
@@ -218,7 +219,7 @@ export function AlbumCarousel({ photos }: { photos: AlbumPhoto[] }) {
           </button>
         </div>
         <a className="album-original" href={current.source}>
-          เปิดภาพต้นฉบับ
+          <T text="เปิดภาพต้นฉบับ" />
           <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>
@@ -248,7 +249,8 @@ export function AlbumCarousel({ photos }: { photos: AlbumPhoto[] }) {
         role="status"
         aria-live={active ? "off" : "polite"}
       >
-        ภาพที่ {index + 1} จาก {photos.length} ภาพที่นำมาแสดง
+        <T text="ภาพที่" /> {index + 1} <T text="จาก" /> {photos.length}{" "}
+        <T text="ภาพที่นำมาแสดง" />
       </p>
     </div>
   );

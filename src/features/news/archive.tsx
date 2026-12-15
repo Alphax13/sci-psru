@@ -1,3 +1,4 @@
+import { T, SearchInput } from "@/components/language";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -35,10 +36,12 @@ export function NewsSearch({ query }: { query: NewsQuery }) {
       role="search"
       aria-label="ค้นหาข่าวจากเว็บไซต์คณะ"
     >
-      <label htmlFor="news-search">ค้นหาข่าว</label>
+      <label htmlFor="news-search">
+        <T text="ค้นหาข่าว" />
+      </label>
       <div className="archive-search-input">
         <Search size={20} aria-hidden="true" />
-        <input
+        <SearchInput
           id="news-search"
           type="search"
           name="q"
@@ -51,7 +54,7 @@ export function NewsSearch({ query }: { query: NewsQuery }) {
         <input type="hidden" name="category" value={query.category} />
       )}
       <button type="submit" className="button">
-        ค้นหา
+        <T text="ค้นหา" />
         <Search size={18} aria-hidden="true" />
       </button>
     </form>
@@ -72,7 +75,7 @@ export function NewsCategories({
           prefetch={false}
           aria-current={query.category === null ? "true" : undefined}
         >
-          ทั้งหมด
+          <T text="ทั้งหมด" />
         </Link>
         {result.items.map((c) => (
           <Link
@@ -81,7 +84,7 @@ export function NewsCategories({
             prefetch={false}
             aria-current={query.category === c.id ? "true" : undefined}
           >
-            {c.name}
+            <T text={c.name} />
           </Link>
         ))}
       </nav>
@@ -116,6 +119,7 @@ function ArchiveCard({
       >
         {item.image ? (
           <Image
+            unoptimized
             src={item.image.url}
             alt={item.image.alt}
             fill
@@ -129,7 +133,9 @@ function ArchiveCard({
       </a>
       <div className="archive-card-body">
         <div className="archive-card-meta">
-          <span>{category?.name || "ข่าวสาร"}</span>
+          <span>
+            <T text={category?.name || "ข่าวสาร"} />
+          </span>
           <time dateTime={item.date}>
             {dateFormat.format(new Date(item.date))}
           </time>
@@ -143,7 +149,7 @@ function ArchiveCard({
           className="text-link"
           aria-label={`อ่านข่าวต้นฉบับ ${item.title}`}
         >
-          อ่านข่าวต้นฉบับ
+          <T text="อ่านข่าวต้นฉบับ" />
           <ArrowUpRight size={17} aria-hidden="true" />
         </a>
       </div>
@@ -160,7 +166,7 @@ function RetryForm({ query }: { query: NewsQuery }) {
       {query.page > 1 && <input type="hidden" name="page" value={query.page} />}
       <button type="submit" className="button button-secondary">
         <RefreshCw size={17} aria-hidden="true" />
-        ลองโหลดอีกครั้ง
+        <T text="ลองโหลดอีกครั้ง" />
       </button>
     </form>
   );
@@ -190,14 +196,14 @@ export function ArchiveResults({
         </h2>
         {hasFilters && (
           <Link href="/news" className="text-link" prefetch={false}>
-            ล้างเงื่อนไข
+            <T text="ล้างเงื่อนไข" />
             <RefreshCw size={15} aria-hidden="true" />
           </Link>
         )}
       </div>
       {query.q && (
         <p className="archive-query">
-          คำค้น: <strong>“{query.q}”</strong>
+          <T text="คำค้น:" /> <strong>“{query.q}”</strong>
         </p>
       )}
       {result.items.length ? (
@@ -246,30 +252,10 @@ export function ArchiveResults({
                 {result.outOfRange ? "กลับหน้าผลลัพธ์แรก" : "ล้างเงื่อนไข"}
               </Link>
             )}
-            <a
-              className="text-link"
-              href="https://science.psru.ac.th/category/news/"
-            >
-              ดูข่าวจากเว็บไซต์คณะ
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
           </div>
         </div>
       )}
       <ArchivePagination result={result} query={query} />
-      <aside className="archive-source">
-        <Info size={20} aria-hidden="true" />
-        <div>
-          <p>
-            ข้อมูลจากเว็บไซต์คณะ อาจเป็นข้อมูลแคชตามรอบอัปเดต
-            บทความและเอกสารแนบเปิดบนเว็บไซต์ต้นฉบับ
-          </p>
-          <a href="https://science.psru.ac.th/category/news/">
-            อ่านข่าวจากเว็บไซต์คณะ
-            <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
-        </div>
-      </aside>
     </section>
   );
 }
@@ -300,7 +286,9 @@ function ArchivePagination({
           aria-label="หน้าก่อนหน้า"
         >
           <ChevronLeft size={18} aria-hidden="true" />
-          <span>ก่อนหน้า</span>
+          <span>
+            <T text="ก่อนหน้า" />
+          </span>
         </Link>
       )}
       {pages[0] > 1 && (
@@ -354,12 +342,14 @@ function ArchivePagination({
           rel="next"
           aria-label="หน้าถัดไป"
         >
-          <span>ถัดไป</span>
+          <span>
+            <T text="ถัดไป" />
+          </span>
           <ChevronRight size={18} aria-hidden="true" />
         </Link>
       )}
       <p>
-        หน้า {page} จาก {totalPages}
+        <T text="หน้า" /> {page} <T text="จาก" /> {totalPages}
       </p>
     </nav>
   );

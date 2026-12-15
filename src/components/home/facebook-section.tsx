@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import Image from "next/image";
 import { ArrowRight, CalendarDays, ImageIcon, Tag } from "lucide-react";
 import { facebookPageUrl } from "@/config/site";
@@ -22,10 +23,16 @@ export function FacebookSection() {
       <div className="container">
         <div className="section-heading facebook-heading">
           <div>
-            <h2 id="facebook-title">เรื่องราวจาก Facebook</h2>
-            <p>ข่าวสาร กิจกรรม และบรรยากาศจากเพจคณะ</p>
+            <h2 id="facebook-title">
+              <T text="เรื่องราวจาก Facebook" />
+            </h2>
+            <p>
+              <T text="ข่าวสาร กิจกรรม และบรรยากาศจากเพจคณะ" />
+            </p>
           </div>
-          <TextLink href={facebookPageUrl}>ดูเพิ่มเติมบน Facebook</TextLink>
+          <TextLink href={facebookPageUrl}>
+            <T text="ดูเพิ่มเติมบน Facebook" />
+          </TextLink>
         </div>
         {result.items.length ? (
           <div className="facebook-cards-grid">
@@ -48,7 +55,7 @@ export function FacebookSection() {
                   )}
                   <span className="facebook-post-tag">
                     <Tag size={12} aria-hidden="true" />
-                    Facebook คณะ
+                    <T text="Facebook คณะ" />
                   </span>
                 </div>
                 <div className="facebook-post-body">
@@ -64,7 +71,7 @@ export function FacebookSection() {
                     href={post.permalink ?? post.source}
                     aria-label={`เปิดเพจ Facebook: ${post.title}`}
                   >
-                    เปิดเพจ Facebook
+                    <T text="เปิดเพจ Facebook" />
                     <ArrowRight size={15} aria-hidden="true" />
                   </a>
                 </div>
@@ -74,7 +81,9 @@ export function FacebookSection() {
         ) : (
           <div className="empty-state" role="status">
             <p>{result.message}</p>
-            <TextLink href={facebookPageUrl}>เปิดเพจ Facebook</TextLink>
+            <TextLink href={facebookPageUrl}>
+              <T text="เปิดเพจ Facebook" />
+            </TextLink>
           </div>
         )}
       </div>

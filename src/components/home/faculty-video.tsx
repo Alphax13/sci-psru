@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { TextLink } from "@/components/ui/links";
 
 export function FacultyVideo() {
@@ -9,10 +10,14 @@ export function FacultyVideo() {
     >
       <div className="faculty-video-panel">
         <div className="faculty-video-copy">
-          <h2 id="faculty-video-title">รู้จักหลักสูตรผ่านวิดีโอ</h2>
-          <p>วิดีโอแนะนำหลักสูตรระดับปริญญาตรี จากช่อง scitech psru</p>
+          <h2 id="faculty-video-title">
+            <T text="รู้จักหลักสูตรผ่านวิดีโอ" />
+          </h2>
+          <p>
+            <T text="วิดีโอแนะนำหลักสูตรระดับปริญญาตรี จากช่อง scitech psru" />
+          </p>
           <TextLink href="https://www.youtube.com/watch?v=x_nQ08CUACU">
-            ดูบน YouTube
+            <T text="ดูบน YouTube" />
           </TextLink>
         </div>
         <div className="faculty-video-player">

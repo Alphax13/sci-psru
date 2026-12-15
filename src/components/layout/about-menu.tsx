@@ -1,5 +1,6 @@
 "use client";
 
+import { T, useTranslate } from "@/components/language";
 import { useEffect, useId, useRef } from "react";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
@@ -12,6 +13,7 @@ export function AboutMenu({
   mobile?: boolean;
   onNavigate?: () => void;
 }) {
+  const t = useTranslate();
   const disclosure = useRef<HTMLDetailsElement>(null);
   const summary = useRef<HTMLElement>(null);
   const panelId = useId();
@@ -58,10 +60,14 @@ export function AboutMenu({
           }
         }}
       >
-        เกี่ยวกับคณะ
+        <T text="เกี่ยวกับคณะ" />
         <ChevronDown size={14} aria-hidden="true" />
       </summary>
-      <ul className="about-menu-panel" id={panelId} aria-label="เมนูเกี่ยวกับคณะ">
+      <ul
+        className="about-menu-panel"
+        id={panelId}
+        aria-label={t("เมนูเกี่ยวกับคณะ")}
+      >
         {aboutNavigation.map((item) => (
           <li key={item.href}>
             <Link
@@ -71,7 +77,7 @@ export function AboutMenu({
                 onNavigate?.();
               }}
             >
-              {item.label}
+              <T text={item.label} />
             </Link>
           </li>
         ))}

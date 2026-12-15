@@ -1,4 +1,5 @@
 "use client";
+import { T, SearchInput } from "@/components/language";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Search, BookOpen } from "lucide-react";
@@ -31,7 +32,7 @@ export function ProgramExplorer({
             }}
             aria-pressed={level === "all"}
           >
-            ทุกระดับ
+            <T text="ทุกระดับ" />
           </button>
           {availableLevels.map((l) => (
             <button
@@ -42,14 +43,16 @@ export function ProgramExplorer({
                 setExpanded(false);
               }}
             >
-              {levels[l]}
+              <T text={levels[l]} />
             </button>
           ))}
         </div>
         <label className="search-field">
           <Search size={19} aria-hidden="true" />
-          <span className="sr-only">ค้นหาหลักสูตร</span>
-          <input
+          <span className="sr-only">
+            <T text="ค้นหาหลักสูตร" />
+          </span>
+          <SearchInput
             type="search"
             value={query}
             onChange={(e) => {
@@ -63,7 +66,8 @@ export function ProgramExplorer({
       <div aria-live="polite">
         {result.state !== "unavailable" && (
           <p className="result-count">
-            พบ {filtered.length} รายการในชุดข้อมูลที่ตรวจสอบ
+            <T text="พบ" /> {filtered.length}{" "}
+            <T text="รายการในชุดข้อมูลที่ตรวจสอบ" />
           </p>
         )}
         {filtered.length ? (
@@ -72,7 +76,9 @@ export function ProgramExplorer({
               <article className="program-card" key={p.id}>
                 <div className="program-card-top">
                   <BookOpen size={24} aria-hidden="true" />
-                  <span>{levels[p.level]}</span>
+                  <span>
+                    <T text={levels[p.level]} />
+                  </span>
                 </div>
                 <h3>
                   <Link href={`/programs/${p.slug}`}>
@@ -80,12 +86,16 @@ export function ProgramExplorer({
                     <ArrowUpRight size={19} aria-hidden="true" />
                   </Link>
                 </h3>
-                <p>หลักสูตร พ.ศ. {p.year}</p>
+                <p>
+                  <T text="หลักสูตร พ.ศ." /> {p.year}
+                </p>
                 <div className="program-card-bottom">
-                  <span>สถานะรับสมัคร: รอยืนยัน</span>
+                  <span>
+                    <T text="สถานะรับสมัคร: รอยืนยัน" />
+                  </span>
                   {p.pdfUrl && (
                     <a href={p.pdfUrl} aria-label={`เอกสารหลักสูตร ${p.name}`}>
-                      เอกสาร
+                      <T text="เอกสาร" />
                       <ArrowUpRight size={15} aria-hidden="true" />
                     </a>
                   )}
@@ -95,9 +105,11 @@ export function ProgramExplorer({
           </div>
         ) : (
           <p className="empty-state">
-            {result.state === "unavailable"
-              ? "ยังไม่สามารถแสดงข้อมูลหลักสูตรได้ กรุณาใช้ฐานข้อมูลหลักสูตรคณะ"
-              : "ไม่พบหลักสูตรที่ตรงกับคำค้น ลองใช้คำอื่นหรือเลือกระดับการศึกษาใหม่"}
+            {result.state === "unavailable" ? (
+              <T text="ยังไม่สามารถแสดงข้อมูลหลักสูตรได้ กรุณาใช้ฐานข้อมูลหลักสูตรคณะ" />
+            ) : (
+              <T text="ไม่พบหลักสูตรที่ตรงกับคำค้น ลองใช้คำอื่นหรือเลือกระดับการศึกษาใหม่" />
+            )}
           </p>
         )}
       </div>
@@ -106,7 +118,11 @@ export function ProgramExplorer({
           className="button button-outline load-more"
           onClick={() => setExpanded(!expanded)}
         >
-          {expanded ? "แสดงรายการน้อยลง" : "แสดงหลักสูตรในชุดข้อมูลทั้งหมด"}
+          {expanded ? (
+            <T text="แสดงรายการน้อยลง" />
+          ) : (
+            <T text="แสดงหลักสูตรในชุดข้อมูลทั้งหมด" />
+          )}
         </button>
       )}
       <p className="source-note">
@@ -114,14 +130,17 @@ export function ProgramExplorer({
         {result.checkedAt && (
           <>
             {" "}
-            · ตรวจข้อมูล{" "}
+            <T text="· ตรวจข้อมูล" />{" "}
             {new Intl.DateTimeFormat("th-TH", {
               dateStyle: "long",
               timeZone: "Asia/Bangkok",
             }).format(new Date(result.checkedAt))}
           </>
         )}{" "}
-        · <a href={result.source}>ดูแหล่งข้อมูล</a>
+        ·{" "}
+        <a href={result.source}>
+          <T text="ดูแหล่งข้อมูล" />
+        </a>
       </p>
     </>
   );

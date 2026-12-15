@@ -32,9 +32,6 @@ export const site: SiteConfig = {
   university: "มหาวิทยาลัยราชภัฏพิบูลสงคราม",
   locale: "th-TH",
   timeZone: "Asia/Bangkok",
-  wordpressUrl: restrictedUrl(process.env.WORDPRESS_URL, official, [
-    "science.psru.ac.th",
-  ]).replace(/\/$/, ""),
   admissionUrl: restrictedUrl(
     process.env.ADMISSION_URL,
     "https://reg.psru.ac.th/",

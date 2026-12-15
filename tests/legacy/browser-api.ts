@@ -1,3 +1,4 @@
+// Retained only for regression tests of the retired static site.
 import { z } from "zod";
 import type { NewsItem, NewsPage, NewsQuery } from "@/types/content";
 

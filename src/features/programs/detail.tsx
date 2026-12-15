@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import Link from "next/link";
 import {
   BookOpen,
@@ -23,7 +24,7 @@ function SourcePage({
   return (
     <p className="program-evidence">
       <a href={program.document.viewerUrl}>
-        สรุปจากเอกสาร PDF หน้า {page} (นับจากหน้าแรก)
+        <T text="สรุปจากเอกสาร PDF หน้า" /> {page} <T text="(นับจากหน้าแรก)" />
         <ArrowUpRight size={14} aria-hidden="true" />
       </a>
     </p>
@@ -34,11 +35,13 @@ export function ProgramDetail({ program }: { program: ProgramDetails }) {
   return (
     <>
       <header className="program-detail-hero">
-        <span>{programLevels[program.level]}</span>
+        <span>
+          <T text={programLevels[program.level]} />
+        </span>
         <h1>{program.name}</h1>
         <p>
           <CalendarDays size={18} aria-hidden="true" />
-          ปีหลักสูตร พ.ศ. {program.year}
+          <T text="ปีหลักสูตร พ.ศ." /> {program.year}
         </p>
       </header>
       <div className="program-detail-grid">
@@ -49,7 +52,7 @@ export function ProgramDetail({ program }: { program: ProgramDetails }) {
           >
             <h2 id="overview-title">
               <BookOpen size={24} aria-hidden="true" />
-              เกี่ยวกับหลักสูตร
+              <T text="เกี่ยวกับหลักสูตร" />
             </h2>
             {program.overview ? (
               <>
@@ -73,12 +76,12 @@ export function ProgramDetail({ program }: { program: ProgramDetails }) {
           >
             <h2 id="careers-title">
               <BriefcaseBusiness size={24} aria-hidden="true" />
-              แนวทางอาชีพ
+              <T text="แนวทางอาชีพ" />
             </h2>
             {program.careerPaths ? (
               <>
                 <p className="program-section-intro">
-                  ตัวอย่างแนวทางจากเอกสารหลักสูตร
+                  <T text="ตัวอย่างแนวทางจากเอกสารหลักสูตร" />
                 </p>
                 <ul className="program-careers">
                   {program.careerPaths.map((career) => (
@@ -87,12 +90,12 @@ export function ProgramDetail({ program }: { program: ProgramDetails }) {
                 </ul>
                 <SourcePage program={program} page={program.careersPage} />
                 <p className="program-evidence">
-                  ตรวจสอบเงื่อนไขของแต่ละตำแหน่งและวิชาชีพเพิ่มเติมกับหน่วยงานที่เกี่ยวข้อง
+                  <T text="ตรวจสอบเงื่อนไขของแต่ละตำแหน่งและวิชาชีพเพิ่มเติมกับหน่วยงานที่เกี่ยวข้อง" />
                 </p>
               </>
             ) : (
               <p className="program-missing">
-                ยังไม่มีข้อมูลแนวทางอาชีพที่ยืนยันได้สำหรับรายการนี้
+                <T text="ยังไม่มีข้อมูลแนวทางอาชีพที่ยืนยันได้สำหรับรายการนี้" />
               </p>
             )}
           </section>
@@ -102,7 +105,7 @@ export function ProgramDetail({ program }: { program: ProgramDetails }) {
           >
             <h2 id="documents-title">
               <FileText size={24} aria-hidden="true" />
-              เอกสารหลักสูตร
+              <T text="เอกสารหลักสูตร" />
             </h2>
             {document ? (
               <>
@@ -116,7 +119,7 @@ export function ProgramDetail({ program }: { program: ProgramDetails }) {
                         : "เอกสารอ้างอิงต้องตรวจสอบเพิ่มเติม"}
                     </p>
                     <a className="text-link" href={document.viewerUrl}>
-                      เปิดเอกสารอ้างอิง
+                      <T text="เปิดเอกสารอ้างอิง" />
                       <ArrowUpRight size={16} aria-hidden="true" />
                     </a>
                     {document.pdfUrl && (
@@ -124,7 +127,7 @@ export function ProgramDetail({ program }: { program: ProgramDetails }) {
                         className="text-link program-pdf-link"
                         href={document.pdfUrl}
                       >
-                        เปิดไฟล์ PDF ต้นฉบับ
+                        <T text="เปิดไฟล์ PDF ต้นฉบับ" />
                         <ArrowUpRight size={16} aria-hidden="true" />
                       </a>
                     )}
@@ -144,49 +147,59 @@ export function ProgramDetail({ program }: { program: ProgramDetails }) {
             ) : (
               <div className="program-missing">
                 <Info size={20} aria-hidden="true" />
-                <p>ยังไม่มีลิงก์เอกสารหลักสูตรที่ตรวจสอบได้ในชุดข้อมูลนี้</p>
+                <p>
+                  <T text="ยังไม่มีลิงก์เอกสารหลักสูตรที่ตรวจสอบได้ในชุดข้อมูลนี้" />
+                </p>
               </div>
             )}
           </section>
         </div>
         <aside className="program-facts" aria-labelledby="facts-title">
-          <h2 id="facts-title">ข้อมูลหลักสูตร</h2>
+          <h2 id="facts-title">
+            <T text="ข้อมูลหลักสูตร" />
+          </h2>
           <dl>
             <div>
               <dt>
                 <GraduationCap size={18} aria-hidden="true" />
-                ระดับการศึกษา
+                <T text="ระดับการศึกษา" />
               </dt>
-              <dd>{programLevels[program.level]}</dd>
+              <dd>
+                <T text={programLevels[program.level]} />
+              </dd>
             </div>
             <div>
               <dt>
                 <CalendarDays size={18} aria-hidden="true" />
-                ปีหลักสูตร
+                <T text="ปีหลักสูตร" />
               </dt>
-              <dd>พ.ศ. {program.year}</dd>
+              <dd>
+                <T text="พ.ศ." /> {program.year}
+              </dd>
             </div>
             <div>
               <dt>
                 <Clock3 size={18} aria-hidden="true" />
-                สถานะรับสมัคร
+                <T text="สถานะรับสมัคร" />
               </dt>
-              <dd>รอยืนยันจากประกาศล่าสุด</dd>
+              <dd>
+                <T text="รอยืนยันจากประกาศล่าสุด" />
+              </dd>
             </div>
           </dl>
           <a className="button" href={site.admissionUrl}>
-            ตรวจสอบการรับสมัคร
+            <T text="ตรวจสอบการรับสมัคร" />
             <ArrowUpRight size={18} aria-hidden="true" />
           </a>
           <p className="program-evidence">
-            กำหนดการ คุณสมบัติ และจำนวนรับ ใช้ตามประกาศรับสมัครของมหาวิทยาลัย
+            <T text="กำหนดการ คุณสมบัติ และจำนวนรับ ใช้ตามประกาศรับสมัครของมหาวิทยาลัย" />
           </p>
           <a className="text-link" href={program.url}>
-            ข้อมูลหลักสูตรจากคณะ
+            <T text="ข้อมูลหลักสูตรจากคณะ" />
             <ArrowUpRight size={17} aria-hidden="true" />
           </a>
           <Link className="text-link" href="/programs">
-            สำรวจหลักสูตรอื่น
+            <T text="สำรวจหลักสูตรอื่น" />
           </Link>
         </aside>
       </div>

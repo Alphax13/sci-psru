@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import {
   Layers3,
   FileCheck2,
@@ -20,12 +21,15 @@ export function SmartSection({
         <div className="section-heading">
           <div>
             <h2>
-              บริการดิจิทัล <span className="blue-text">SCI SMART</span>
+              <T text="บริการดิจิทัล" />{" "}
+              <span className="blue-text">SCI SMART</span>
             </h2>
-            <p>บริการดิจิทัล เชื่อมทุกการทำงาน</p>
+            <p>
+              <T text="บริการดิจิทัล เชื่อมทุกการทำงาน" />
+            </p>
           </div>
           <ActionLink href="/services" secondary>
-            สำรวจบริการดิจิทัล
+            <T text="สำรวจบริการดิจิทัล" />
           </ActionLink>
         </div>
         <div className="smart-grid">
@@ -38,8 +42,12 @@ export function SmartSection({
                 </span>
                 <div>
                   <h3>{s.name}</h3>
-                  <p>{s.description}</p>
-                  <small>เปิดผ่าน SCI SMART</small>
+                  <p>
+                    <T text={s.description} />
+                  </p>
+                  <small>
+                    <T text="เปิดผ่าน SCI SMART" />
+                  </small>
                 </div>
                 <ArrowUpRight size={19} aria-hidden="true" />
               </a>

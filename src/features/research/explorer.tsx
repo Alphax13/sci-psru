@@ -1,3 +1,4 @@
+import { T, SearchInput } from "@/components/language";
 import Link from "next/link";
 import {
   Search,
@@ -38,12 +39,12 @@ export function ResearchSearch({
     >
       <h2>
         <Search size={23} aria-hidden="true" />
-        ค้นหาผลงาน
+        <T text="ค้นหาผลงาน" />
       </h2>
       <div className="research-fields">
         <label className="research-query-field">
-          ชื่อผลงาน หรือวารสาร
-          <input
+          <T text="ชื่อผลงาน หรือวารสาร" />
+          <SearchInput
             name="q"
             type="search"
             defaultValue={query.q}
@@ -52,12 +53,16 @@ export function ResearchSearch({
           />
         </label>
         <label>
-          ปีเผยแพร่ (ค.ศ.)
+          <T text="ปีเผยแพร่ (ค.ศ.)" />
           <select name="year" defaultValue={query.year}>
-            <option value="">ทุกปี</option>
+            <option value="">
+              <T text="ทุกปี" />
+            </option>
             {query.year &&
               !result.filters.years.includes(Number(query.year)) && (
-                <option value={query.year}>{query.year} (ปีที่ระบุใน URL)</option>
+                <option value={query.year}>
+                  {query.year} <T text="(ปีที่ระบุใน URL)" />
+                </option>
               )}
             {result.filters.years.map((year) => (
               <option key={year} value={year}>
@@ -67,9 +72,11 @@ export function ResearchSearch({
           </select>
         </label>
         <label>
-          ฐานข้อมูล/ประเภท
+          <T text="ฐานข้อมูล/ประเภท" />
           <select name="index" defaultValue={query.index}>
-            <option value="">ทุกฐานข้อมูล/ประเภท</option>
+            <option value="">
+              <T text="ทุกฐานข้อมูล/ประเภท" />
+            </option>
             {result.filters.indexes.map((index) => (
               <option key={index.value} value={index.value}>
                 {index.label}
@@ -78,7 +85,7 @@ export function ResearchSearch({
           </select>
         </label>
         <button className="button" type="submit">
-          ค้นหา
+          <T text="ค้นหา" />
           <Search size={18} aria-hidden="true" />
         </button>
         <Link
@@ -88,7 +95,9 @@ export function ResearchSearch({
           aria-label="ล้างเงื่อนไขการค้นหา"
         >
           <RotateCcw size={18} aria-hidden="true" />
-          <span>ล้างเงื่อนไข</span>
+          <span>
+            <T text="ล้างเงื่อนไข" />
+          </span>
         </Link>
       </div>
     </form>
@@ -107,10 +116,12 @@ export function ResearchResults({
       className="research-results"
       aria-labelledby="research-results-title"
     >
-      <h2 id="research-results-title">ผลงานจากพอร์ทัลคณะ</h2>
+      <h2 id="research-results-title">
+        <T text="ผลงานจากพอร์ทัลคณะ" />
+      </h2>
       {query.q && (
         <p className="research-query-note">
-          คำค้น: <strong>“{query.q}”</strong>
+          <T text="คำค้น:" /> <strong>“{query.q}”</strong>
         </p>
       )}
       {result.items.length ? (
@@ -126,7 +137,9 @@ export function ResearchResults({
                   <FileText size={28} strokeWidth={1.7} aria-hidden="true" />
                 </span>
                 <div>
-                  <p>ปีเผยแพร่: {item.year ?? "ไม่ระบุ"}</p>
+                  <p>
+                    <T text="ปีเผยแพร่:" /> {item.year ?? "ไม่ระบุ"}
+                  </p>
                   {item.indexLabel && (
                     <span className="publication-index">{item.indexLabel}</span>
                   )}
@@ -137,7 +150,7 @@ export function ResearchResults({
               </h3>
               {item.journal && (
                 <p className="publication-journal">
-                  แหล่งเผยแพร่ / เอกสารอ้างอิง: {item.journal}
+                  <T text="แหล่งเผยแพร่ / เอกสารอ้างอิง:" /> {item.journal}
                 </p>
               )}
               <a
@@ -145,7 +158,7 @@ export function ResearchResults({
                 href={item.url}
                 aria-label={`อ่านรายละเอียดต้นทาง ${item.title}`}
               >
-                อ่านรายละเอียดต้นทาง
+                <T text="อ่านรายละเอียดต้นทาง" />
                 <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             </article>
@@ -185,7 +198,7 @@ export function ResearchResults({
               </Link>
             )}
             <a className="text-link" href={result.source}>
-              สืบค้นจากพอร์ทัลต้นทาง
+              <T text="สืบค้นจากพอร์ทัลต้นทาง" />
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
@@ -195,14 +208,15 @@ export function ResearchResults({
       <aside className="research-source">
         <Info size={21} aria-hidden="true" />
         <div>
-          <h3>ที่มาข้อมูลและการอัปเดต</h3>
+          <h3>
+            <T text="ที่มาข้อมูลและการอัปเดต" />
+          </h3>
           <p>
-            แสดงเฉพาะข้อมูลการเผยแพร่จากหน้าสาธารณะของพอร์ทัลคณะ
-            ข้อมูลอาจเป็นแคชตามรอบอัปเดต อ่านรายละเอียดและเอกสารที่เว็บไซต์ต้นทาง
+            <T text="แสดงเฉพาะข้อมูลการเผยแพร่จากหน้าสาธารณะของพอร์ทัลคณะ ข้อมูลอาจเป็นแคชตามรอบอัปเดต อ่านรายละเอียดและเอกสารที่เว็บไซต์ต้นทาง" />
           </p>
           {result.checkedAt && (
             <p>
-              ตรวจข้อมูล{" "}
+              <T text="ตรวจข้อมูล" />{" "}
               <time dateTime={result.checkedAt}>
                 {new Intl.DateTimeFormat("th-TH", {
                   dateStyle: "medium",
@@ -210,11 +224,11 @@ export function ResearchResults({
                   timeZone: "Asia/Bangkok",
                 }).format(new Date(result.checkedAt))}
               </time>{" "}
-              (เวลาไทย)
+              <T text="(เวลาไทย)" />
             </p>
           )}
           <a href={result.source}>
-            ดูผลสืบค้นจากแหล่งข้อมูลต้นทาง
+            <T text="ดูผลสืบค้นจากแหล่งข้อมูลต้นทาง" />
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </div>
@@ -246,7 +260,9 @@ function ResearchPagination({
           aria-label="หน้าผลงานก่อนหน้า"
         >
           <ChevronLeft size={18} aria-hidden="true" />
-          <span>ก่อนหน้า</span>
+          <span>
+            <T text="ก่อนหน้า" />
+          </span>
         </Link>
       )}
       {result.pages.map((page) => (
@@ -267,7 +283,9 @@ function ResearchPagination({
           rel="next"
           aria-label="หน้าผลงานถัดไป"
         >
-          <span>ถัดไป</span>
+          <span>
+            <T text="ถัดไป" />
+          </span>
           <ChevronRight size={18} aria-hidden="true" />
         </Link>
       )}
@@ -279,15 +297,15 @@ export function ResearchResources() {
     <aside className="research-resources">
       <h2>
         <Link2 size={22} aria-hidden="true" />
-        แหล่งข้อมูลด้านวิจัยและนวัตกรรม
+        <T text="แหล่งข้อมูลด้านวิจัยและนวัตกรรม" />
       </h2>
       <div>
         <a href={`${researchPortal}/research`}>
-          พอร์ทัลวิจัยของคณะ
+          <T text="พอร์ทัลวิจัยของคณะ" />
           <ArrowUpRight size={16} aria-hidden="true" />
         </a>
         <a href="https://research.psru.ac.th/">
-          สถาบันวิจัยและพัฒนา
+          <T text="สถาบันวิจัยและพัฒนา" />
           <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>
@@ -298,13 +316,17 @@ export function ResearchNews({ result }: { result: ContentResult<NewsItem> }) {
   return (
     <section className="research-news" aria-labelledby="research-news-title">
       <div className="research-news-heading">
-        <h2 id="research-news-title">ข่าววิจัยจากคณะ</h2>
+        <h2 id="research-news-title">
+          <T text="ข่าววิจัยจากคณะ" />
+        </h2>
         <Link className="text-link" href="/news?category=7">
-          ดูข่าววิจัยทั้งหมด
+          <T text="ดูข่าววิจัยทั้งหมด" />
           <ArrowUpRight size={17} aria-hidden="true" />
         </Link>
       </div>
-      <p>ข่าวและประกาศจากหมวดข่าววิจัยบนเว็บไซต์คณะ</p>
+      <p>
+        <T text="ข่าวและประกาศจากหมวดข่าววิจัยบนเว็บไซต์คณะ" />
+      </p>
       {result.items.length ? (
         <ul>
           {result.items.map((item) => (
@@ -323,9 +345,9 @@ export function ResearchNews({ result }: { result: ContentResult<NewsItem> }) {
             ? "ขณะนี้ไม่สามารถโหลดข่าววิจัยจากคณะได้"
             : "ยังไม่มีข่าววิจัยเผยแพร่ในขณะนี้"}{" "}
           ·{" "}
-          <a href="https://science.psru.ac.th/category/research-news/">
-            อ่านข่าวที่เว็บไซต์ต้นทาง
-          </a>
+          <Link href="/news?category=7">
+            <T text="ดูข่าววิจัยทั้งหมด" />
+          </Link>
         </p>
       )}
     </section>

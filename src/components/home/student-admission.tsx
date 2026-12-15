@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import Image from "next/image";
 import { ActionLink } from "@/components/ui/links";
 import { site } from "@/config/site";
@@ -7,17 +8,21 @@ export function StudentAdmission() {
     <section className="student-admission" aria-label="เริ่มต้นสมัครเรียน">
       <div className="student-admission-copy">
         <h2>
-          อนาคตของคุณ
+          <T text="อนาคตของคุณ" />
           <br />
-          เริ่มต้นที่นี่
+          <T text="เริ่มต้นที่นี่" />
         </h2>
         <p>
-          ค้นหาเส้นทางที่ใช่
+          <T text="ค้นหาเส้นทางที่ใช่" />
           <br />
-          กับคณะวิทยาศาสตร์และเทคโนโลยี
+          <T text="กับคณะวิทยาศาสตร์และเทคโนโลยี" />
         </p>
-        <ActionLink href={site.admissionUrl}>สมัครเรียนกับเรา</ActionLink>
-        <small>ตรวจสอบกำหนดการและประกาศรับสมัครจากมหาวิทยาลัย</small>
+        <ActionLink href={site.admissionUrl}>
+          <T text="สมัครเรียนกับเรา" />
+        </ActionLink>
+        <small>
+          <T text="ตรวจสอบกำหนดการและประกาศรับสมัครจากมหาวิทยาลัย" />
+        </small>
       </div>
       <div className="student-admission-media">
         <Image

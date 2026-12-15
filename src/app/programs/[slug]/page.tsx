@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 export const dynamicParams = false;
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -40,7 +41,9 @@ export default async function ProgramDetailPage({ params }: Props) {
   if (result.state === "unavailable")
     return (
       <main id="main" className="container programs-page" tabIndex={-1}>
-        <h1 className="program-unavailable-title">ข้อมูลหลักสูตร</h1>
+        <h1 className="program-unavailable-title">
+          <T text="ข้อมูลหลักสูตร" />
+        </h1>
         <ProgramUnavailable />
       </main>
     );
@@ -52,16 +55,22 @@ export default async function ProgramDetailPage({ params }: Props) {
   return (
     <main className="container programs-page" id="main" tabIndex={-1}>
       <nav className="program-breadcrumb" aria-label="เส้นทางหน้าเว็บ">
-        <Link href="/">หน้าแรก</Link>
+        <Link href="/">
+          <T text="หน้าแรก" />
+        </Link>
         <ChevronRight size={15} aria-hidden="true" />
-        <Link href="/programs">หลักสูตร</Link>
+        <Link href="/programs">
+          <T text="หลักสูตร" />
+        </Link>
         <ChevronRight size={15} aria-hidden="true" />
         <span aria-current="page">{program.name}</span>
       </nav>
       <ProgramDetail program={program} />
       {related.length > 0 && (
         <section className="program-related" aria-labelledby="related-title">
-          <h2 id="related-title">สำรวจหลักสูตรในระดับเดียวกัน</h2>
+          <h2 id="related-title">
+            <T text="สำรวจหลักสูตรในระดับเดียวกัน" />
+          </h2>
           <div className="catalog-grid">
             {related.map((p) => (
               <ProgramCard program={p} key={p.id} />

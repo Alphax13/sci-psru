@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { Suspense } from "react";
 import { Hero } from "@/components/home/hero";
 import { NewsCenter } from "@/components/home/news-center";
@@ -10,21 +11,23 @@ import { FacultyVideo } from "@/components/home/faculty-video";
 import "./home-categories.css";
 import { AlbumSection } from "@/components/home/album-section";
 import { TextLink } from "@/components/ui/links";
-import { getWordpressNews } from "@/lib/integrations/wordpress";
+import { latestNews } from "@/lib/cms/news";
 import { getPrograms } from "@/lib/integrations/programs";
 import { getResearchNews } from "@/lib/integrations/research";
 import { getSmartServices } from "@/lib/integrations/smart";
-export const revalidate = 900;
+export const dynamic="force-dynamic";
 function ContentLoading({ name }: { name: string }) {
   return (
     <div className="loading-state" role="status">
-      กำลังโหลด{name}จากเว็บไซต์คณะ…
+      <T text="กำลังโหลด" />
+      <T text={name} />
+      <T text="จากเว็บไซต์คณะ…" />
       <div className="skeleton" />
     </div>
   );
 }
 async function News() {
-  return <NewsCenter result={await getWordpressNews()} />;
+  return <NewsCenter result={latestNews()} />;
 }
 async function Programs() {
   return <ProgramExplorer result={await getPrograms()} />;
@@ -51,10 +54,16 @@ export default function Home() {
           <div className="container">
             <div className="section-heading">
               <div>
-                <h2 id="programs-title">หลักสูตรและการสมัครเรียน</h2>
-                <p>สำรวจหลักสูตรวิทยาศาสตร์และเทคโนโลยีจากฐานข้อมูลคณะ</p>
+                <h2 id="programs-title">
+                  <T text="หลักสูตรและการสมัครเรียน" />
+                </h2>
+                <p>
+                  <T text="สำรวจหลักสูตรวิทยาศาสตร์และเทคโนโลยีจากฐานข้อมูลคณะ" />
+                </p>
               </div>
-              <TextLink href="/programs">ดูหลักสูตรทั้งหมด</TextLink>
+              <TextLink href="/programs">
+                <T text="ดูหลักสูตรทั้งหมด" />
+              </TextLink>
             </div>
             <Suspense fallback={<ContentLoading name="หลักสูตร" />}>
               <Programs />
@@ -78,10 +87,16 @@ export default function Home() {
           <div className="container">
             <div className="section-heading">
               <div>
-                <h2 id="news-title">ข่าวสารและกิจกรรม</h2>
-                <p>ข่าวสาร กิจกรรม และประกาศจากคณะ</p>
+                <h2 id="news-title">
+                  <T text="ข่าวสารและกิจกรรม" />
+                </h2>
+                <p>
+                  <T text="ข่าวสาร กิจกรรม และประกาศจากคณะ" />
+                </p>
               </div>
-              <TextLink href="/news">ข่าวทั้งหมด</TextLink>
+              <TextLink href="/news">
+                <T text="ข่าวทั้งหมด" />
+              </TextLink>
             </div>
             <Suspense fallback={<ContentLoading name="ข่าวสาร" />}>
               <News />

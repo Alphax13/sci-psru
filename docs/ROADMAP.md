@@ -1,5 +1,9 @@
 # Roadmap
 
+## ธันวาคม 2569
+
+หลังบ้าน SQLite และเมนูสามภาษาใช้งานในเครื่องแล้ว ก่อนเปิดจริงต้องตรวจที่เก็บฐานข้อมูลถาวรบนโฮสต์ ยืนยันผู้ดูแล ตรวจเนื้อหาที่ต้องเก็บย้อนหลัง และทดสอบกู้คืนข้อมูลกับไฟล์แนบ ดู [คู่มือหลังบ้าน](CMS.md) สำหรับรุ่นปัจจุบัน
+
 ## Phase1 Modern Homepage
 
 เพิ่ม Next.js App Router, strict TypeScript, Tailwind, local fonts, responsive layout, native dialog, quick access6รายการ, live-source WP news filter, verified curriculum snapshot/search/level filter, research news, SMART portal directory, contact/footer/important announcements, preview SEO/security headers, typed server-only adapters และ loading/empty/error states. เก็บ index.html เดิม ไม่มีการ deploy

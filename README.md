@@ -1,12 +1,20 @@
 # SCI PSRU Website V2.0 — Modern Digital Faculty
 
-การขึ้นแทนเว็บหลักโดยเก็บ WordPress: ดู [ผลติดตั้งจริงและงาน DNS/routing ที่ค้าง](docs/GO_LIVE.md) และ [คู่มือ cPanel](docs/CPANEL.md) ชุดสำหรับ Meridian สร้างด้วย `python scripts/package-cpanel.py --web-apps` ไม่ใช้ Windows build บน Linux
+## ระบบจัดการเว็บไซต์และฐานข้อมูล SQLite
+
+เว็บอ่านข่าวจากฐานข้อมูลของตนเอง เปิด [คู่มือหลังบ้าน](docs/CMS.md) สำหรับการตั้งบัญชี การสำรองข้อมูล และข้อกำหนดโฮสติ้ง ข้อมูลในคู่มือการขึ้นระบบเดิมที่อ้างถึง WordPress และ static export เป็นประวัติของรุ่นก่อน
 
 Phase1 หน้าแรก, Phase2 Smart News Center, Phase3 Curriculum Explorer, Phase4 Research & Innovation และ Phase5 SCI SMART Integration ของคณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏพิบูลสงคราม ใช้ Next.js16 App Router, React19, TypeScript strict, Tailwind4 และ npm lockfile ภาษาหลักไทย เวลา Asia/Bangkok
 
 ต้นแบบเดิมเก็บที่ `index.html` สำหรับอ้างอิงเท่านั้น แอปใหม่เริ่มจาก `src/app` ไม่มีการ deploy หรือแก้เว็บไซต์เดิม
 
 สำหรับ cPanel ดู [docs/CPANEL.md](docs/CPANEL.md): ถ้าเปิด Meridian Web Apps สามารถ build/deploy ผ่าน UI ได้ ส่วน Application Manager / Passenger มี startup `app.js` และ source ZIP จาก `python scripts/package-cpanel.py` ไม่รวม secrets, Windows build หรือ node_modules ใช้ Node.js 22.13+ และ build บน Linux ก่อนลงทะเบียนบนโดเมนทดสอบ หากไม่มีทั้ง Terminal/SSH และ UI build จึงให้ผู้ดูแลช่วยขั้นตอน build
+
+## การเลือกภาษา
+
+เลือกไทย อังกฤษ หรือจีนตัวย่อจากแถบด้านบน เว็บเริ่มต้นเป็นภาษาไทยและอ่านค่าจาก localStorage คีย์ `sci-language` (th, en, zh-CN) หลัง JavaScript ทำงาน ไม่ต้องตั้งค่า API เพิ่มเติม
+
+เพิ่มคำแปลใน `src/config/translations.json` ใช้ข้อความไทยเป็นคีย์และเรียงคำแปลอังกฤษก่อนจีน ใช้ `<T text="ข่าวสาร" />` ใน JSX ข้อมูลที่ไม่มีคำแปลจะแสดงตามต้นฉบับ
 
 ## เริ่มใช้งาน
 
@@ -15,6 +23,7 @@ Phase1 หน้าแรก, Phase2 Smart News Center, Phase3 Curriculum Explor
 ```powershell
 npm ci
 Copy-Item .env.example .env.local
+npm run admin:setup
 npm run dev
 ```
 
@@ -43,28 +52,23 @@ npm run test:e2e
 
 Playwright ทดสอบ Chromium ที่ 320,375,768,1024,1440px, menu/focus/Escape, filters/search/empty, preview headers/SEO และ axe accessibility. เปลี่ยน URL ผ่าน PLAYWRIGHT_BASE_URL ได้ ผลรันทดสอบจริงและข้อจำกัดอยู่ [docs/QA.md](docs/QA.md)
 
-ทดสอบการแสดงผลเมื่อ upstream ใช้ไม่ได้โดยเปิด dev server อีก terminal:
+ทดสอบระบบหลังบ้านหลังจาก build ด้วยฐานข้อมูลชั่วคราว
 
 ```powershell
-$env:WORDPRESS_ENABLED='false'
-npm run dev -- --port 3001 --hostname 127.0.0.1
-# Terminal อื่น:
-node tests/browser-outage.mjs
+npm run test:cms
 ```
 
-สคริปต์ outage ตรวจ UI ของข่าว/วิจัยที่ unavailable และส่วนอื่นยังทำงาน ส่วน unit tests จำลอง timeout,403,HTML,invalid schema,empty data และตรวจ URL/HTML sanitation. ไม่ส่ง test fixture ไปต้นทาง
+หากใช้ Chrome ที่ติดตั้งในเครื่อง ตั้ง `$env:TEST_BROWSER='chrome'` ก่อนรัน ส่วนชุดทดสอบ archive เดิมบางรายการต้องมีข่าวเผยแพร่หลายหน้า
 
 ## ฟีเจอร์
 
 - Utility links, official logo, sticky navigation, keyboard/mobile dialog, skip link และ admission CTA
 - Static hero ใช้ภาพที่ตรวจจากเว็บไซต์คณะ พร้อมที่มา และ quick access6รายการ
-- ข่าวจาก public WordPress REST API จริง featured + recent, taxonomy filters, dates/media, timeout และ honest failure
-- `/news` รวมข่าวจริง พร้อมค้นหาคำสำคัญ กรองหมวดหมู่ แบ่งหน้า และอ่านบทความต้นฉบับ; query params `q`, `category`, `page` ใช้เปิดซ้ำ/ย้อนกลับได้ ประมวลผลบน server จาก WordPress ทั้งชุด ไม่กรองเฉพาะข้อมูลหน้าแรก
-- หน้า `/news` แยกสถานะไม่พบข่าว เลขหน้าเกินขอบเขต โหลดไม่ได้ และกำลังโหลด; ผลค้นหามีแหล่งที่มา/เวลาตรวจข้อมูล ไม่มีข่าวตัวอย่างหรือ API proxy
+- `/admin` เพิ่มและแก้ไขข่าว อัปโหลดภาพ จัดหมวด เผยแพร่ เก็บเข้าคลัง และปรับข้อมูลคณะ
+- `/news` ค้นหา กรองหมวด และแบ่งหน้าจาก SQLite ผ่าน `q`, `category`, `page` เฉพาะข่าวเผยแพร่ เปิดอ่านใน `/news/[id]`
 - `/programs` ค้นชื่อ/ปีหลักสูตร กรองระดับการศึกษา และ `/programs/[slug]` แสดงรายละเอียดพร้อมคำอธิบาย/แนวทางอาชีพที่สรุปจาก PDF โดยมีเลขหน้าอ้างอิง; แสดงสถานะรับสมัคร “รอยืนยัน” และไม่แต่งข้อมูลที่ขาด
 - ตรวจ PDF ต้นทางได้10ไฟล์ ใช้สรุป9รายการ; เอกสารสาธารณสุขศาสตร์พบชื่อหน้าปกขัดแย้งจึงแสดงให้ตรวจสอบและไม่ใช้สรุปหรือให้ลิงก์ดาวน์โหลดที่รับรองแล้ว; บัณฑิตศึกษาที่ไม่มีเอกสารคงเป็นข้อมูลไม่ทราบ
-- ข่าววิจัยจริงจากหมวด WP7 และลิงก์ research portal ที่เว็บไซต์คณะอ้างอิง; ไม่แสดง metrics
-- `/research` ค้นหาข้อมูลการเผยแพร่จากหน้าสาธารณะของพอร์ทัลคณะ กรองปี ค.ศ./ฐานข้อมูลหรือประเภท แบ่งหน้าตามลิงก์จริง และเปิดรายละเอียดต้นทาง แยกจากข่าววิจัย WordPress ชัดเจน
+- `/research` แสดงข่าวหมวด 7 จาก SQL และค้นหาผลงานเผยแพร่จากพอร์ทัลวิจัยของคณะ
 - Research adapter อ่านเฉพาะชื่อผลงาน ปี ข้อมูลแหล่งเผยแพร่ และลิงก์ที่แสดงในรายการสาธารณะ ไม่มี API งานวิจัยที่มีสัญญายืนยัน จึงใช้ HTML contract แบบตรวจ schema และแสดง unavailable หากรูปแบบเปลี่ยน ไม่มีการคัดลอกข้อมูลนักศึกษา ผู้ติดต่อ เอกสารภายใน หรือสถิติรวม
 - SCI SMART5บริการผ่านพอร์ทัลต้นทาง คง authentication/permissions เดิม (นำระบบรายงานความสะอาดออกชั่วคราวตามคำขอ)
 - `/services` รวมบริการแบบรายการ เชื่อมจากเมนู/หน้าแรก/footer พร้อม adapter เอกสาร TQF สาธารณะที่ตรวจ endpoint จริงแล้ว ปัจจุบันเป็น empty response ไม่มีการแสดงข้อมูลภายใน สถานะโมดูล หรือเอกสารที่ยังยืนยัน schema/สิทธิ์ไม่ได้
@@ -75,14 +79,13 @@ node tests/browser-outage.mjs
 
 | ตัวแปร | ค่าเริ่มต้น / การใช้งาน |
 |---|---|
-| WORDPRESS_URL | https://science.psru.ac.th (allowlist จำกัด host) |
-| WORDPRESS_ENABLED | true; false ปิดการอ่านข้อมูล |
+| CMS_DATABASE | data/faculty.sqlite ควรใช้ที่เก็บถาวรนอกโฟลเดอร์เว็บบนเซิร์ฟเวอร์ |
+| CMS_ADMIN_HASH | ตั้งด้วย npm run admin:setup หากไม่ตั้งจะเข้าสู่ระบบไม่ได้ |
 | PROGRAMS_ENABLED | true; false แสดงสถานะข้อมูลหลักสูตรใช้ไม่ได้ (ต้อง rebuild/restart เมื่อใช้ production) |
-| RESEARCH_ENABLED | true; false ปิดการอ่านหน้าผลงานสาธารณะ (ข่าว WordPress แยกจากกัน) |
+| RESEARCH_ENABLED | true ปิดด้วย false โดยข่าวใน SQL ยังทำงาน |
 | RESEARCH_PORTAL_URL | https://sci-tech-research-portal.vercel.app/ จำกัด origin ที่ตรวจแล้ว |
 | RESEARCH_TIMEOUT_MS | 10000; max15000 สำหรับพอร์ทัลวิจัย |
 | CONTENT_REVALIDATE_SECONDS | 900; upstream cache max86400 |
-| CONTENT_TIMEOUT_MS | 8000; max15000 |
 | ADMISSION_URL | https://reg.psru.ac.th/ |
 | SMART_PORTAL_URL | https://sciplatform.psru.ac.th/ |
 | SMART_TQF_ENABLED | true; false ปิดการอ่าน public TQF โดย directory ยังใช้ได้ |
@@ -92,7 +95,7 @@ node tests/browser-outage.mjs
 
 SITE_URL ต้องเป็นpublicHTTPSoriginไม่มีpath/query/credentials/customport; ค่าผิดหรือlocal/examplehostคงnoindexและไม่สร้างcanonical/sitemapURL. ทุกroute/headerใช้validatorเดียวกัน ไม่throwจากURLผิดรูปแบบ. `check:release` อ่านเฉพาะshellenv ต้องตั้งให้ตรงกับNextenvของเครื่องที่ตรวจ; `-- --production` จะไม่ผ่านหากยังไม่ได้ตั้งโดเมน/flag แต่การผ่านconfigไม่ใช่การอนุมัติเนื้อหาหรือdeploy
 
-ค่าทั้งหมดตั้งฝั่ง server ไม่มี API key ใน client. ISR ทั้งหน้า900วินาทีอยู่ใน page.tsx; เปลี่ยน env ต้อง rebuild/restart เพื่อไม่ให้ค่าหน้า static เดิมค้าง. ขั้นตอนตั้งค่าและข้อจำกัด caching อยู่ [docs/INTEGRATION.md](docs/INTEGRATION.md)
+ค่าทั้งหมดตั้งฝั่ง server หน้าเว็บอ่าน SQL เมื่อมีคำขอ หลังเปลี่ยน env ให้เริ่มเซิร์ฟเวอร์ใหม่
 
 ## โครงสร้าง
 
@@ -102,7 +105,8 @@ src/components/layout/      header, dialog, footer
 src/components/home/        homepage feature sections
 src/components/ui/          shared links
 src/config/                 verified links and curriculum snapshot
-src/lib/integrations/       server-only WordPress/program/research/SMART adapters
+src/lib/cms/                SQLite, news, sessions
+src/lib/integrations/       program/research/SMART adapters
 src/lib/validation/         runtime contracts, URL and HTML safety
 src/types/                  normalized entities
 public/images/              source-verified logo and hero
@@ -144,7 +148,7 @@ ESLint9 ถูกใช้เพื่อเข้ากับ peer range ขอ
 
 หน้าแรกปรับสีและองค์ประกอบอ้างอิงเว็บมหาวิทยาลัยเมื่อ14ธันวาคม2569: heroทอง/ภาพคณะจริง ทางลัด6สี ข่าวแบบeditorial หลักสูตรพื้นฟ้า วิจัยเขียวเข้ม และSMARTแบบรายการ ดูแนวคิดใน `docs/design/homepage-color-concept.png` และภาพหน้าจอใน `docs/screenshots/home-color-1440.png` / `home-color-375.png`.
 
-คำสั่งติดตั้ง/dev/buildและenvironmentvariablesยังเหมือนเดิม ไม่เพิ่มdependencyหรือsecret. ตัวเว็บใช้Next.js; ข่าวยังอ่านWordPressชั่วคราว การเลิกใช้WordPressต้องกำหนดCMS/APIและแผนย้ายเนื้อหาตาม `docs/INTEGRATION.md` ก่อน ไม่มีการdeployหรือย้ายฐานข้อมูลในรอบนี้
+รุ่นปัจจุบันใช้ SQLite ตาม [คู่มือหลังบ้าน](docs/CMS.md)
 
 ## หน้าบุคลากร
 

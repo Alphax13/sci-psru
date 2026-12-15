@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getPersonnel } from "@/lib/integrations/personnel";
@@ -13,7 +14,7 @@ export default function PersonnelPage() {
     <Suspense
       fallback={
         <main id="main" className="container">
-          กำลังโหลดรายชื่อบุคลากร…
+          <T text="กำลังโหลดรายชื่อบุคลากร…" />
         </main>
       }
     >

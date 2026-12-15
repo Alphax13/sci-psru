@@ -10,3 +10,5 @@ artifacts/
 docs/audit-*
 
 .next-static/
+data/
+*.sqlite*

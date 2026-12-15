@@ -1,4 +1,5 @@
 "use client";
+import { T, useTranslate } from "@/components/language";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -7,6 +8,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import { navigation } from "@/config/site";
 import { AboutMenu } from "./about-menu";
 export function Header({ admissionUrl }: { admissionUrl: string }) {
+  const t = useTranslate();
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -38,7 +40,9 @@ export function Header({ admissionUrl }: { admissionUrl: string }) {
         <Link
           href="/#main"
           className="brand"
-          aria-label="คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏพิบูลสงคราม หน้าแรก"
+          aria-label={t(
+            "คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏพิบูลสงคราม หน้าแรก",
+          )}
         >
           <Image
             src="/images/faculty-logo.png"
@@ -48,11 +52,15 @@ export function Header({ admissionUrl }: { admissionUrl: string }) {
             priority
           />
           <span>
-            <strong>คณะวิทยาศาสตร์และเทคโนโลยี</strong>
-            <small>มหาวิทยาลัยราชภัฏพิบูลสงคราม</small>
+            <strong>
+              <T text="คณะวิทยาศาสตร์และเทคโนโลยี" />
+            </strong>
+            <small>
+              <T text="มหาวิทยาลัยราชภัฏพิบูลสงคราม" />
+            </small>
           </span>
         </Link>
-        <nav aria-label="เมนูหลัก" className="desktop-nav">
+        <nav aria-label={t("เมนูหลัก")} className="desktop-nav">
           {navigation.slice(1).map((n) =>
             n.label === "เกี่ยวกับคณะ" ? (
               <AboutMenu key={n.href} />
@@ -66,19 +74,19 @@ export function Header({ admissionUrl }: { admissionUrl: string }) {
                     : undefined
                 }
               >
-                {n.label}
+                <T text={n.label} />
               </Link>
             ),
           )}
         </nav>
         <a href={admissionUrl} className="button header-admission">
-          สมัครเรียน
+          <T text="สมัครเรียน" />
           <ArrowUpRight size={17} aria-hidden="true" />
         </a>
         <button
           ref={trigger}
           className="menu-trigger"
-          aria-label="เปิดเมนูหลัก"
+          aria-label={t("เปิดเมนูหลัก")}
           aria-controls="mobile-menu"
           aria-haspopup="dialog"
           aria-expanded="false"
@@ -118,16 +126,18 @@ export function Header({ admissionUrl }: { admissionUrl: string }) {
         >
           <div className="mobile-panel">
             <div className="mobile-top">
-              <h2 id="menu-heading">สำรวจ SCI PSRU</h2>
+              <h2 id="menu-heading">
+                <T text="สำรวจ SCI PSRU" />
+              </h2>
               <button
-                aria-label="ปิดเมนู"
+                aria-label={t("ปิดเมนู")}
                 className="icon-button"
                 onClick={close}
               >
                 <X aria-hidden="true" />
               </button>
             </div>
-            <nav aria-label="เมนูหลักบนมือถือ">
+            <nav aria-label={t("เมนูหลักบนมือถือ")}>
               {navigation.map((n) =>
                 n.label === "เกี่ยวกับคณะ" ? (
                   <AboutMenu key={n.href} mobile onNavigate={close} />
@@ -142,14 +152,14 @@ export function Header({ admissionUrl }: { admissionUrl: string }) {
                         : undefined
                     }
                   >
-                    {n.label}
+                    <T text={n.label} />
                     <ArrowUpRight size={18} aria-hidden="true" />
                   </Link>
                 ),
               )}
             </nav>
             <a className="button" href={admissionUrl}>
-              สมัครเรียน
+              <T text="สมัครเรียน" />
               <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </div>

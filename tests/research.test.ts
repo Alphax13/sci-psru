@@ -158,17 +158,15 @@ test("research outage, bad responses, changed structure and oversized bodies fai
   };
   assert.equal((await getResearchPage()).state, "unavailable");
 });
-test("disabled research does not fetch and editorial news remains a separate WP category", async () => {
+test("disabled research does not fetch and editorial news uses SQL", async () => {
   process.env.RESEARCH_ENABLED = "false";
   globalThis.fetch = async () => {
     throw new Error("Must not fetch");
   };
   assert.equal((await getResearchPage()).state, "unavailable");
-  globalThis.fetch = async (input) => {
-    const url = new URL(String(input));
-    assert.equal(url.hostname, "science.psru.ac.th");
-    assert.equal(url.searchParams.get("categories"), "7");
-    return Response.json([]);
-  };
-  assert.equal((await getResearchNews()).state, "cached");
+  const news = await getResearchNews();
+  assert.equal(news.state, "live");
+  assert.ok(
+    news.items.every((item) => item.categories.some((c) => c.id === 7)),
+  );
 });

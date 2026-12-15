@@ -38,7 +38,7 @@ for (const width of [320, 375, 768, 1024, 1440]) {
       .evaluateAll((nodes) => nodes.map((a) => (a as HTMLAnchorElement).href));
     expect(links.length).toBeGreaterThan(0);
     for (const url of links)
-      expect(new URL(url).hostname).toBe("science.psru.ac.th");
+      expect(new URL(url).pathname).toMatch(/^\/news\/\d+$/);
   });
 }
 test("server pagination changes actual post IDs and marks current page", async ({

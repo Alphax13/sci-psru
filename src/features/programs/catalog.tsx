@@ -1,3 +1,4 @@
+import { T, SearchInput } from "@/components/language";
 import Link from "next/link";
 import {
   BookOpen,
@@ -19,14 +20,16 @@ export function ProgramCard({ program }: { program: ProgramDetails }) {
         <span className="catalog-icon">
           <BookOpen size={24} strokeWidth={1.7} aria-hidden="true" />
         </span>
-        <span className="catalog-level">{programLevels[program.level]}</span>
+        <span className="catalog-level">
+          <T text={programLevels[program.level]} />
+        </span>
       </div>
       <h2>
         <Link href={`/programs/${program.slug}`}>{program.name}</Link>
       </h2>
       <p className="catalog-year">
         <CalendarDays size={16} aria-hidden="true" />
-        ปีหลักสูตร พ.ศ. {program.year}
+        <T text="ปีหลักสูตร พ.ศ." /> {program.year}
       </p>
       {program.overview && (
         <p className="catalog-excerpt">{program.overview}</p>
@@ -34,13 +37,13 @@ export function ProgramCard({ program }: { program: ProgramDetails }) {
       <div className="catalog-card-bottom">
         <p>
           <Clock3 size={15} aria-hidden="true" />
-          สถานะรับสมัคร: รอยืนยัน
+          <T text="สถานะรับสมัคร: รอยืนยัน" />
         </p>
         <Link
           className="catalog-detail-link"
           href={`/programs/${program.slug}`}
         >
-          ดูรายละเอียด
+          <T text="ดูรายละเอียด" />
           <ArrowRight size={17} aria-hidden="true" />
         </Link>
       </div>
@@ -64,10 +67,12 @@ export function CatalogControls({
         aria-label="ค้นหาหลักสูตรในฐานข้อมูล"
         className="catalog-search"
       >
-        <label htmlFor="program-search">ค้นหาหลักสูตร</label>
+        <label htmlFor="program-search">
+          <T text="ค้นหาหลักสูตร" />
+        </label>
         <div>
           <Search size={20} aria-hidden="true" />
-          <input
+          <SearchInput
             id="program-search"
             name="q"
             type="search"
@@ -80,7 +85,7 @@ export function CatalogControls({
           <input type="hidden" name="level" value={query.level} />
         )}
         <button type="submit" className="button">
-          ค้นหา
+          <T text="ค้นหา" />
           <Search size={17} aria-hidden="true" />
         </button>
       </form>
@@ -90,7 +95,7 @@ export function CatalogControls({
           aria-current={query.level === "all" ? "true" : undefined}
           prefetch={false}
         >
-          ทุกระดับ
+          <T text="ทุกระดับ" />
         </Link>
         {available.map((level) => (
           <Link
@@ -99,7 +104,7 @@ export function CatalogControls({
             aria-current={query.level === level ? "true" : undefined}
             prefetch={false}
           >
-            {programLevels[level]}
+            <T text={programLevels[level]} />
           </Link>
         ))}
       </nav>
@@ -110,10 +115,14 @@ export function ProgramUnavailable() {
   return (
     <div className="catalog-empty" role="status">
       <Info size={36} aria-hidden="true" />
-      <h2>ขณะนี้ไม่สามารถแสดงข้อมูลหลักสูตรได้</h2>
-      <p>กรุณาอ่านข้อมูลจากฐานข้อมูลหลักสูตรคณะ และตรวจสอบประกาศรับสมัครล่าสุด</p>
+      <h2>
+        <T text="ขณะนี้ไม่สามารถแสดงข้อมูลหลักสูตรได้" />
+      </h2>
+      <p>
+        <T text="กรุณาอ่านข้อมูลจากฐานข้อมูลหลักสูตรคณะ และตรวจสอบประกาศรับสมัครล่าสุด" />
+      </p>
       <a className="text-link" href="https://science.psru.ac.th/program/">
-        ฐานข้อมูลหลักสูตรคณะ
+        <T text="ฐานข้อมูลหลักสูตรคณะ" />
         <ArrowUpRight size={18} aria-hidden="true" />
       </a>
     </div>
@@ -130,17 +139,17 @@ export function CatalogResults({
     <section aria-labelledby="program-results-title">
       <div className="catalog-results-heading">
         <h2 id="program-results-title">
-          พบ {programs.length} รายการในชุดข้อมูลอ้างอิง
+          <T text="พบ" /> {programs.length} <T text="รายการในชุดข้อมูลอ้างอิง" />
         </h2>
         {(query.q || query.level !== "all") && (
           <Link href="/programs" className="text-link" prefetch={false}>
-            ล้างเงื่อนไข
+            <T text="ล้างเงื่อนไข" />
           </Link>
         )}
       </div>
       {query.q && (
         <p className="catalog-query">
-          คำค้น: <strong>“{query.q}”</strong>
+          <T text="คำค้น:" /> <strong>“{query.q}”</strong>
         </p>
       )}
       {programs.length ? (
@@ -152,14 +161,18 @@ export function CatalogResults({
       ) : (
         <div className="catalog-empty" role="status">
           <SearchX size={38} aria-hidden="true" />
-          <h3>ไม่พบหลักสูตรที่ตรงกับคำค้น</h3>
-          <p>ลองใช้ชื่อหรือปีหลักสูตรอื่น หรือเลือกดูทุกระดับการศึกษา</p>
+          <h3>
+            <T text="ไม่พบหลักสูตรที่ตรงกับคำค้น" />
+          </h3>
+          <p>
+            <T text="ลองใช้ชื่อหรือปีหลักสูตรอื่น หรือเลือกดูทุกระดับการศึกษา" />
+          </p>
           <Link
             href="/programs"
             className="button button-secondary"
             prefetch={false}
           >
-            ดูหลักสูตรทั้งหมด
+            <T text="ดูหลักสูตรทั้งหมด" />
           </Link>
         </div>
       )}
@@ -182,15 +195,15 @@ export function CatalogSource({
         <p>{result.message}</p>
         {result.checkedAt && (
           <p>
-            ตรวจข้อมูล{" "}
+            <T text="ตรวจข้อมูล" />{" "}
             <time dateTime={result.checkedAt}>
               {formatter.format(new Date(result.checkedAt))}
             </time>{" "}
-            · ปีที่แสดงเป็นปีหลักสูตร ไม่ใช่กำหนดการรับสมัคร
+            <T text="· ปีที่แสดงเป็นปีหลักสูตร ไม่ใช่กำหนดการรับสมัคร" />
           </p>
         )}
         <a href={result.source}>
-          ดูแหล่งข้อมูลหลักสูตรคณะ
+          <T text="ดูแหล่งข้อมูลหลักสูตรคณะ" />
           <ArrowUpRight size={15} aria-hidden="true" />
         </a>
       </div>

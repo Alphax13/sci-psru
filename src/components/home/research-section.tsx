@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { ArrowUpRight, FlaskConical } from "lucide-react";
 import { TextLink } from "@/components/ui/links";
 import Link from "next/link";
@@ -12,17 +13,19 @@ export function ResearchSection({
       <div className="container research-grid">
         <div>
           <h2>
-            วิจัยและนวัตกรรม
+            <T text="วิจัยและนวัตกรรม" />
             <br />
-            <span>องค์ความรู้เพื่อสังคม</span>
+            <span>
+              <T text="องค์ความรู้เพื่อสังคม" />
+            </span>
           </h2>
           <p>
-            ติดตามข่าววิจัยและค้นหาผลงานจากแหล่งข้อมูลของคณะ
+            <T text="ติดตามข่าววิจัยและค้นหาผลงานจากแหล่งข้อมูลของคณะ" />
             <br />
-            เชื่อมโยงวิทยาศาสตร์ เทคโนโลยี และสังคม
+            <T text="เชื่อมโยงวิทยาศาสตร์ เทคโนโลยี และสังคม" />
           </p>
           <Link href="/research" className="button">
-            สืบค้นผลงานวิจัย
+            <T text="สืบค้นผลงานวิจัย" />
             <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
         </div>
@@ -33,7 +36,9 @@ export function ResearchSection({
             strokeWidth={1.4}
             aria-hidden="true"
           />
-          <h3>ข่าววิจัยจากคณะ</h3>
+          <h3>
+            <T text="ข่าววิจัยจากคณะ" />
+          </h3>
           {result.items.length ? (
             result.items.map((n) => (
               <a className="research-story" key={n.id} href={n.url}>
@@ -43,13 +48,17 @@ export function ResearchSection({
             ))
           ) : (
             <p className="research-empty">
-              {result.state === "unavailable"
-                ? "ขณะนี้ไม่สามารถโหลดข่าววิจัยได้"
-                : "ยังไม่มีข่าววิจัยเผยแพร่ในขณะนี้"}{" "}
-              ติดตามข้อมูลได้ที่เว็บไซต์คณะ
+              {result.state === "unavailable" ? (
+                <T text="ขณะนี้ไม่สามารถโหลดข่าววิจัยได้" />
+              ) : (
+                <T text="ยังไม่มีข่าววิจัยเผยแพร่ในขณะนี้" />
+              )}{" "}
+              <T text="ติดตามข้อมูลได้ที่เว็บไซต์คณะ" />
             </p>
           )}
-          <TextLink href="/news?category=7">ดูข่าววิจัยทั้งหมด</TextLink>
+          <TextLink href="/news?category=7">
+            <T text="ดูข่าววิจัยทั้งหมด" />
+          </TextLink>
         </div>
       </div>
     </section>

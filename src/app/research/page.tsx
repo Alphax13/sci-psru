@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { staticExport } from "@/config/build";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -41,21 +42,29 @@ export default async function ResearchPage({ searchParams }: Props) {
   return (
     <main id="main" className="container research-page" tabIndex={-1}>
       <nav className="research-breadcrumb" aria-label="เส้นทางหน้าเว็บ">
-        <Link href="/">หน้าแรก</Link>
+        <Link href="/">
+          <T text="หน้าแรก" />
+        </Link>
         <ChevronRight size={15} aria-hidden="true" />
-        <span aria-current="page">วิจัยและนวัตกรรม</span>
+        <span aria-current="page">
+          <T text="วิจัยและนวัตกรรม" />
+        </span>
       </nav>
       <header className="research-page-heading">
         <div>
           <div className="section-label">RESEARCH & INNOVATION</div>
-          <h1>วิจัยและนวัตกรรม</h1>
-          <p>สืบค้นผลงานจากพอร์ทัลสาธารณะของคณะ</p>
+          <h1>
+            <T text="วิจัยและนวัตกรรม" />
+          </h1>
+          <p>
+            <T text="สืบค้นผลงานจากพอร์ทัลสาธารณะของคณะ" />
+          </p>
         </div>
         <a
           className="button button-secondary"
           href={`${researchPortal}/research`}
         >
-          เปิดพอร์ทัลต้นทาง
+          <T text="เปิดพอร์ทัลต้นทาง" />
           <ArrowUpRight size={18} aria-hidden="true" />
         </a>
       </header>
@@ -67,7 +76,7 @@ export default async function ResearchPage({ searchParams }: Props) {
       />
       {staticExport && (
         <p className="research-query-note">
-          ผลงานด้านล่างเป็นสำเนา ณ เวลาสร้างเว็บไซต์ การค้นหาและข้อมูลล่าสุดเปิดที่พอร์ทัลคณะ
+          <T text="ผลงานด้านล่างเป็นสำเนา ณ เวลาสร้างเว็บไซต์ การค้นหาและข้อมูลล่าสุดเปิดที่พอร์ทัลคณะ" />
         </p>
       )}
       <ResearchResults

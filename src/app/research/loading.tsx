@@ -1,10 +1,15 @@
+import { T } from "@/components/language";
 export default function ResearchLoading() {
   return (
     <main className="container research-page" id="main" aria-busy="true">
       <header className="research-page-heading">
         <div>
-          <h1>วิจัยและนวัตกรรม</h1>
-          <p role="status">กำลังโหลดข้อมูลสาธารณะจากพอร์ทัลคณะ…</p>
+          <h1>
+            <T text="วิจัยและนวัตกรรม" />
+          </h1>
+          <p role="status">
+            <T text="กำลังโหลดข้อมูลสาธารณะจากพอร์ทัลคณะ…" />
+          </p>
         </div>
       </header>
       <div className="publication-grid" aria-hidden="true">

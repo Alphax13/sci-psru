@@ -53,3 +53,12 @@ export async function readLimitedJson(
     throw new Error("Unexpected response content type");
   return JSON.parse(await readLimitedText(response, maxBytes));
 }
+
+export function positiveInteger(
+  value: string | undefined,
+  fallback: number,
+  max: number,
+) {
+  const n = Number(value);
+  return Number.isInteger(n) && n > 0 ? Math.min(n, max) : fallback;
+}

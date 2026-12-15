@@ -1,11 +1,12 @@
 import "server-only";
+import { values } from "@/lib/cms/db";
 import { site } from "@/config/site";
 import type {
   ContentResult,
   SmartService,
   PublicTqfResult,
 } from "@/types/content";
-import { positiveInteger } from "./wordpress";
+import { positiveInteger } from "./response";
 import { publicTqfEmptySchema } from "@/lib/validation/smart";
 import { readLimitedJson, isJsonResponse } from "./response";
 
@@ -57,22 +58,16 @@ export async function getPublicTqfDocuments(): Promise<PublicTqfResult> {
   }
 }
 export async function getSmartServices(): Promise<ContentResult<SmartService>> {
-  const names = [
-    ["asset", "SCI Asset 360", "ครุภัณฑ์และทรัพย์สิน"],
-    ["tqf", "TQF (มคอ.)", "เอกสารมาตรฐานหลักสูตร"],
-    ["room", "Room Booking", "ห้องและพื้นที่ใช้งาน"],
-    ["research", "Research", "ระบบงานวิจัย"],
-    ["work", "E-Work", "ภาระงานบุคลากร"],
-  ];
+  const names = values("services");
   return {
     state: "cached",
     source: site.smartUrl,
     checkedAt: null,
     message: "เปิดผ่าน SCI SMART และเข้าสู่ระบบตามสิทธิ์ของคุณ",
-    items: names.map(([id, name, description]) => ({
-      id,
-      name,
-      description,
+    items: names.map((row) => ({
+      id: String(row.id),
+      name: String(row.name),
+      description: String(row.description),
       url: site.smartUrl,
       access: "portal",
     })),

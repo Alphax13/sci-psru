@@ -1,4 +1,5 @@
-export const dynamic = "force-static";
+import { db } from "@/lib/cms/db";
+export const dynamic = "force-dynamic";
 import type { MetadataRoute } from "next";
 import { getPrograms } from "@/lib/integrations/programs";
 import { getPublicationConfig } from "@/config/publication";
@@ -10,6 +11,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     "/",
     "/news",
+    ...db()
+      .prepare("SELECT id FROM articles WHERE state='published'")
+      .all()
+      .map((r) => "/news/" + r.id),
     "/programs",
     "/personnel",
     "/research",

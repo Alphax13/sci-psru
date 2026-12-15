@@ -4,7 +4,7 @@ import {
   getWordpressNews,
   getWordpressPage,
   getWordpressCategories,
-} from "../src/lib/integrations/wordpress";
+} from "./legacy/wordpress";
 const originalFetch = globalThis.fetch;
 const originalEnabled = process.env.WORDPRESS_ENABLED;
 afterEach(() => {

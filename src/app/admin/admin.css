@@ -1,0 +1,165 @@
+.cms {
+  padding-block: 48px 88px;
+  min-height: 70vh;
+  overflow-wrap: anywhere;
+}
+.cms h1,
+.cms h2 {
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 750;
+  line-height: 1.45;
+}
+.cms h2 {
+  font-size: 23px;
+}
+.cms small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.cms-heading,
+.cms-row,
+.cms-filter {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+}
+.cms-heading {
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.cms-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.cms-grid nav {
+  background: var(--navy);
+  color: white;
+  padding: 12px;
+  border-radius: 16px;
+}
+.cms-grid nav a {
+  display: block;
+  padding: 10px 16px;
+  border-radius: 9px;
+}
+.cms-grid nav a:hover {
+  background: #223658;
+}
+.cms-grid nav a[aria-current] {
+  color: var(--navy);
+  background: var(--gold);
+  font-weight: 700;
+}
+.cms section {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(16px, 3vw, 36px);
+}
+.cms-login {
+  max-width: 460px;
+  margin: 5vh auto;
+  box-shadow: 0 15px 55px #0b19300e;
+}
+.cms-login h1 {
+  margin: 16px 0;
+}
+.cms label {
+  display: block;
+  font-weight: 600;
+  margin: 16px 0;
+}
+.cms :is(input:not([type="checkbox"]), textarea, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #8291a6;
+  border-radius: 9px;
+  background: white;
+  font: inherit;
+  font-weight: 400;
+  margin-top: 5px;
+}
+.cms input::file-selector-button {
+  background: var(--surface);
+  padding: 4px 10px;
+  margin-right: 10px;
+}
+.cms button,
+.cms .cms-primary,
+.cms-row a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.cms button,
+.cms .cms-primary {
+  color: white;
+  background: var(--blue);
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 10px;
+}
+.cms button:hover,
+.cms .cms-primary:hover {
+  background: var(--navy);
+}
+.cms-filter {
+  margin: 16px 0;
+}
+.cms-row {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.cms-row > div {
+  flex: 1 1 55%;
+  min-width: 0;
+}
+.cms-row a {
+  color: #154fc1;
+}
+.cms-row a:hover {
+  text-decoration: underline;
+}
+.cms [role="status"],
+.cms [role="alert"] {
+  margin-bottom: 16px;
+  background: #e1f8ef;
+  color: #094832;
+  padding: 12px;
+  border-radius: 8px;
+}
+.cms [role="alert"] {
+  background: #ffe8e8;
+  color: #8a1023;
+}
+@media (max-width: 760px) {
+  .cms-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .cms-grid nav {
+    display: flex;
+    overflow: auto;
+    white-space: nowrap;
+  }
+  .cms {
+    padding-block: 24px;
+  }
+  .cms-filter {
+    gap: 6px;
+  }
+}
+.cms .cms-extra label {
+  display: inline-block;
+  margin: 4px 16px 4px 0;
+  font-weight: 400;
+}

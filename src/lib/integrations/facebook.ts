@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import snapshot from "@/config/facebook-posts.verified.json";
+import { values, mapping } from "@/lib/cms/db";
 import { facebookPageUrl } from "@/config/site";
 import type { ContentResult } from "@/types/content";
 
@@ -52,7 +52,10 @@ export function getFacebookPosts(): ContentResult<FacebookPost> {
     process.env.FACEBOOK_EMBED_ENABLED === "false"
   )
     return unavailable;
-  const result = snapshotSchema.safeParse(snapshot);
+  const result = snapshotSchema.safeParse({
+    ...mapping("meta").facebook,
+    items: values("facebook"),
+  });
   if (
     !result.success ||
     new Set(result.data.items.map((item) => item.id)).size !==

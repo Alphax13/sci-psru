@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { Suspense } from "react";
 import { FacultyDocuments } from "@/features/faculty/documents";
 import type { Metadata } from "next";
@@ -56,17 +57,25 @@ export default async function FacultyPage({ params }: Props) {
       <div className="faculty-intro">
         <div className="container">
           <nav className="faculty-breadcrumb" aria-label="เส้นทางหน้าเว็บ">
-            <Link href="/">หน้าแรก</Link>
+            <Link href="/">
+              <T text="หน้าแรก" />
+            </Link>
             <ChevronRight size={15} aria-hidden="true" />
             {page.kind === "gallery" && (
               <>
-                <Link href="/gallery">ภาพกิจกรรม</Link>
+                <Link href="/gallery">
+                  <T text="ภาพกิจกรรม" />
+                </Link>
                 <ChevronRight size={15} aria-hidden="true" />
               </>
             )}
-            <span aria-current="page">{page.title}</span>
+            <span aria-current="page">
+              <T text={page.title} />
+            </span>
           </nav>
-          <h1>{page.title}</h1>
+          <h1>
+            <T text={page.title} />
+          </h1>
         </div>
       </div>
       <div
@@ -80,14 +89,20 @@ export default async function FacultyPage({ params }: Props) {
                 key={item.href}
                 aria-current={item.href === page.path ? "page" : undefined}
               >
-                {item.label}
+                <T text={item.label} />
               </Link>
             ))}
           </nav>
         )}
         <div className="faculty-content">
           {page.kind === "downloads" ? (
-            <Suspense fallback={<p role="status">กำลังโหลดเอกสาร…</p>}>
+            <Suspense
+              fallback={
+                <p role="status">
+                  <T text="กำลังโหลดเอกสาร…" />
+                </p>
+              }
+            >
               <FacultyDocuments documents={page.documents} />
             </Suspense>
           ) : committees ? (
@@ -99,12 +114,12 @@ export default async function FacultyPage({ params }: Props) {
             />
           )}
           <p className="faculty-source-note">
-            ข้อมูลจากเว็บไซต์คณะ · นำเข้าเมื่อ {checked} · แสดงตามข้อมูลที่เผยแพร่ ณ
-            วันที่นำเข้า
+            <T text="ข้อมูลจากเว็บไซต์คณะ · นำเข้าเมื่อ" /> {checked}{" "}
+            <T text="· แสดงตามข้อมูลที่เผยแพร่ ณ วันที่นำเข้า" />
           </p>
           {page.kind === "gallery" && (
             <Link className="text-link" href="/gallery">
-              กลับไปภาพกิจกรรมทั้งหมด
+              <T text="กลับไปภาพกิจกรรมทั้งหมด" />
             </Link>
           )}
         </div>

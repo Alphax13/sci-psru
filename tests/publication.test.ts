@@ -70,7 +70,7 @@ test("readiness rejects unsafe integrations and malformed flags/timeouts without
     {
       SMART_PORTAL_URL: "https://user:PRIVATE_SECRET@evil.example/",
       RESEARCH_TIMEOUT_MS: "Infinity",
-      WORDPRESS_ENABLED: "yes",
+      FACEBOOK_POSTS_ENABLED: "yes",
       CONTENT_REVALIDATE_SECONDS: "86401",
     },
     "preview",

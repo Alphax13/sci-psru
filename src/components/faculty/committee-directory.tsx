@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import type { CommitteeGroup } from "@/features/faculty/committees";
 
 export function CommitteeDirectory({ groups }: { groups: CommitteeGroup[] }) {
@@ -17,8 +18,12 @@ export function CommitteeDirectory({ groups }: { groups: CommitteeGroup[] }) {
             >
               <thead>
                 <tr>
-                  <th scope="col">ชื่อ–นามสกุล</th>
-                  <th scope="col">ตำแหน่ง</th>
+                  <th scope="col">
+                    <T text="ชื่อ–นามสกุล" />
+                  </th>
+                  <th scope="col">
+                    <T text="ตำแหน่ง" />
+                  </th>
                 </tr>
               </thead>
               <tbody>

@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import snapshot from "@/config/personnel.verified.json";
+import { values, checkedAt as snapshotDate } from "@/lib/cms/db";
 import { personnelSources } from "./personnel-source";
 import { safeOfficialUrl } from "@/lib/validation/content";
 import type {
@@ -64,7 +64,14 @@ export function getPersonnel(): ContentResult<PersonnelRecord> & {
     checkedAt: null,
     message: "ขณะนี้ไม่สามารถแสดงข้อมูลบุคลากรได้ กรุณาดูรายชื่อจากเว็บไซต์คณะต้นทาง",
   };
-  const result = schema.safeParse(snapshot);
+  const people = values("people");
+  const result = schema.safeParse({
+    checkedAt: snapshotDate("people"),
+    groups: values("groups").map((group) => ({
+      ...group,
+      items: people.filter((p) => p.group === group.id),
+    })),
+  });
   if (!result.success) return unavailable;
   const { groups, checkedAt } = result.data;
   if (new Set(groups.map((group) => group.id)).size !== 4) return unavailable;

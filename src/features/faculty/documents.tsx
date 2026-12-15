@@ -1,4 +1,5 @@
 "use client";
+import { T, SearchInput } from "@/components/language";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Download, Search } from "lucide-react";
@@ -25,10 +26,12 @@ export function FacultyDocuments({
   return (
     <>
       <form action="/downloads" method="get" className="faculty-search">
-        <label htmlFor="document-search">ค้นหาเอกสาร</label>
+        <label htmlFor="document-search">
+          <T text="ค้นหาเอกสาร" />
+        </label>
         <div>
           <Search size={18} aria-hidden="true" />
-          <input
+          <SearchInput
             id="document-search"
             name="q"
             defaultValue={q}
@@ -36,13 +39,19 @@ export function FacultyDocuments({
             placeholder="ชื่อเอกสาร กลุ่มงาน หรืองาน"
           />
           <button className="button" type="submit">
-            ค้นหา
+            <T text="ค้นหา" />
           </button>
         </div>
       </form>
       <div className="faculty-result-count">
-        <p>พบ {documents.length} รายการ</p>
-        {q && <Link href="/downloads">ล้างคำค้น</Link>}
+        <p>
+          <T text="พบ" /> {documents.length} <T text="รายการ" />
+        </p>
+        {q && (
+          <Link href="/downloads">
+            <T text="ล้างคำค้น" />
+          </Link>
+        )}
       </div>
       {documents.length ? (
         <div className="document-list">
@@ -60,20 +69,23 @@ export function FacultyDocuments({
                   aria-label={`ดาวน์โหลด ${doc.title}`}
                 >
                   <Download size={18} aria-hidden="true" />
-                  ดาวน์โหลด{" "}
+                  <T text="ดาวน์โหลด" />{" "}
                   <span className="document-extension">
                     {doc.url.split(".").pop()?.toUpperCase()}
                   </span>
                 </a>
               ) : (
-                <span>ไฟล์ต้นทางไม่พร้อมใช้งาน</span>
+                <span>
+                  <T text="ไฟล์ต้นทางไม่พร้อมใช้งาน" />
+                </span>
               )}
             </article>
           ))}
         </div>
       ) : (
         <p className="empty-state" role="status">
-          ไม่พบเอกสารที่ตรงกับ “{q}”
+          <T text="ไม่พบเอกสารที่ตรงกับ “" />
+          {q}”
         </p>
       )}
     </>

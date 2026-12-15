@@ -104,7 +104,6 @@ export type SiteConfig = {
   university: string;
   locale: "th-TH";
   timeZone: "Asia/Bangkok";
-  wordpressUrl: string;
   admissionUrl: string;
   smartUrl: string;
 };

@@ -6,7 +6,9 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      ...(enabled ? { allow: ["/", "/wp-admin/admin-ajax.php"], disallow: ["/wp-admin/", "/sci-v2-site/"] } : { disallow: "/" }),
+      ...(enabled
+        ? { allow: ["/"], disallow: ["/admin", "/sci-v2-site/"] }
+        : { disallow: "/" }),
     },
     ...(enabled ? { sitemap: new URL("/sitemap.xml", origin!).href } : {}),
   };

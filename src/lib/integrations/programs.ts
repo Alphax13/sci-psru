@@ -1,7 +1,5 @@
 import "server-only";
-import snapshot from "@/config/programs.verified.json";
-import details from "@/config/programs.details.json";
-import documents from "@/config/program-documents.verified.json";
+import { values, mapping, checkedAt } from "@/lib/cms/db";
 import { official } from "@/config/site";
 import { parseProgramCatalog } from "@/features/programs/model";
 import type { ContentResult, ProgramDetails } from "@/types/content";
@@ -15,13 +13,17 @@ export async function getPrograms(): Promise<ContentResult<ProgramDetails>> {
   };
   if (process.env.PROGRAMS_ENABLED === "false") return unavailable;
   try {
-    const catalog = parseProgramCatalog(snapshot, details, documents);
+    const catalog = parseProgramCatalog(
+      { checkedAt: checkedAt("programs"), items: values("programs") },
+      { records: mapping("details") },
+      { documents: mapping("documents") },
+    );
     return {
       state: "cached",
       ...catalog,
       source: `${official}/program/`,
       message:
-        "รายชื่อจากฐานข้อมูลคณะและเอกสารที่ตรวจอ่าน สถานะรับสมัครต้องตรวจสอบจากประกาศล่าสุด",
+        "",
     };
   } catch {
     return unavailable;

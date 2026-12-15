@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { publicNewsEndpoint } from "../src/features/news/browser-api";
+import { publicNewsEndpoint } from "./legacy/browser-api";
 
 test("static news uses only the fixed public WordPress host and bounded published queries", () => {
   for (const origin of ["http://localhost:3080", "https://untrusted.example", "https://science.psru.ac.th"]) {

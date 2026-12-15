@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import snapshot from "@/config/facebook-album.verified.json";
+import { values, mapping } from "@/lib/cms/db";
 import type { ContentResult } from "@/types/content";
 
 export const facebookAlbumUrl =
@@ -43,7 +43,10 @@ export function getFacebookAlbum(): ContentResult<AlbumPhoto> & {
     message: "ยังไม่สามารถแสดงภาพอัลบั้มได้ เปิดดูภาพที่ Facebook ต้นทางได้โดยตรง",
   };
   if (process.env.FACEBOOK_ALBUM_ENABLED === "false") return unavailable;
-  const result = schema.safeParse(snapshot);
+  const result = schema.safeParse({
+    ...mapping("meta").album,
+    items: values("album"),
+  });
   if (!result.success) return unavailable;
   const { items, title, checkedAt } = result.data;
   if (

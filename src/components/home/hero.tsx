@@ -1,3 +1,4 @@
+import { T, HeroTitle } from "@/components/language";
 import Image from "next/image";
 import {
   ArrowDown,
@@ -51,27 +52,26 @@ export function Hero() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1 id="hero-title">
-              สร้าง<span>อนาคต</span>ด้วย
-              <br className="hero-break" />
-              วิทยาศาสตร์
-              <br />
-              และเทคโนโลยี
+              <HeroTitle />
             </h1>
             <p>
-              เรียนรู้ ลงมือทำ และสร้างสรรค์นวัตกรรมเพื่อสังคม
+              <T text="เรียนรู้ ลงมือทำ และสร้างสรรค์นวัตกรรมเพื่อสังคม" />
               <br className="desktop-break" />{" "}
-              เริ่มต้นเส้นทางของคุณที่คณะวิทยาศาสตร์และเทคโนโลยี
-              <br className="desktop-break" /> มหาวิทยาลัยราชภัฏพิบูลสงคราม
+              <T text="เริ่มต้นเส้นทางของคุณที่คณะวิทยาศาสตร์และเทคโนโลยี" />
+              <br className="desktop-break" />{" "}
+              <T text="มหาวิทยาลัยราชภัฏพิบูลสงคราม" />
             </p>
             <div className="actions">
-              <ActionLink href={site.admissionUrl}>สมัครเรียน</ActionLink>
+              <ActionLink href={site.admissionUrl}>
+                <T text="สมัครเรียน" />
+              </ActionLink>
               <ActionLink href="/programs" secondary>
-                สำรวจหลักสูตร
+                <T text="สำรวจหลักสูตร" />
               </ActionLink>
             </div>
             <a className="hero-scroll" href="#news">
               <ArrowDown size={17} aria-hidden="true" />
-              ค้นพบเรื่องราวของคณะ
+              <T text="ค้นพบเรื่องราวของคณะ" />
             </a>
           </div>
           <figure className="hero-media">
@@ -86,7 +86,9 @@ export function Hero() {
               />
             </div>
             <figcaption>
-              <span>เติบโตไปด้วยกัน ที่ SCI PSRU</span>
+              <span>
+                <T text="เติบโตไปด้วยกัน ที่ SCI PSRU" />
+              </span>
             </figcaption>
           </figure>
         </div>
@@ -96,7 +98,9 @@ export function Hero() {
           <a key={title} href={href}>
             <Icon size={25} strokeWidth={1.7} aria-hidden="true" />
             <span>
-              <strong>{title}</strong>
+              <strong>
+                <T text={title} />
+              </strong>
               <small>{caption}</small>
             </span>
             <ArrowUpRight

@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import snapshot from "@/config/faculty-pages.verified.json";
+import { values, checkedAt } from "@/lib/cms/db";
 import { sanitizeFacultyContent } from "@/lib/validation/faculty-content";
 
 const documentSchema = z.object({
@@ -30,7 +30,10 @@ const schema = z.object({
   pages: z.array(pageSchema).max(50),
 });
 export function getFacultyPages() {
-  const parsed = schema.safeParse(snapshot);
+  const parsed = schema.safeParse({
+    checkedAt: checkedAt("pages"),
+    pages: values("pages"),
+  });
   if (!parsed.success)
     return { state: "unavailable" as const, checkedAt: null, pages: [] };
   return {

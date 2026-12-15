@@ -1,9 +1,9 @@
 import "server-only";
 import { z } from "zod";
-import { site } from "@/config/site";
+import { official } from "@/config/site";
 import { plainText, safeOfficialUrl, wpPost } from "@/lib/validation/content";
 import { parseNewsQuery } from "@/features/news/query";
-import { readLimitedJson, isJsonResponse } from "./response";
+import { readLimitedJson, isJsonResponse } from "@/lib/integrations/response";
 import type {
   ContentResult,
   NewsCategory,
@@ -20,7 +20,7 @@ export function positiveInteger(
   return Number.isInteger(n) && n > 0 ? Math.min(n, max) : fallback;
 }
 const endpoint = (resource: "posts" | "categories") =>
-  new URL(`/wp-json/wp/v2/${resource}`, site.wordpressUrl).href;
+  new URL(`/wp-json/wp/v2/${resource}`, official).href;
 function wordpressFetch(url: URL) {
   return fetch(url, {
     method: "GET",

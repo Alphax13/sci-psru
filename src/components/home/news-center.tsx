@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 import { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, ImageIcon } from "lucide-react";
@@ -29,7 +30,7 @@ export function NewsCenter({ result }: { result: ContentResult<NewsItem> }) {
             aria-pressed={category === null}
             onClick={() => setCategory(null)}
           >
-            ทั้งหมด
+            <T text="ทั้งหมด" />
           </button>
           {categories.map((c) => (
             <button
@@ -37,7 +38,7 @@ export function NewsCenter({ result }: { result: ContentResult<NewsItem> }) {
               aria-pressed={category === c.id}
               onClick={() => setCategory(c.id)}
             >
-              {c.name}
+              <T text={c.name} />
             </button>
           ))}
         </div>
@@ -58,6 +59,7 @@ export function NewsCenter({ result }: { result: ContentResult<NewsItem> }) {
                 >
                   {item.image ? (
                     <Image
+                      unoptimized
                       src={item.image.url}
                       alt={item.image.alt}
                       fill
@@ -74,7 +76,9 @@ export function NewsCenter({ result }: { result: ContentResult<NewsItem> }) {
                 </a>
                 <div className="news-body">
                   <div className="news-meta">
-                    <span>{item.categories[0]?.name || "ข่าวสาร"}</span>
+                    <span>
+                      <T text={item.categories[0]?.name || "ข่าวสาร"} />
+                    </span>
                     <time dateTime={item.date}>
                       {dateFormat.format(new Date(item.date))}
                     </time>
@@ -95,7 +99,7 @@ export function NewsCenter({ result }: { result: ContentResult<NewsItem> }) {
                     href={item.url}
                     aria-label={`อ่านข่าว ${item.title}`}
                   >
-                    อ่านรายละเอียด
+                    <T text="อ่านรายละเอียด" />
                     <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
                 </div>
@@ -106,17 +110,12 @@ export function NewsCenter({ result }: { result: ContentResult<NewsItem> }) {
           <div className="empty-state" role="status">
             <ImageIcon aria-hidden="true" />
             <p>
-              {result.state === "unavailable"
-                ? result.message
-                : "ยังไม่มีข่าวในหมวดนี้"}
+              {result.state === "unavailable" ? (
+                result.message
+              ) : (
+                <T text="ยังไม่มีข่าวในหมวดนี้" />
+              )}
             </p>
-            <a
-              href="https://science.psru.ac.th/category/news/"
-              className="text-link"
-            >
-              อ่านข่าวจากเว็บไซต์คณะ
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
           </div>
         )}
       </div>

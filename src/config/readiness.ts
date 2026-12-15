@@ -18,7 +18,7 @@ export function checkReleaseConfiguration(
     issues.push("Preview must remain noindex; set SITE_INDEXABLE=false");
   for (const name of [
     "SITE_INDEXABLE",
-    "WORDPRESS_ENABLED",
+    "FACEBOOK_POSTS_ENABLED",
     "PROGRAMS_ENABLED",
     "RESEARCH_ENABLED",
     "SMART_TQF_ENABLED",
@@ -27,7 +27,6 @@ export function checkReleaseConfiguration(
       issues.push(`${name} must be true or false`);
   }
   const origins = {
-    WORDPRESS_URL: "https://science.psru.ac.th",
     ADMISSION_URL: "https://reg.psru.ac.th",
     SMART_PORTAL_URL: "https://sciplatform.psru.ac.th",
     RESEARCH_PORTAL_URL: "https://sci-tech-research-portal.vercel.app",
@@ -52,7 +51,6 @@ export function checkReleaseConfiguration(
     }
   }
   const bounds: Record<string, number> = {
-    CONTENT_TIMEOUT_MS: 15000,
     RESEARCH_TIMEOUT_MS: 15000,
     SMART_TIMEOUT_MS: 15000,
     CONTENT_REVALIDATE_SECONDS: 86400,

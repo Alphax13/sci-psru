@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 import Link from "next/link";
 export default function ErrorPage({
   reset,
@@ -8,13 +9,17 @@ export default function ErrorPage({
 }) {
   return (
     <main className="container section prose" id="main">
-      <h1>ไม่สามารถแสดงหน้านี้ได้ในขณะนี้</h1>
-      <p>กรุณาลองใหม่อีกครั้ง หรือกลับไปหน้าแรก</p>
+      <h1>
+        <T text="ไม่สามารถแสดงหน้านี้ได้ในขณะนี้" />
+      </h1>
+      <p>
+        <T text="กรุณาลองใหม่อีกครั้ง หรือกลับไปหน้าแรก" />
+      </p>
       <button className="button" onClick={reset}>
-        ลองอีกครั้ง
+        <T text="ลองอีกครั้ง" />
       </button>
       <Link className="text-link" href="/">
-        กลับหน้าแรก
+        <T text="กลับหน้าแรก" />
       </Link>
     </main>
   );

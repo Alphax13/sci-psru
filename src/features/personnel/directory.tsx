@@ -1,4 +1,5 @@
 "use client";
+import { T, SearchInput } from "@/components/language";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -64,15 +65,21 @@ export function PersonnelDirectory({
       <div className="personnel-intro">
         <div className="container">
           <nav className="personnel-breadcrumb" aria-label="เส้นทางหน้าเว็บ">
-            <Link href="/">หน้าแรก</Link>
+            <Link href="/">
+              <T text="หน้าแรก" />
+            </Link>
             <ChevronRight size={15} aria-hidden="true" />
-            <span aria-current="page">บุคลากร</span>
+            <span aria-current="page">
+              <T text="บุคลากร" />
+            </span>
           </nav>
-          <h1>บุคลากรของคณะ</h1>
+          <h1>
+            <T text="บุคลากรของคณะ" />
+          </h1>
           <p>
-            คณะผู้บริหาร คณาจารย์ และทีมงานสายสนับสนุน
+            <T text="คณะผู้บริหาร คณาจารย์ และทีมงานสายสนับสนุน" />
             <br />
-            คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏพิบูลสงคราม
+            <T text="คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏพิบูลสงคราม" />
           </p>
         </div>
       </div>
@@ -85,7 +92,7 @@ export function PersonnelDirectory({
                 href={tabUrl(source.id)}
                 aria-current={group === source.id ? "page" : undefined}
               >
-                {source.label}
+                <T text={source.label} />
               </Link>
             ),
           )}
@@ -99,8 +106,10 @@ export function PersonnelDirectory({
           <input type="hidden" name="group" value={group} />
           <label className="search-field">
             <Search size={20} aria-hidden="true" />
-            <span className="sr-only">ชื่อ ตำแหน่ง สาขาวิชา หรืออีเมล</span>
-            <input
+            <span className="sr-only">
+              <T text="ชื่อ ตำแหน่ง สาขาวิชา หรืออีเมล" />
+            </span>
+            <SearchInput
               type="search"
               name="q"
               defaultValue={query}
@@ -110,11 +119,11 @@ export function PersonnelDirectory({
             />
           </label>
           <button className="button" type="submit">
-            ค้นหา
+            <T text="ค้นหา" />
           </button>
           {query && (
             <Link href={tabUrl(group).split("&q=")[0]} className="text-link">
-              ล้างคำค้น
+              <T text="ล้างคำค้น" />
             </Link>
           )}
         </form>
@@ -123,13 +132,21 @@ export function PersonnelDirectory({
           {date && (
             <>
               {" "}
-              · ดึงข้อมูลเมื่อ <time dateTime={result.checkedAt!}>{date}</time>
+              <T text="· ดึงข้อมูลเมื่อ" />{" "}
+              <time dateTime={result.checkedAt!}>{date}</time>
             </>
           )}
         </p>
         <p className="personnel-count" role="status">
-          พบ {items.length} รายการในหมวดที่เลือก{query && <> สำหรับ “{query}”</>} ·
-          บุคคลเดียวอาจปรากฏในหลายหมวด
+          <T text="พบ" /> {items.length} <T text="รายการในหมวดที่เลือก" />
+          {query && (
+            <>
+              {" "}
+              <T text="สำหรับ “" />
+              {query}”
+            </>
+          )}{" "}
+          <T text="· บุคคลเดียวอาจปรากฏในหลายหมวด" />
         </p>
         {!items.length && (
           <div className="empty-state">
@@ -139,9 +156,11 @@ export function PersonnelDirectory({
                 ? "ข้อมูลบุคลากรไม่พร้อมแสดง"
                 : "ไม่พบบุคลากรที่ตรงกับเงื่อนไข"}
             </h2>
-            <p>เลือกหมวดอื่นหรือลองค้นหาด้วยชื่อและสาขาวิชา</p>
+            <p>
+              <T text="เลือกหมวดอื่นหรือลองค้นหาด้วยชื่อและสาขาวิชา" />
+            </p>
             <Link className="text-link" href="/personnel?group=all">
-              ดูรายชื่อทุกหมวด
+              <T text="ดูรายชื่อทุกหมวด" />
             </Link>
           </div>
         )}
@@ -155,9 +174,11 @@ export function PersonnelDirectory({
               aria-labelledby={`group-${source.id}`}
             >
               <div className="personnel-section-heading">
-                <h2 id={`group-${source.id}`}>{source.label}</h2>
+                <h2 id={`group-${source.id}`}>
+                  <T text={source.label} />
+                </h2>
                 <a className="text-link" href={source.source}>
-                  ดูหน้าต้นทาง
+                  <T text="ดูหน้าต้นทาง" />
                   <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
               </div>
@@ -200,7 +221,9 @@ export function PersonnelDirectory({
                             <span>{person.email}</span>
                           </a>
                         ) : (
-                          <span>ต้นทางไม่ได้ระบุอีเมล</span>
+                          <span>
+                            <T text="ต้นทางไม่ได้ระบุอีเมล" />
+                          </span>
                         )}
                       </div>
                     </div>
@@ -211,10 +234,11 @@ export function PersonnelDirectory({
           );
         })}
         <aside className="personnel-sources" aria-label="แหล่งข้อมูลบุคลากร">
-          <h2>แหล่งข้อมูลทางการ</h2>
+          <h2>
+            <T text="แหล่งข้อมูลทางการ" />
+          </h2>
           <p>
-            รายชื่อตามที่ปรากฏบนเว็บไซต์คณะ ณ วันที่ดึงข้อมูล
-            การแสดงรายชื่อไม่ใช่การยืนยันสถานะการปฏิบัติงานปัจจุบัน
+            <T text="รายชื่อตามที่ปรากฏบนเว็บไซต์คณะ ณ วันที่ดึงข้อมูล การแสดงรายชื่อไม่ใช่การยืนยันสถานะการปฏิบัติงานปัจจุบัน" />
           </p>
           <div>
             {personnelSources.map((source) => (
@@ -223,13 +247,13 @@ export function PersonnelDirectory({
                 className="text-link"
                 href={`https://science.psru.ac.th/${source.path}/`}
               >
-                {source.label}
+                <T text={source.label} />
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             ))}
           </div>
           <Link className="text-link" href="/services">
-            ไปยังบริการดิจิทัลสำหรับบุคลากร
+            <T text="ไปยังบริการดิจิทัลสำหรับบุคลากร" />
             <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </aside>

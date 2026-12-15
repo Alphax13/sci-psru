@@ -1,5 +1,6 @@
 import "server-only";
-import { getWordpressNews, positiveInteger } from "./wordpress";
+import { positiveInteger } from "./response";
+import { latestNews } from "@/lib/cms/news";
 import { researchPortal } from "@/config/site";
 import { readLimitedText } from "./response";
 import {
@@ -15,7 +16,7 @@ import type {
 } from "@/types/content";
 // Editorial research news is kept separate from public publication metadata.
 export async function getResearchNews(): Promise<ContentResult<NewsItem>> {
-  return getWordpressNews(7);
+  return latestNews(7);
 }
 export async function getResearchPage(
   input: Partial<ResearchQuery> = {},

@@ -658,3 +658,114 @@
   }
 }
 
+.utility {
+  background: var(--navy);
+  color: #effbf7;
+  font-size: 13px;
+  font-weight: 600;
+}
+.utility-inner {
+  min-height: 44px;
+}
+.utility-inner .utility-actions,
+.audiences,
+.utility-actions a,
+.language-picker {
+  display: flex;
+  align-items: center;
+}
+.utility-inner .utility-actions {
+  gap: 18px;
+}
+.utility-actions a {
+  gap: 6px;
+  min-height: 30px;
+}
+.utility-actions svg {
+  width: 15px;
+  height: 15px;
+  color: var(--gold);
+  stroke-width: 1.8;
+}
+.audiences a + a:before {
+  content: "";
+  height: 13px;
+  border-left: 1px solid #ffffff52;
+  margin: 0 9px 0 15px;
+}
+.language-picker,
+.utility-search {
+  border-radius: 999px;
+}
+.language-picker {
+  padding: 2px;
+  border: 1px solid #ffffff24;
+  background: var(--navy);
+}
+.language-picker button {
+  min-width: 41px;
+  height: 25px;
+  padding: 0 8px;
+  border-radius: 999px;
+  line-height: 1;
+}
+.language-picker button:hover {
+  background: #ffffff21;
+}
+.language-picker button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--navy);
+}
+.utility-search {
+  background: #ffffff18;
+  padding: 0 12px;
+}
+.utility :focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+@media (max-width: 950px) {
+  .utility-inner {
+    flex-direction: column;
+    gap: 2px;
+    padding-block: 5px;
+  }
+  .utility-inner > a {
+    font-size: 11px;
+  }
+}
+@media (max-width: 620px) {
+  .utility-inner .utility-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 14px;
+  }
+  .audiences {
+    width: 100%;
+    justify-content: center;
+    font-size: 12px;
+  }
+  .audiences a + a:before {
+    margin: 0 3px 0 9px;
+  }
+}
+html:lang(en) .home-page .hero h1 {
+  font-size: clamp(28px, 4vw, 60px);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+html:lang(en) .brand strong {
+  white-space: normal;
+  line-height: 1.2;
+}
+html:lang(en) .quick-access strong {
+  white-space: normal;
+}
+@media (max-width: 600px) {
+  html:lang(en) .brand strong {
+    font-size: 11px;
+  }
+  html:lang(en) .brand small {
+    white-space: normal;
+  }
+}

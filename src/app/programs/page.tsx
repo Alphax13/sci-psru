@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { Suspense } from "react";
 import { staticExport } from "@/config/build";
 import { StaticCatalog } from "@/features/programs/static-catalog";
@@ -38,19 +39,33 @@ export default async function ProgramsPage({ searchParams }: Props) {
   return (
     <main className="container programs-page" id="main" tabIndex={-1}>
       <nav className="program-breadcrumb" aria-label="เส้นทางหน้าเว็บ">
-        <Link href="/">หน้าแรก</Link>
+        <Link href="/">
+          <T text="หน้าแรก" />
+        </Link>
         <ChevronRight size={15} aria-hidden="true" />
-        <span aria-current="page">หลักสูตร</span>
+        <span aria-current="page">
+          <T text="หลักสูตร" />
+        </span>
       </nav>
       <header className="catalog-heading">
         <div className="section-label">FIND YOUR PATH</div>
-        <h1>ค้นพบเส้นทางที่เป็นคุณ</h1>
-        <p>สำรวจข้อมูลหลักสูตรจากแหล่งทางการของคณะ</p>
+        <h1>
+          <T text="ค้นพบเส้นทางที่เป็นคุณ" />
+        </h1>
+        <p>
+          <T text="สำรวจข้อมูลหลักสูตรจากแหล่งทางการของคณะ" />
+        </p>
       </header>
       {result.state === "unavailable" ? (
         <ProgramUnavailable />
       ) : staticExport ? (
-        <Suspense fallback={<p role="status">กำลังโหลดตัวกรองหลักสูตร…</p>}>
+        <Suspense
+          fallback={
+            <p role="status">
+              <T text="กำลังโหลดตัวกรองหลักสูตร…" />
+            </p>
+          }
+        >
           <StaticCatalog programs={result.items} />
         </Suspense>
       ) : (
