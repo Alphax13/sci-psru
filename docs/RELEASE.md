@@ -1,5 +1,25 @@
 # เตรียมเผยแพร่และรับมอบ
 
+## Dependency refresh — 15 ธันวาคม 2569
+
+ตรวจ npm registry ด้วย `npm outdated --json`, peer dependencies ด้วย `npm view` และอัปเดตแพ็กเกจทางอ้อมด้วย `npm update` โดยไม่ใช้ force หรือ legacy-peer-deps
+
+| แพ็กเกจ | เดิม | ใช้งานหลังอัปเดต |
+|---|---|---|
+| lucide-react | 1.91.0 | 1.92.0 |
+| @types/react | 19.3.3 | 19.3.4 |
+| prettier | 3.10.2 | 3.10.3 |
+| typescript-eslint (ทางอ้อม) | 8.75.0 | 8.76.0 |
+| Next.js / React | 16.5.1 / 19.3.1 | รุ่นล่าสุดอยู่แล้ว |
+| TypeScript | 6.0.3 | คงและ pin 6.0.3 |
+| ESLint | 9.39.5 | คงและ pin 9.39.5 |
+
+ข้อจำกัดที่ตรวจได้จาก registry: TypeScript ล่าสุด 7.0.2 อยู่นอก peer range `>=4.8.4 <6.1.0` ของ eslint-config-next@16.5.1 ส่วน ESLint ล่าสุด 10.17.0 อยู่นอก peer ranges ของ eslint-plugin-import@2.32.0, eslint-plugin-jsx-a11y@6.10.2 และ eslint-plugin-react@7.37.5 ที่ config นี้ใช้งาน ทดลอง ESLint 10 แล้ว lint ผ่านแต่ npm ls รายงาน invalid peer dependencies จึงคืนเป็น 9.39.5 เพื่อให้ dependency tree ถูกต้อง npm แจ้ง deprecation ของ ESLint 9 แล้ว ต้องติดตามการรองรับ major ใหม่ของ config/plugins ไม่อ้างว่าแพ็กเกจทุกตัวเป็น latest major
+
+ผลหลังอัปเดต: npm ls ผ่าน ไม่มี invalid dependencies; npm outdated เหลือเฉพาะ ESLint/TypeScript สองรายการข้างต้น; npm audit รายงาน 0 vulnerabilities ตรวจด้วย Node 26.13.0 / npm 11.20.0 บน Windows ไม่ได้อัปเกรด Node/npm ทั้งเครื่องหรือบนเซิร์ฟเวอร์ ไม่เปลี่ยนฐานข้อมูล production และไม่ deploy
+
+ขั้นต่อไป: เมื่อ config/plugins รองรับแล้ว ค่อยอัปเดตสอง major นี้พร้อมทดสอบครบอีกครั้ง ก่อนนำชุดนี้ขึ้นโฮสต์ต้อง build บน Linux/runtime เป้าหมายและทบทวนข้อมูล/สิทธิ์ตามรายการด้านล่าง
+
 เอกสารนี้เป็นขั้นตอนตรวจเทคนิคหลัง Phase1–5 ไม่ใช่การอนุมัติเผยแพร่ ไม่มีการ deploy ในงานนี้
 
 ## ตรวจในเครื่อง

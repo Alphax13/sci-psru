@@ -19,15 +19,27 @@ const port = String(34000 + Math.floor(Math.random() * 10000));
 const baseURL = "http://localhost:" + port;
 const server = spawn(
   process.execPath,
-  ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", port],
+  process.env.STANDALONE_DIR
+    ? [join(process.env.STANDALONE_DIR, "app.js")]
+    : [
+        "node_modules/next/dist/bin/next",
+        "start",
+        "-H",
+        "127.0.0.1",
+        "-p",
+        port,
+      ],
   {
     stdio: "inherit",
     env: {
       ...process.env,
+      PORT: port,
       CMS_DATABASE: join(folder, "test.sqlite"),
+      WORDPRESS_NEWS_ENABLED: "false",
       CMS_ADMIN_HASH: salt + ":" + hash,
       SMART_TQF_ENABLED: "false",
       RESEARCH_ENABLED: "false",
+      FACEBOOK_AUTO_SYNC: "false",
     },
   },
 );
@@ -48,10 +60,21 @@ try {
     channel: process.env.TEST_BROWSER || undefined,
   });
   const page = await browser.newPage({ baseURL });
+  const runtimeErrors = [];
+  page.on("pageerror", (error) => runtimeErrors.push(error.message));
   page.setDefaultTimeout(7000);
+  page.setDefaultNavigationTimeout(30000);
+  // Test the CMS independently of the external video player's availability.
+  await page.route("https://www.youtube-nocookie.com/embed/**", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: '<!doctype html><html lang="en"><title>Video test fixture</title><body>Video network fixture</body></html>',
+    }),
+  );
   const click = (name) =>
     page.getByRole("button", { name, exact: true }).click();
-  const main = page.locator("main");
+  // Next streaming briefly keeps hidden/loading and resolved landmarks together.
+  const main = page.locator("main:visible:not([aria-busy='true'])");
   const check = async (path, status) =>
     expect((await page.request.get(path)).status()).toBe(status);
   const hidden = async () => {
@@ -62,9 +85,12 @@ try {
     await page.goto("/admin");
   };
   await page.goto("/admin");
+  await expect(page).toHaveTitle(/SCI PSRU/);
   await expect(main.locator("input[name=password]")).toBeVisible();
   if (process.env.CAPTURE_ADMIN)
-    await page.screenshot({ path: "docs/admin-login.png" });
+    await page.screenshot({
+      path: join(process.env.CAPTURE_ADMIN_DIR || "docs", "admin-login.png"),
+    });
   await page.fill("[name=password]", password);
   await click("เข้าสู่ระบบ");
   await main.getByText("เขียนข่าว", { exact: true }).click();
@@ -113,7 +139,8 @@ try {
   await click("บันทึกการแก้ไข");
   await expect(main).toContainText("บันทึกเรียบร้อย");
   await page.goto("/services");
-  await expect(main).toContainText("ทดสอบบริการ");
+  await expect(page.locator(".services-page")).toContainText("ทดสอบบริการ");
+  await expect(main).toHaveCount(1);
   const person = "/admin?section=people&edit=executive-7";
   await page.goto(person);
   const portrait = page.locator("input[name=portrait]");
@@ -133,6 +160,7 @@ try {
   await click("บันทึกการแก้ไข");
   await expect(main).toContainText("บันทึกเรียบร้อย");
   await page.goto("/personnel");
+  await expect(main).toHaveCount(1);
   const photo = main.locator('[data-personnel-id="executive-7"] img');
   await expect(photo).toHaveAttribute(
     "src",
@@ -165,16 +193,25 @@ try {
       await click("เมนูจัดการ");
       await expect(page.locator("#cms-navigation")).toBeHidden();
       if (process.env.CAPTURE_ADMIN)
-        await page.screenshot({ path: "docs/admin-mobile.png" });
+        await page.screenshot({
+          path: join(
+            process.env.CAPTURE_ADMIN_DIR || "docs",
+            "admin-mobile.png",
+          ),
+        });
     }
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
   }
   if (process.env.CAPTURE_ADMIN)
-    await main.screenshot({ path: "docs/admin-test.png" });
+    await main.screenshot({
+      path: join(process.env.CAPTURE_ADMIN_DIR || "docs", "admin-test.png"),
+    });
   await click("ออกจากระบบ");
   await expect(main.locator("input[name=password]")).toBeVisible();
+  expect(runtimeErrors).toEqual([]);
+  await expect(page.locator("nextjs-portal")).toHaveCount(0);
   console.log("CMS browser checks passed");
 } finally {
   await browser?.close();

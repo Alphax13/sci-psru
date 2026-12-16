@@ -1,5 +1,72 @@
 # QA — Phase1 Modern Homepage
 
+## ข่าวและทางลัดทั้งสองพอร์ต 16 ธันวาคม 2569
+
+ทำซ้ำอาการ “ยังไม่มีข่าวในหมวดนี้” ได้บน Next.js 3000 ก่อนแก้ หลังแก้ Chrome พบข่าว 108 รายการบน 3000 และ 3088 ทดสอบปุ่มก่อนหน้าและถัดไป กรองหมวด หน้าแรกของคลังและหน้า 12 รวมถึงหมวด 7 ที่มี 14 ข่าว ภาพตรวจใน artifacts/news-3000.png, news-3088.png และ news-phone.png มีการทดสอบด้วย SQLite ชั่วคราวใน tests/public-news.test.ts
+
+## แอนิเมชันหน้าแรก 16 ธันวาคม 2569
+
+Chrome บน Windows ผ่าน Playwright และ SwiftShader ตรวจภาพอะตอมสองเฟรมห่างกัน 400 ms ภาพเหมือนกันเมื่อหยุดและต่างกันเมื่อเล่นต่อ ตรวจสถานะ CSS ของเส้นแสงและปุ่มด้วยเมาส์และ Enter เปิด reduced motion แล้วปุ่มหายและเหลือ SVG ตรวจความกว้าง 320, 375, 768, 1024 และ 1440 px ภาพตัวอย่างอยู่ที่ artifacts/animation-desktop.png และ artifacts/animation-mobile.png
+
+## Three.js และการเลื่อนหน้า 16 ธันวาคม 2569
+
+ตรวจ Chrome ผ่าน Playwright บนเว็บพอร์ต 3088 ที่ 320/375/768/1024/1440 px ไม่พบความกว้างเกินจอ ทดสอบ WebGL 2 ผ่าน SwiftShader และปิด WebGL แยกกัน ยืนยันโมเดลและ SVG สำรองตามลำดับ เมื่อจำลอง reduced motion ไม่มี canvas, Lenis หยุด และ scroll-behavior กลับเป็น auto การเลื่อนล้อเมาส์ 480 px ที่ DPR 1 ตรวจพบตำแหน่งระหว่างทางและหยุดที่ 480 px แถบอ่านเปลี่ยนตามระยะ ลิงก์ #news เลื่อนไปใต้เมนู ภาพอยู่ใน artifacts/three-desktop.png และ artifacts/three-mobile.png ยังไม่ได้วัด FPS หรือทดสอบบนโทรศัพท์จริง
+
+## WordPress และหน้าเว็บ วันที่ 16 ธันวาคม 2569
+
+Laravel ผ่าน 7 tests 57 assertions รวมจำลอง WordPress สองหน้า ข่าวป้องกันด้วยรหัสผ่าน ลิงก์ภายนอก หมวด ค้นหา การผสมข่าวท้องถิ่น และใช้แคชเมื่อเกิด HTTP 503 ทดสอบแยกด้วย Chrome บนพอร์ต 3088 กับข้อมูลจริง พบ 108 ข่าว 12 หน้า หมวด 7 มี 14 ข่าว เปิดหน้าแรก หน้าข่าว หมวดวิจัยและหน้าสุดท้ายที่ 320/375/768/1024/1440 ไม่มี horizontal overflow ภาพตรวจอยู่ใน artifacts/hero.png, news.png, mobile.png และ mnews.png ยังไม่ได้ทดสอบ Apache จริง
+
+## Static/PHP deployment แบบ ETMS — 15 ธันวาคม 2569
+
+ผู้ใช้เลือกย้ายจาก Node standalone เป็น static frontend + Laravel/PHP หลังตรวจ E:/PSRU-ETMS แบบอ่านอย่างเดียว ไม่มีการแก้ ETMS/WordPressจริง สภาพแวดล้อม local Windows, Node26.13.0, PHP8.3.37, Laravel12.77.0, Chrome ผ่าน Playwright (Browser plugin not available) ใช้ SQLite ชั่วคราวทดสอบ PHP API ไม่ใช้ฐาน CMSจริง
+
+- `npm run verify` ผ่าน lint ไม่มี error/warning, typecheck, Node/unit70/70 (รวม read-only migration exporter) และ Node profile production build เพื่อรักษาระบบต้นทางเดิม
+- `npm run build:php` ผ่าน static export37หน้าและ normalize static RSC paths35รายการ สร้างภาพ/เอกสาร/public/_nextครบ ไม่ต้อง Node runtime บนโฮสต์
+- `npm run test:php` ผ่าน6tests/45assertions: session login/logout, private admin401, draft isolation, literal body/XSS, images/extra categories, revision409, invalid-image422 rollback, HTML sanitize/audit, TQFไม่แสดงเอกสารที่ยังไม่ยืนยัน, researchไม่คัดcontacts, Facebook public sync/empty withdrawal/error preservation และ sitemap
+- PHP browser flow ผ่าน: login → CSRF419เมื่อไม่มีtoken → invalid imageแล้วรักษาข้อมูลกรอก → draft → publish → category/search → detail/raw scriptเป็นข้อความ → archive/image404 → แก้บริการเห็นผลสาธารณะ → อัปโหลดรูปบุคลากร → widths320/375/768/1024/1440ไม่overflow → mobile menu → logout ไม่มี pageerror ชุด UI ใช้ fixtureเฉพาะ YouTube/TQFเพื่อไม่พึ่ง upstream ไม่ใช่ผลยืนยัน playback/APIจริง
+- ดูภาพ `%TEMP%/sci-php-admin-375.png` และ `%TEMP%/sci-php-home-1440.png` ด้วย image viewer แล้ว พบตาราง adminมือถือแน่นเพราะตก class เดิม แก้ให้ใช้ cms-news/cms-heading/cms-primary และ six-column semantic table ตามเดิม แล้วทดสอบ browser ซ้ำผ่าน
+- `npm run deploy:zip` สร้าง ETMS-style staging website/sci-api/public-sci-api/SQL/env example + production vendor no-dev และ ZIP integrity ผ่าน มี README-UPLOAD อธิบายปลายทาง ไม่มี .envจริง/ฐานSQLite/secret/session/development storage/cache ในชุด
+- exporter unit ใช้ฐานสังเคราะห์ ตรวจข่าวร่าง/รูป/personnelคงครบ ต้นฉบับไม่เปลี่ยน และ session tokenไม่ติดSQL ห้ามใช้ exportส่วนตัวนี้เป็นpublicdeploymentartifact
+- workflow cpanel-php.yml parse YAML ผ่าน แต่ยังไม่ได้ executeบน GitHub; PHP syntax checks ของ source adapters ผ่าน
+
+ข้อจำกัดที่ยังไม่ยืนยัน: ยังไม่ทดสอบ MySQL/Apache/cPanelจริง, ไม่รัน GitHub Actionsจริง, ไม่ใช้ Graphtokenจริง และไม่ทดสอบ live reuse permissions ของ research/TQF ใหม่ ไม่รัน full public-page E2E/axe/performance ในรอบนี้ Static news detailเป็นHTMLshell200และโหลดAPI404เมื่อถอนข่าว จึงไม่มีSSRmetadata/HTTP404เฉพาะข่าวเหมือนเดิม ต้องประเมินSEOก่อนเปิดจริง ไม่มีlive deployหรือmigrationฐานจริง
+
+ยืนยันชุดส่งมอบล่าสุด: npm run deploy:zip ผ่านครบ รวม navigation แบบ Next Link ไปหลักสูตร/รายละเอียด และแยก article404 ออกจาก API503 outage บน UI; ZIP dist/sci-website-v2.zip ขนาด18,839,585bytes SHA256 321852e3bee118d0bd05b9482d7bf4360c2d7e1062b0c71210af417ac463bbb1 ตรวจไม่พบ .envจริง/.phpunit cache/SQLite/รหัสfixture และเก็บ empty runtime directories สำหรับ sessions/views/logs/bootstrap-cache ในZIPครบ
+
+เพิ่ม smoke-php-package.py แตก ZIP แล้วจัด Home/public_html/sci-api เหมือน cPanel ใน temp directory ใช้ vendor no-dev จากZIPจริง เริ่ม Laravelด้วยSQLiteสังเคราะห์ ตรวจhealth/site/sitemap/staticpages/assets/robots ผ่าน โดยไม่พึ่งbackend/vendorจากsource และไม่ใช้DBจริง ผลนี้ไม่ใช่การทดสอบApache/MySQLจริง
+
+## Passenger Standalone package — 15 ธันวาคม 2569
+
+ตรวจ repo/routes/dependencies/git ก่อนแก้และรักษางานค้างเดิมไว้ ไม่แก้ UI หรือ live WordPress ใช้ Next output standalone พร้อม app.js โหลด generated server.js และ native/schema tracing includes ตามเอกสาร Next ไม่ใช้ custom server กับ standalone
+
+- `npm run verify` หลังเปลี่ยน standalone ผ่าน: lint ไม่มี errors/warnings, typecheck ผ่าน, unit69/69 และ production build ผ่าน รวม dynamic GET /api/health และ routes CMS เดิม
+- Runtime guard unit ตรวจ package ไม่ครบ/OS/CPU/Node ต่างจาก manifest แล้วหยุดก่อนเริ่ม server; health unit ตรวจ generic503 เมื่อ DB path ใช้ไม่ได้ และ200เมื่อ storage ใช้งานได้ ไม่แสดง path/exception
+- `TEST_BROWSER=chrome npm run deploy:zip -- --local-validation` ผ่านบน Windows/Node26.13.0: build → copy standalone/public/static/schema/native → ย้ายไป temp นอก repository → sharp สร้าง WebP และ node:sqlite query → health/SSR/13 URL รวม admin/program detail/local assets → CMS browser draft/publish/archive/auth/personnel image/service editing/width320–1440 → ZIP integrity → extract อีกโฟลเดอร์ → native/HTTP smoke ซ้ำผ่าน
+- พบ sharp tracing เก็บ .node แต่ตก DLL ใน Windows package จึงเพิ่ม `node_modules/@img/**/*` เฉพาะ native namespace เพื่อคัดไฟล์ platform libraries ที่ติดตั้งจริงครบ Linux runner จะติดตั้ง optional sharp-linux/libvips-linux ตาม OS; ยังไม่อ้างว่าทดสอบโหลดบน Linux แล้ว
+- Browser tests สร้าง image cache ขณะตรวจ จึงลบเฉพาะ stage/.next/cache ก่อนแพ็ก ไม่รวม dev cache/env จริง/DB/git history ใน ZIP และปล่อย artifact สู่ dist หลังทดสอบ ZIP ที่แตกแล้วผ่านเท่านั้น
+- ผล Windows local ZIP ครั้งแรกที่ผ่าน: 2033 files / 22,496,661 bytes, SHA256 fcff1e286c69ee45e0840dd6e435c28380d6047eb043dfb0433e3c504a77167e (build ID เปลี่ยนเมื่อ rebuild) manifest platform=win32, hostingCandidate=false อยู่ dist/local-validation/ ไม่ใช่ Linux hosting artifact
+- ทดสอบ `npm run deploy:zip` ปกติบน Windows แล้วถูกปฏิเสธตาม guard ไม่สร้าง dist/sci-website-v2.zip ที่ใช้ platform ผิด
+
+ข้อจำกัด: เครื่องนี้มี wsl.exe แต่ยังไม่มี WSL/Linux ที่ติดตั้งและไม่มี Docker; ยังไม่รัน GitHub Actions หรือ Passenger บนมหาวิทยาลัย Nodeรุ่นเต็ม/CPU/glibc ของโฮสต์ยังไม่ทราบ **ยังไม่มี dist/sci-website-v2.zip สำหรับ Linux ที่ตรวจผ่านจริง** ต้องให้ IT ยืนยัน runtime แล้วรัน workflow Linux ตาม DEPLOYMENT.md ก่อนนำไปโฮสต์ ไม่ได้รัน full public-page E2E/axe/performance ในรอบนี้ ไม่มี deploy/เปลี่ยน routing/migration production
+
+ยืนยันรอบสุดท้าย: workflow YAML parse ผ่านด้วย js-yaml (12 steps, ubuntu-22.04) แต่ยังไม่ได้ execute บน GitHub; local-validation pipeline หลังปรับ cleanup ผ่านซ้ำ ได้ ZIP2033ไฟล์/22,496,684bytes SHA256 6b4bbce7b139e20ebacc574143c8a428706be8eb4ce2e19ce2db58e06d171ec0 และ smoke จาก ZIP ที่แตกแล้วผ่าน ไม่มีการทดสอบ Passenger จริงแทนด้วยผลนี้
+
+## Dependency refresh และ Facebook sync — 15 ธันวาคม 2569
+
+Environment: Windows, Node26.13.0 / npm11.20.0, Next production build; Browser plugin not available จึงใช้ Playwright กับ Chrome ที่ติดตั้งอยู่ ไม่ได้ดาวน์โหลด browser ใหม่ CMS ใช้ localhost พอร์ตสุ่มและ SQLite ใน temp directory ซึ่งลบหลังทดสอบ ไม่แก้ฐานหลัก
+
+- `npm run verify` หลังอัปเดต dependencies ผ่าน: lint ไม่มี error/warning, typecheck ผ่าน, unit/adapter 67/67 และ production build ผ่าน
+- `npm ls --depth=0` และ `npm ls eslint typescript --all` ผ่าน ไม่มี invalid peers; npm outdated เหลือเฉพาะ ESLint10/TypeScript7 ที่ชุด config ปัจจุบันไม่รองรับ รายละเอียด RELEASE.md
+- `npm audit --json` หลังอัปเดตรายงาน 0 vulnerabilities ไม่ถือเป็นการรับรองความปลอดภัยทั้งหมด
+- `TEST_BROWSER=chrome npm run test:cms` ผ่าน: login → draft → invalid image/error และรักษาข้อความ → publish พร้อมหมวดเพิ่มเติม → ค้นหา/อ่านข่าวและรูปสาธารณะ → archive และตรวจข่าว/รูปเป็น404 → แก้บริการ → เปลี่ยน/คง/ลบรูปบุคลากร → ค้นในหลังบ้าน → เมนูมือถือ → logout
+- CMS title มี SCI PSRU, เนื้อหาจริงแสดง, ไม่พบ framework portal และไม่มี pageerror ตลอด flow; ไม่ได้รวบรวม console warnings/errors ทุกชนิดในรอบนี้ ตรวจ overflow 320/375/768/1024/1440px ผ่าน
+- ภาพหลังบ้านที่ 375/1440px เก็บนอก repo ที่ `%TEMP%/admin-mobile.png` และ `%TEMP%/admin-test.png` ตรวจด้วย image viewer แล้ว ภาษาไทยห่อได้และอ่านเมนู/ตารางได้ ภาพเป็นข้อมูลทดสอบในฐานชั่วคราว
+- ทดสอบ sync เพิ่มด้วย HTTP fixtures: ไม่ fetch เมื่อขาด credentials, เก็บเฉพาะ published/public, ปฏิเสธ Page/URL/ID ผิดและรายการซ้ำ, รักษา snapshot เมื่อ outage, เก็บชื่อ/สถานะซ่อนจากผู้ดูแล และถอนโพสต์/รูปเก่าเมื่อ API สำเร็จแต่ไม่มีโพสต์สาธารณะ
+
+พบอุปสรรคและแก้: sandbox ทำให้ tsx อ่าน userInfo ไม่ได้ (uv_os_get_passwd ENOMEM) จึงรัน verify นอก sandbox; ไม่มี Playwright Chromium จึงใช้ Chrome; CMS เดิมรอ iframe YouTube จน timeout จึงใช้ fixture เฉพาะวิดีโอ และรอ streaming service content ก่อนตรวจ ไม่ใช้ผลนี้ยืนยัน playback จริง
+
+ขอบเขตที่ยังไม่ตรวจ: ไม่รัน full e2e suite/axe/performance รอบนี้ ไม่ทดสอบ Graph API ด้วย token จริง ไม่อ้างว่าบริการวิจัย/TQF หรือ live site ถูกตรวจซ้ำผ่าน การเปิด official site ทาง web tool พบ verification page และพอร์ทัลสองแห่งอ่านไม่ได้ สิทธิ์ reuse/schema/non-empty TQF และ Linux/โฮสต์จริงยังต้องยืนยันก่อนเผยแพร่ ไม่มี deploy
+
 ## 15 ธันวาคม 2569 — ภาษาและระบบจัดการ
 
 ชุดทดสอบ CMS เพิ่มการส่งไฟล์ PNG ที่เสียหาย ตรวจข้อความแจ้งข้อผิดพลาดและตรวจว่าหัวข้อกับเนื้อหายังคงอยู่ จากนั้นบันทึกภาพที่ถูกต้อง ตรวจว่าหมวดเพิ่มเติมถูกเก็บและค้นหาได้จากหน้ารวมข่าว ตรวจไฟล์ SQL ของชุดข่าวย้อนหลังด้วยการนำเข้าฐานในหน่วยความจำและตรวจ foreign keys

@@ -1,6 +1,6 @@
 import "server-only";
 import { positiveInteger } from "./response";
-import { latestNews } from "@/lib/cms/news";
+import { publicNews } from "./public-news";
 import { researchPortal } from "@/config/site";
 import { readLimitedText } from "./response";
 import {
@@ -16,7 +16,7 @@ import type {
 } from "@/types/content";
 // Editorial research news is kept separate from public publication metadata.
 export async function getResearchNews(): Promise<ContentResult<NewsItem>> {
-  return latestNews(7);
+  return (await publicNews({category:7,page:1,q:""},24)).news;
 }
 export async function getResearchPage(
   input: Partial<ResearchQuery> = {},

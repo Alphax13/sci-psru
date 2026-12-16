@@ -1,5 +1,41 @@
 # การเชื่อมต่อและผลตรวจแหล่งข้อมูล
 
+## ข่าวใน Laravel วันที่ 16 ธันวาคม 2569
+
+WordPressNews อ่าน GET สาธารณะจาก https://science.psru.ac.th/wp-json/wp/v2/posts โดยใช้ status=publish, per_page=100, page และ _embed=wp:featuredmedia,wp:term ไม่ส่ง credential ไม่ตาม redirect ตรวจ X-WP-TotalPages จำกัด 10 หน้า 4 MiB ต่อหน้า timeout 12 วินาทีต่อครั้งและงบรวมประมาณ 24 วินาที ข้ามข่าว protected และลิงก์นอกโดเมน ดึง title/excerpt เป็นข้อความ date_gmt เป็น UTC และภาพจาก uploads เท่านั้น ใช้ id ติดลบในรายการเพื่อแยกจาก CMS เช่น -4920 เปิดผ่าน url ต้นฉบับ ไม่ใช้ API รายละเอียดข่าวท้องถิ่น
+
+FacultyStore รวมตามวันที่กับ CMS เฉพาะ published ที่ site/news/categories โดยอิงรหัสหมวดเดิมของคณะ หมวด 7 คือวิจัย ค้น WordPress จากชื่อและคำย่อ CMS จากชื่อและเนื้อหา เก็บแคชเฉพาะข้อมูลแสดงผลตาม CONTENT_REVALIDATE_SECONDS ปกติ 900 วินาที เมื่อขัดข้องลองอีกครั้งหลัง 60 วินาที ใช้ผลเดิมได้สูงสุด 48 ชั่วโมงพร้อม checkedAt และ message ไม่คัดลอกลงตารางบทความ ตรวจจริงพบ 108 ข่าว 14 ข่าววิจัย ยังต้องยืนยัน routing บน cPanel เมื่อเปลี่ยนเว็บ
+
+รุ่น Next.js ใช้ src/lib/integrations/public-news.ts อ่าน WordPress โดยตรงตามข้อกำหนดเดียวกัน เก็บแคชในหน่วยความจำเซิร์ฟเวอร์ รวมผลเฉพาะการแสดงหน้าสาธารณะ ไม่ต้องเปิด Laravel ควบคู่ ใช้ WORDPRESS_NEWS_ENABLED=false เพื่อทดสอบ SQLite อย่างเดียว
+
+## Static frontend + Laravel/PHP ตาม ETMS — 15 ธันวาคม 2569
+
+ตรวจ E:/PSRU-ETMS แบบอ่านอย่างเดียว พบวิธี cPanel เป็น NEXT_OUTPUT=export + Laravel/PHP และอัป vendor/out ผ่าน File Manager ไม่ใช่หลักฐาน Node Passenger ผู้ใช้เลือกย้าย backend เป็น PHP/Laravel อย่างชัดเจน จึงเพิ่ม frontend/ static view ที่ใช้ component/CSS เดิม, backend/ Laravel12 + MySQL, API same-origin /sci-api/api/v1 และ scripts/prepare-cpanel-deploy.ps1 ตามรูปแบบ ETMS ไม่แก้ไฟล์ ETMS
+
+ขอบเขต: ข่าวร่าง/เผยแพร่/คลัง/หมวดหลายค่า/ภาพ, auth session HttpOnly+CSRF+rate limit, optimistic revisions, บุคลากร/ภาพ/หน้าคณะ/หลักสูตร/บริการ/Facebook/album/audit, public research list parser fixed origin และ TQF fail-closed, Facebook sync + cPanel Cron ตัวเลือก ไม่มี live migrations/deploy/การเปลี่ยน WordPress
+
+ข้อแตกต่างจาก Node: frontend ไม่มี runtime SSR, ข้อมูลล่าสุดโหลดจาก PHP API; ข่าวใหม่อ่านที่ /news/detail/?id=... และมีกฎ redirect URLเก่าให้ merge; MySQL credentials/APP_KEY/admin bcrypt อยู่ backend/.env นอก public_html ไม่ใช้ CMS_ADMIN_HASH เก่า ข้อมูลเดิม export read-only แยกเป็น private SQL/media ไม่รวม sessions/passwords ลงแพ็ก ชุดฐานเริ่มต้นมีเฉพาะ verified repository snapshots ไม่อ่านฐานงานจริงอัตโนมัติ
+
+แพ็กเกจออกแบบแยก website/, sci-api/, public-sci-api/, database-initial.sql, env example และ README-UPLOAD ไม่มี .env จริง/node_modules/Node native runtime/DBfile ต้องให้เจ้าของตรวจ PHPextensions/MySQL/Apache routing จริงก่อนสลับ รายละเอียด DEPLOYMENT.md ผลทดสอบ QA.md
+
+## cPanel Standalone — 15 ธันวาคม 2569
+
+ขอบเขตใหม่ตามผู้ใช้: Passenger, /web/science/apps/sci-website-v2, Production, app.js, อัปโหลด ZIP ไม่ใช้ SSH และคง WordPress production ไว้ ตรวจ repository/dependencies/routes/native files แล้ว: Next16.5.1, React19.3.1, sharp0.35.6, node:sqlite; schema SQL อ่านจาก filesystem ต้อง trace/copy ไปด้วย public/.next/static ไม่ถูกคัดลอกอัตโนมัติจึงจัดเพิ่มใน packager
+
+ไฟล์หลัก: next.config.ts output standalone + narrow native/schema includes, app.js wrapper ที่โหลด generated server.js (ไม่ใช้ custom Next server), scripts/deploy-zip.mjs/package-standalone.py/smoke-standalone.mjs, .github/workflows/cpanel-standalone.yml, GET /api/health, DEPLOYMENT.md/.env.example และ tests health/runtime guard ไม่มีการแก้ UI, API ภายนอก หรือ schema/migration ใหม่
+
+ข้อที่ยังไม่ยืนยัน: Node รุ่นเต็มที่ Passenger ใช้, CPU architecture/glibc และสิทธิ์ filesystem ของโฮสต์จริง Workflow ปัจจุบันรองรับ Linux x64/glibc; ห้ามถือว่า build ผ่านบน Windows คือ Linux-ready package ยังไม่รัน GitHub Actions/Passenger และไม่สลับ routing ของ science.psru.ac.th
+
+ฐาน SQLite ต้องย้าย/สำรองแยกและตั้ง CMS_DATABASE=/web/science/app-data/sci-website-v2/faculty.sqlite พร้อม parent writable ไม่รวม DB หรือ secret env ใน artifact ค่า SITE_URL/SITE_INDEXABLE ต้องสอดคล้องระหว่าง build/runtime เพราะ Next serialize config/headers; การเปลี่ยนโดเมน/indexing ต้อง rebuild Health check คืนสถานะ DB แบบ generic ไม่แสดง path/secret และไม่รับรอง upstream services
+
+## Facebook sync — 15 ธันวาคม 2569
+
+คง server-only Graph adapter เดิม ใช้ Page token ผ่าน Authorization header, ตรวจ Page ID/username เทียบเพจคณะ และอ่าน published_posts จำกัด10รายการ ตรวจ schema/URL/สถานะ published, hidden และ privacy ก่อนลง SQLite; ไม่เพิ่ม endpoint หรือสิทธิ์ใหม่ รูปอ่านเฉพาะ HTTPS subdomains ของ fbcdn.net พร้อม timeout/byte/pixel limits แล้วแปลงเป็น local WebP
+
+แก้ชนิดข้อมูล updates ให้ strict TypeScript ผ่าน และแก้ successful empty response: เมื่อ API ยืนยันสำเร็จแต่ไม่มีโพสต์สาธารณะที่ผ่านเงื่อนไข ให้ตั้งโพสต์เก่า inactive ถอนรูปใน SQLite บันทึก result=empty/count=0 และ checkedAt ใหม่ใน transaction เดียว เหมือนการแทน snapshot ปกติ ต่างจาก outage/schema/access failure ซึ่งคง snapshot ที่ตรวจไว้และบันทึก error ไม่เปลี่ยน freshness เป็นสำเร็จ
+
+ทดสอบด้วย fixtures และฐานชั่วคราวเท่านั้น ยังไม่ยืนยัน Graph API contract/version และสิทธิ์ด้วยบัญชีจริงในรอบนี้ ต้องให้เจ้าของ Page ตรวจสิทธิ์ก่อนเปิด auto-sync ห้ามใส่ token ใน client/git คู่มือการตั้งค่าอยู่ CMS.md/.env.example ส่วน public research/TQF contract ยังมีข้อจำกัดตามบันทึกเดิม ไม่แสดงรายการเอกสารที่ยังไม่ยืนยัน
+
 ## 15 ธันวาคม 2569 — เปลี่ยนแหล่งข้อมูลเป็น SQLite
 
 ดู [คู่มือหลังบ้าน](CMS.md) และ schema ใน src/lib/cms/schema.sql เมื่อเปิดฐานใหม่ ระบบนำเข้ารายการจาก JSON เดิมครั้งเดียวลงตาราง content แยกตาม section และ code โดยเก็บฟิลด์เฉพาะของแต่ละรายการใน payload แบบ JSON ตรวจข้อมูลผ่าน adapter เดิมก่อนแสดงผล ไฟล์ต้นทางใช้เริ่มต้นฐานใหม่ การแก้ไฟล์เหล่านั้นจะไม่เขียนทับข้อมูลใน SQL

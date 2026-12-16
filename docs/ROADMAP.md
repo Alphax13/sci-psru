@@ -1,5 +1,35 @@
 # Roadmap
 
+## 16 ธันวาคม 2569
+
+แก้กรณีข่าวหายบน Next.js เมื่อฐานข้อมูลว่าง เชื่อม WordPress ทั้งสองรุ่น เพิ่มตัวเลื่อนข่าวแบบควบคุมเองและแยกสีทางลัดทั้งหกบริการ
+
+เพิ่มภาพเคลื่อนไหววงโคจรพร้อมปุ่มหยุดและเล่นต่อในหน้าแรก ใช้การแสดงการ์ดเหลื่อมเวลาและเอฟเฟกต์ตอบสนองต่อเมาส์กับคีย์บอร์ด
+
+เพิ่มอะตอม Three.js ตอบสนองต่อเมาส์และการเลื่อน ใช้ Lenis ในหน้าสาธารณะ แถบความคืบหน้าการอ่าน และปรับขนาดตัวอักษรในหน้าข่าว ควรตรวจประสิทธิภาพบนอุปกรณ์พกพาจริงก่อนเปิดใช้งาน
+
+เพิ่ม WordPress สาธารณะในรุ่น Laravel ย้ายข่าวมาใต้ทางลัด ปรับภาพและลำดับการอ่านบนมือถือ ขั้นต่อไปตรวจ routing บทความและ uploads เดิมบน staging ก่อนสลับโดเมน
+
+## เปลี่ยน deployment เป็น PHP แบบ ETMS — 15 ธันวาคม 2569
+
+ผู้ใช้เลือก static frontend + Laravel/PHP หลังตรวจ ETMS เพิ่ม frontend/backend และเครื่องมือแพ็กไฟล์+vendor+SQL สำหรับ File Manager/phpMyAdmin รักษา Node profile ไว้เป็นระบบต้นทางสำหรับ export ไม่ใช้ Nodeบนโฮสต์สำหรับแพ็กปัจจุบัน
+
+ทดสอบ static export37หน้า, PHP6tests/45assertions, Node70tests และ browser lifecycle ในเครื่องแล้ว สร้าง ZIPและprivate migration exporter พร้อมคู่มือ env/File Manager/phpMyAdmin/update/rollback ยังไม่รัน Apache/MySQL/cPanel จริงหรือ deploy คงข้อรับรองข้อมูล/สิทธิ์ API และการอนุมัติสลับ WordPress ไว้ตามเดิม
+
+## cPanel Standalone / no-SSH deployment — 15 ธันวาคม 2569
+
+เตรียม output standalone + Passenger wrapper, Linux GitHub Actions แบบระบุ Node เต็มจากโฮสต์, deploy:zip พร้อมคัดลอก static/public/schema/native dependencies, isolated smoke/CMS tests และตรวจ ZIP extraction; เพิ่ม health endpoint กับ DEPLOYMENT.md สำหรับ File Manager/env/update/rollback ไม่เปลี่ยน UI หรือ production WordPress
+
+รอ IT ยืนยัน Node/architecture/glibc และ storage permissions ก่อนรัน Linux workflow เพื่อสร้าง dist/sci-website-v2.zip จริง ผล Windows local-validation แยก artifact และไม่ใช้บนโฮสต์ Linux ไม่อ้างว่าเผยแพร่แล้ว ผลทดสอบจริงดู QA.md
+
+## อัปเดตระบบ — 15 ธันวาคม 2569
+
+อัปเดต direct/transitive dependencies เป็นรุ่นล่าสุดที่เข้ากันได้ พร้อม lockfile; คงและ pin ESLint9.39.5/TypeScript6.0.3 เพราะชุด Next lint plugins ยังไม่รองรับ major ล่าสุด แก้ Facebook sync strict types และถอนรายการ/รูปเก่าเมื่อ API คืนชุดสาธารณะว่างสำเร็จ เพิ่ม regression tests และแยก CMS browser tests จาก auto-sync/วิดีโอภายนอก
+
+ตรวจผ่าน lint/typecheck/unit67/67/production build และ CMS Chrome flow พร้อม widths320–1440px ไม่ได้รัน full e2e/axe รอบนี้ รายละเอียด QA.md และ RELEASE.md
+
+งานต่อไป: ติดตาม peer support ของ ESLint10/TypeScript7, ยืนยัน Graph API permissions/contract กับเจ้าของ Page, ทดสอบ Linux/runtime โฮสต์จริง และตรวจเนื้อหา/สำรองกู้คืนข้อมูลก่อนเผยแพร่ ไม่มี deploy ในรอบนี้
+
 ## ธันวาคม 2569
 
 หลังบ้าน SQLite และเมนูสามภาษาใช้งานในเครื่องแล้ว ก่อนเปิดจริงต้องตรวจที่เก็บฐานข้อมูลถาวรบนโฮสต์ ยืนยันผู้ดูแล ตรวจเนื้อหาที่ต้องเก็บย้อนหลัง และทดสอบกู้คืนข้อมูลกับไฟล์แนบ ดู [คู่มือหลังบ้าน](CMS.md) สำหรับรุ่นปัจจุบัน

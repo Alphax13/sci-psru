@@ -24,6 +24,30 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 110px;
 }
+html.lenis-smooth {
+  scroll-behavior: auto;
+}
+.article-reading {
+  max-width: 44rem;
+  margin: 2rem auto;
+}
+.article-reading h1 {
+  font-size: clamp(1.6rem, 3vw, 2.35rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+  margin-block: 1rem 2rem;
+}
+.article-reading img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  margin-bottom: 2rem;
+}
+.article-reading > div {
+  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+  line-height: 1.95;
+  white-space: pre-wrap;
+}
 body {
   margin: 0;
   background: #fff;
@@ -200,6 +224,25 @@ svg {
   z-index: 30;
   background: white;
   border-bottom: 1px solid var(--border);
+}
+@keyframes reading-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .header:has(~ main:not(.cms))::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -2px;
+      height: 3px;
+      background: var(--gold);
+      pointer-events: none;
+      transform-origin: left center;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
 }
 .header-inner {
   display: flex;

@@ -1,8 +1,8 @@
 "use client";
-import { T } from "@/components/language";
+import { T, useTranslate } from "@/components/language";
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, ImageIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ImageIcon } from "lucide-react";
 import type { ContentResult, NewsItem } from "@/types/content";
 const dateFormat = new Intl.DateTimeFormat("th-TH", {
   day: "numeric",
@@ -12,37 +12,73 @@ const dateFormat = new Intl.DateTimeFormat("th-TH", {
 });
 export function NewsCenter({ result }: { result: ContentResult<NewsItem> }) {
   const [category, setCategory] = useState<number | null>(null);
+  const [page, setPage] = useState(0);
+  const t = useTranslate();
+  function filter(id: number | null) {
+    setCategory(id);
+    setPage(0);
+  }
   const categories = [
     ...new Map(
       result.items.flatMap((n) => n.categories).map((c) => [c.id, c]),
     ).values(),
   ];
-  const items = result.items
-    .filter(
-      (n) => category === null || n.categories.some((c) => c.id === category),
-    )
-    .slice(0, 3);
+  const filtered = result.items.filter(
+    (n) => category === null || n.categories.some((c) => c.id === category),
+  );
+  const pages = Math.ceil(filtered.length / 3);
+  const current = page < pages ? page : 0;
+  const items = filtered.slice(current * 3, current * 3 + 3);
   return (
     <>
-      {categories.length > 1 && (
-        <div className="filters" role="group" aria-label="กรองหมวดข่าว">
-          <button
-            aria-pressed={category === null}
-            onClick={() => setCategory(null)}
-          >
-            <T text="ทั้งหมด" />
-          </button>
-          {categories.map((c) => (
-            <button
-              key={c.id}
-              aria-pressed={category === c.id}
-              onClick={() => setCategory(c.id)}
-            >
-              <T text={c.name} />
-            </button>
-          ))}
-        </div>
+      {result.message && result.state !== "unavailable" && (
+        <p role="status">
+          {result.message}{" "}
+          {result.checkedAt && dateFormat.format(new Date(result.checkedAt))}
+        </p>
       )}
+      <div className="news-toolbar">
+        {categories.length > 1 && (
+          <div className="filters" role="group" aria-label="กรองหมวดข่าว">
+            <button
+              aria-pressed={category === null}
+              onClick={() => filter(null)}
+            >
+              <T text="ทั้งหมด" />
+            </button>
+            {categories.map((c) => (
+              <button
+                key={c.id}
+                aria-pressed={category === c.id}
+                onClick={() => filter(c.id)}
+              >
+                <T text={c.name} />
+              </button>
+            ))}
+          </div>
+        )}
+        {pages > 1 && (
+          <div className="news-switcher">
+            <button
+              type="button"
+              aria-label={t("ข่าวชุดก่อนหน้า")}
+              onClick={() => setPage((current + pages - 1) % pages)}
+            >
+              <ArrowLeft size={18} aria-hidden="true" />
+            </button>
+            <span>
+              {current + 1} / {pages}
+            </span>
+            <button
+              type="button"
+              aria-label={t("ข่าวชุดถัดไป")}
+              onClick={() => setPage((current + 1) % pages)}
+            >
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
+          </div>
+        )}
+      </div>
       <div aria-live="polite" aria-atomic="true">
         {items.length ? (
           <div className="news-grid">

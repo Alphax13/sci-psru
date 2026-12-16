@@ -128,6 +128,12 @@ async function download(value: string) {
     .webp({ quality: 82 })
     .toBuffer({ resolveWithObject: true });
 }
+type SyncUpdate = {
+  id: string;
+  title: string;
+  p: z.infer<typeof graphPost>;
+  photo: Awaited<ReturnType<typeof download>> | null;
+};
 export async function syncFacebook(manual = false) {
   const { problem, auto, pageId, version } = facebookSettings();
   if (problem || (!manual && !auto)) return "disabled";
@@ -160,10 +166,6 @@ export async function syncFacebook(manual = false) {
           version,
         ),
       );
-    if (!data.length) {
-      setStatus({ attempt, result: "empty" });
-      return "empty";
-    }
     if (
       new Set(data.map((p) => p.id)).size !== data.length ||
       data.some((p) => !p.id.startsWith(page.id + "_"))
@@ -172,7 +174,7 @@ export async function syncFacebook(manual = false) {
     const posts = data.filter(
       (p) => p.is_published && !p.is_hidden && p.privacy.value === "EVERYONE",
     );
-    const updates = [];
+    const updates: SyncUpdate[] = [];
     let missing = 0;
     for (const p of posts) {
       const id = createHash("sha256").update(p.id).digest("hex").slice(0, 20);
@@ -246,12 +248,17 @@ export async function syncFacebook(manual = false) {
             checkedAt: new Date().toISOString(),
           }),
         );
-      setStatus({ attempt, result: "success", count: updates.length, missing });
+      setStatus({
+        attempt,
+        result: updates.length ? "success" : "empty",
+        count: updates.length,
+        missing,
+      });
       sql
         .prepare("INSERT INTO audit(action,target) VALUES(?,?)")
         .run(manual ? "sync" : "auto-sync", "facebook");
     });
-    return "success";
+    return updates.length ? "success" : "empty";
   } catch (error) {
     const result = error instanceof AccessError ? "access" : "error";
     if (facebookStatus().attempt === attempt) setStatus({ attempt, result });

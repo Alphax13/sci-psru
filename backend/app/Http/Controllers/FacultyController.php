@@ -1,0 +1,298 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Services\FacebookSync;
+use App\Services\FacultyStore;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+
+class FacultyController extends Controller
+{
+    public function __construct(private FacultyStore $store) {}
+
+    private function guard(Request $r): void
+    {
+        abort_unless($r->session()->get('faculty_admin') === hash('sha256', config('faculty.admin_hash')), 401);
+    }
+
+    public function health()
+    {
+        try {
+            DB::select('SELECT 1');
+            if(!DB::table('faculty_settings')->where('name','baseline')->exists())throw new \RuntimeException('CMS not initialized');
+
+            return response()->json(['status' => 'ok', 'database' => 'ok'])->header('Cache-Control', 'no-store');
+        } catch (\Throwable $e) {
+            return response()->json(['status' => 'unavailable', 'database' => 'unavailable'], 503);
+        }
+    }
+
+    public function state()
+    {
+        return response()->json($this->store->state())->header('Cache-Control', 'no-store');
+    }
+
+    public function categories()
+    {
+        return $this->store->publicCategories();
+    }
+
+    public function sitemap()
+    {
+        $state=$this->store->state();$origin=rtrim(config('faculty.frontend_url'),'/');
+        $paths=['/','/news/','/programs/','/research/','/services/','/personnel/','/gallery/','/accessibility/'];
+        foreach($state['pages']['pages'] as $page)$paths[]=$page['path'];
+        foreach($state['programs']['items'] as $program)$paths[]='/programs/'.$program['slug'].'/';
+        foreach(DB::table('faculty_articles')->where('state','published')->pluck('id') as $id)$paths[]='/news/detail/?id='.$id;
+        $xml=new \DOMDocument('1.0','UTF-8');$root=$xml->createElementNS('http://www.sitemaps.org/schemas/sitemap/0.9','urlset');$xml->appendChild($root);
+        foreach(array_unique($paths) as $path){$url=$xml->createElement('url');$loc=$xml->createElement('loc');$loc->appendChild($xml->createTextNode($origin.$path));$url->appendChild($loc);$root->appendChild($url);}
+        return response($xml->saveXML())->header('Content-Type','application/xml; charset=utf-8');
+    }
+
+    public function news(Request $r)
+    {
+        $q = $r->validate(['q' => 'nullable|string|max:120', 'page' => 'nullable|integer|min:1|max:10000', 'category' => 'nullable|integer|min:1']);
+
+        return $this->store->news($q);
+    }
+
+    public function article(string $id)
+    {
+        $row = DB::table('faculty_articles')->where('state', 'published')->find($id);
+        abort_unless($row, 404);
+
+        return $this->store->item($row, true);
+    }
+
+    public function image(string $id)
+    {
+        $row = DB::table('faculty_articles')->where('state', 'published')->find($id);
+        abort_unless($row?->image_path && Storage::disk('local')->exists($row->image_path), 404);
+
+        return response()->file(Storage::disk('local')->path($row->image_path), ['Content-Type' => 'image/webp', 'Cache-Control' => 'no-cache', 'X-Content-Type-Options' => 'nosniff']);
+    }
+
+    public function media(string $code)
+    {
+        if (str_starts_with($code,'facebook-')) {
+            $payload=DB::table('faculty_content')->where('section','facebook')->where('code',substr($code,9))->value('payload');
+            $post=$payload?json_decode($payload,true):null;
+            abort_unless($post && empty($post['hidden']) && empty($post['inactive']),404);
+        }
+        $m = DB::table('faculty_media')->where('code', $code)->first();
+        abort_unless($m && Storage::disk('local')->exists($m->path), 404);
+
+        return response()->file(Storage::disk('local')->path($m->path), ['Content-Type' => $m->mime, 'Cache-Control' => 'no-cache', 'X-Content-Type-Options' => 'nosniff']);
+    }
+
+    public function csrf(Request $r)
+    {
+        return ['token' => csrf_token()];
+    }
+
+    public function sync(Request $r, FacebookSync $sync)
+    {
+        $this->guard($r);
+
+        return ['result' => $sync->run(true)];
+    }
+
+    public function login(Request $r)
+    {
+        $r->validate(['password' => 'required|string|max:256']);
+        abort_if(strlen((string)$r->input('password'))>72,422,'รหัสผ่านต้องไม่เกิน 72 ไบต์');
+        $hash = config('faculty.admin_hash');
+        abort_unless(is_string($hash) && $hash !== '' && password_verify($r->string('password'), $hash), 401, 'เข้าสู่ระบบไม่สำเร็จ');
+        $r->session()->regenerate();
+        $r->session()->put('faculty_admin', hash('sha256', $hash));
+
+        return ['ok' => true];
+    }
+
+    public function logout(Request $r)
+    {
+        $r->session()->invalidate();
+        $r->session()->regenerateToken();
+
+        return ['ok' => true];
+    }
+
+    public function admin(Request $r)
+    {
+        $this->guard($r);
+        $section = $r->query('section', 'news');
+        $q = mb_substr((string) $r->query('q', ''), 0, 200);
+        if ($section === 'news') {
+            $items = DB::table('faculty_articles')->orderByDesc('id')->get()->map(function ($a) {
+                $a->extra = DB::table('faculty_article_categories')->where('article', $a->id)->pluck('category')->all();
+                $a->photo = (bool) $a->image_path;
+                $a->category_names=DB::table('faculty_categories')->whereIn('id',array_merge([$a->category],$a->extra))->pluck('name')->all();
+                unset($a->image_path);
+
+                return $a;
+            })->all();
+        } elseif ($section === 'categories') {
+            $items = $this->store->categories();
+        } elseif ($section === 'audit') {
+            $items = DB::table('faculty_audit')->orderByDesc('id')->limit(100)->get()->all();
+        } else {
+            abort_unless(in_array($section, ['pages', 'people', 'programs', 'services', 'facebook', 'album']), 404);
+            $items = $this->store->rows($section);
+        }
+        if ($q !== '') {
+            $items = array_values(array_filter($items, fn ($v) => mb_stripos(json_encode($v, JSON_UNESCAPED_UNICODE), $q) !== false));
+        }
+
+        return ['items' => $items, 'categories' => $this->store->categories(), 'sync' => ['enabled' => app(FacebookSync::class)->available(), 'status' => app(FacebookSync::class)->status()]];
+    }
+
+    private function photo(Request $r, string $field, bool $portrait = false): ?string
+    {
+        if (! $r->hasFile($field)) {
+            return null;
+        }
+        $r->validate([$field => 'file|max:4096|mimetypes:image/jpeg,image/png,image/webp']);
+        $bytes = file_get_contents($r->file($field)->getRealPath());
+        $meta = @getimagesizefromstring($bytes);
+        abort_unless($meta && $meta[0] * $meta[1] <= 24000000 && in_array($meta[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP]), 422, 'รูปภาพไม่ถูกต้อง');
+        abort_if($meta[2] === IMAGETYPE_WEBP && str_contains(substr($bytes, 0, 200), 'ANIM'), 422, 'ไม่รองรับภาพเคลื่อนไหว');
+        $image = @imagecreatefromstring($bytes);
+        abort_unless($image, 422);
+        $ratio = min(1, ($portrait ? 720 : 1600) / $meta[0], ($portrait ? 960 : 1600) / $meta[1]);
+        $output = imagescale($image, max(1, (int) round($meta[0] * $ratio)), max(1, (int) round($meta[1] * $ratio)));
+        $path = 'media/'.Str::uuid().'.webp';
+        Storage::disk('local')->makeDirectory('media');
+        if (! imagewebp($output, Storage::disk('local')->path($path), 84)) {
+            abort(500);
+        }
+        imagedestroy($output);
+        imagedestroy($image);
+
+        return $path;
+    }
+
+    public function saveArticle(Request $r)
+    {
+        $this->guard($r);
+        $data = $r->validate(['id' => 'nullable|integer|min:1', 'revision' => 'nullable|integer|min:0', 'title' => 'required|string|max:300', 'body' => 'required|string|max:80000', 'category' => 'required|integer|exists:faculty_categories,id', 'state' => ['required', Rule::in(['draft', 'published', 'archived'])], 'alt' => 'nullable|string|max:300', 'extra' => 'nullable|array|max:100', 'extra.*' => 'integer|exists:faculty_categories,id']);
+        $photo = $this->photo($r, 'photo');
+        try {
+            $id = DB::transaction(function () use ($r, $data, $photo) {
+                $id = $data['id'] ?? null;
+                $old = $id ? DB::table('faculty_articles')->where('id', $id)->lockForUpdate()->first() : null;
+                if ($id) {
+                    abort_unless($old && $old->revision == ($data['revision'] ?? 0), 409, 'ข้อมูลถูกแก้ไขแล้ว');
+                }
+                $image = $photo ?? ($r->boolean('remove') ? null : ($old->image_path ?? null));
+                abort_if($image && empty($data['alt']), 422, 'โปรดระบุคำอธิบายภาพ');
+                $row = ['title' => $data['title'], 'body' => $data['body'], 'category' => $data['category'], 'state' => $data['state'], 'alt' => $data['alt'] ?? '',
+                    'image_path' => $image, 'published' => $old->published ?? ($data['state'] === 'published' ? now() : null), 'updated_at' => now(), 'revision' => ($old->revision ?? 0) + 1];
+                if ($id) {
+                    DB::table('faculty_articles')->where('id', $id)->update($row);
+                } else {
+                    $id = DB::table('faculty_articles')->insertGetId([...$row, 'created_at' => now()]);
+                }
+                DB::table('faculty_article_categories')->where('article', $id)->delete();
+                foreach (array_unique($data['extra'] ?? []) as $cat) {
+                    if ($cat != $data['category']) {
+                        DB::table('faculty_article_categories')->insert(['article' => $id, 'category' => $cat]);
+                    }
+                }
+                DB::table('faculty_audit')->insert(['action' => $data['state'], 'target' => 'news/'.$id, 'at' => now()]);
+
+                return $id;
+            });
+        } catch (\Throwable $e) {
+            if ($photo) {
+                Storage::disk('local')->delete($photo);
+            } throw $e;
+        }
+
+        return ['ok' => true, 'id' => $id];
+    }
+
+    public function saveCategory(Request $r)
+    {
+        $this->guard($r);
+        $d = $r->validate(['name' => 'required|string|max:80|unique:faculty_categories,name']);
+        DB::transaction(function () use ($d) {
+            DB::table('faculty_categories')->insert($d);
+            DB::table('faculty_audit')->insert(['action' => 'create', 'target' => 'category', 'at' => now()]);
+        });
+
+        return ['ok' => true];
+    }
+
+    public function saveRecord(Request $r, string $section, string $code)
+    {
+        $this->guard($r);
+        $fields = ['pages' => ['title', 'html'], 'people' => ['name', 'email', 'details'], 'programs' => ['name', 'level', 'year'], 'services' => ['name', 'description'], 'facebook' => ['title'], 'album' => ['alt']];
+        abort_unless(isset($fields[$section]), 404);
+        $rules = ['revision' => 'required|integer|min:1'];
+        foreach ($fields[$section] as $field) {
+            $rules[$field] = match ($field) {
+                'html' => 'present|nullable|string|max:900000','email' => 'nullable|email|max:200','details' => 'present|nullable|string|max:20000','year' => 'required|integer|min:2400|max:2700','level' => 'required|in:bachelor,master,doctoral',default => 'required|string|max:'.($section==='facebook'?1500:200)
+            };
+        }
+        $data = $r->validate($rules);
+        $portrait = $section === 'people' ? $this->photo($r, 'portrait', true) : null;
+        try {
+            DB::transaction(function () use ($r, $section, $code, $fields, $data, $portrait) {
+                $row = DB::table('faculty_content')->where(compact('section', 'code'))->lockForUpdate()->first();
+                abort_unless($row && $row->revision == $data['revision'], 409, 'ข้อมูลถูกแก้ไขแล้ว');
+                $payload = json_decode($row->payload, true);
+                foreach ($fields[$section] as $field) {
+                    $payload[$field] = $data[$field] ?? null;
+                }
+                if ($section === 'pages') {
+                    $config = \HTMLPurifier_Config::createDefault();
+                    $config->set('Cache.SerializerPath', storage_path('framework/cache'));
+                    $payload['html'] = (new \HTMLPurifier($config))->purify((string)($data['html']??''));
+                }
+                if ($section === 'people') {
+                    $payload['details'] = array_values(array_filter(preg_split('/\R/', (string)($data['details']??''))));
+                    abort_if(count($payload['details'])>20||array_filter($payload['details'],fn($line)=>mb_strlen($line)>1000),422,'รายละเอียดเกินขอบเขต');
+                    if ($portrait) {
+                        $mediaCode = 'portrait-'.$code;
+                        DB::table('faculty_media')->updateOrInsert(['code' => $mediaCode], ['path' => $portrait, 'mime' => 'image/webp']);
+                        $payload['image'] = $this->store->endpoint('media/'.$mediaCode).'?v='.($row->revision + 1);
+                    } elseif ($r->boolean('removePortrait')) {
+                        DB::table('faculty_media')->where('code', 'portrait-'.$code)->delete();
+                        $payload['image'] = null;
+                    }
+                }
+                if ($section === 'facebook') {
+                    $payload['customTitle'] = true;
+                }
+                DB::table('faculty_content')->where('id', $row->id)->update(['payload' => json_encode($payload, JSON_UNESCAPED_UNICODE), 'revision' => $row->revision + 1, 'updated_at' => now()]);
+                DB::table('faculty_audit')->insert(['action' => 'edit', 'target' => $section.'/'.$code, 'at' => now()]);
+            });
+        } catch (\Throwable $e) {
+            if ($portrait) {
+                Storage::disk('local')->delete($portrait);
+            } throw $e;
+        }
+
+        return ['ok' => true];
+    }
+
+    public function toggle(Request $r, string $code)
+    {
+        $this->guard($r);
+        $d = $r->validate(['hidden' => 'required|boolean']);
+        DB::transaction(function () use ($code, $d) {
+            $row = DB::table('faculty_content')->where('section', 'facebook')->where('code', $code)->lockForUpdate()->first();
+            abort_unless($row, 404);
+            $p = json_decode($row->payload, true);
+            $p['hidden'] = $d['hidden'];
+            DB::table('faculty_content')->where('id',$row->id)->update(['payload' => json_encode($p), 'revision' => $row->revision + 1]);
+            DB::table('faculty_audit')->insert(['action' => $d['hidden'] ? 'hide' : 'show', 'target' => 'facebook/'.$code, 'at' => now()]);
+        });
+
+        return ['ok' => true];
+    }
+}

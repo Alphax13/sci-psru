@@ -3,10 +3,26 @@ node_modules/
 out/
 .env*
 !.env.example
+!.env.standalone.example
 *.tsbuildinfo
 playwright-report/
 test-results/
 artifacts/
+dist/
+.tools/
+deploy/
+backend/vendor/
+backend/.env*
+!backend/.env.example
+backend/storage/logs/*
+backend/storage/framework/*
+backend/bootstrap/cache/*.php
+backend/database/*.sqlite*
+frontend/.next/
+frontend/out/
+frontend/public/
+backend/database/seed-data.json
+frontend/data/site.json
 docs/audit-*
 
 .next-static/

@@ -1,0 +1,40 @@
+name: Build cPanel PHP ZIP
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env:
+      NEXT_PUBLIC_CMS_API_URL: /sci-api/api/v1
+      SITE_INDEXABLE: "false"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, pdo_mysql, pdo_sqlite, gd, fileinfo, curl, zip
+          tools: composer:v2
+          coverage: none
+      - run: npm ci
+      - run: composer install --working-dir=backend --no-interaction --prefer-dist
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run deploy:zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sci-website-v2-php
+          path: |
+            dist/sci-website-v2.zip
+            dist/sci-website-v2.zip.sha256
+          if-no-files-found: error
+          retention-days: 14

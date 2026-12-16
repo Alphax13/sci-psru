@@ -180,6 +180,12 @@
   color: var(--muted);
   border-bottom: 1px solid #e8edf5;
 }
+.archive-image img {
+  object-fit: contain;
+}
+.archive-card h2 {
+  overflow-wrap: anywhere;
+}
 .archive-card-body {
   padding: 24px;
   display: flex;
@@ -214,7 +220,7 @@
 }
 .archive-excerpt {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.9;
   display: -webkit-box;
   -webkit-line-clamp: 2;

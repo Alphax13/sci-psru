@@ -5,6 +5,12 @@ export default defineConfig([
   ...nextVitals,
   ...nextTs,
   globalIgnores([
+    "backend/**",
+    ".tools/**",
+    "deploy/**",
+    "frontend/.next/**",
+    "frontend/out/**",
+    "frontend/public/**",
     ".next/**",
     ".next-static/**",
     "out/**",

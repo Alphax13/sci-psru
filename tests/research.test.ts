@@ -158,7 +158,13 @@ test("research outage, bad responses, changed structure and oversized bodies fai
   };
   assert.equal((await getResearchPage()).state, "unavailable");
 });
-test("disabled research does not fetch and editorial news uses SQL", async () => {
+test("disabled research and WordPress use only local editorial news", async (t) => {
+  const wp = process.env.WORDPRESS_NEWS_ENABLED;
+  process.env.WORDPRESS_NEWS_ENABLED = "false";
+  t.after(() => {
+    if (wp === undefined) delete process.env.WORDPRESS_NEWS_ENABLED;
+    else process.env.WORDPRESS_NEWS_ENABLED = wp;
+  });
   process.env.RESEARCH_ENABLED = "false";
   globalThis.fetch = async () => {
     throw new Error("Must not fetch");

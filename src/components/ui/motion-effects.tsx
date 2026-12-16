@@ -4,10 +4,12 @@ import { useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useAnimate } from "motion/react-mini";
 import { hover, inView } from "motion";
+import Lenis from "lenis";
 
 const revealSelector = [
   "main .hero-copy",
   "main .hero-media",
+  ".quick-access > a > span",
   "main .section-heading",
   ".personnel-intro > .container",
   ".personnel-section-heading",
@@ -36,6 +38,23 @@ function RouteMotion() {
       const seen = new WeakSet<Element>();
       const hoverBound = new WeakSet<Element>();
       const disposers: (() => void)[] = [];
+      if (
+        !location.pathname.startsWith("/admin") &&
+        matchMedia("(any-pointer: fine)").matches
+      ) {
+        const scroll = new Lenis({
+          autoRaf: true,
+          lerp: 0.145,
+          allowNestedScroll: true,
+          stopInertiaOnNavigate: true,
+          prevent: (node) =>
+            node.matches("dialog, textarea, select, [contenteditable]"),
+          virtualScroll: () =>
+            document.body.style.overflow !== "hidden" &&
+            !document.querySelector("dialog[open]"),
+        });
+        disposers.push(() => scroll.destroy());
+      }
       const originals = new Map<
         HTMLElement,
         { transform: string; opacity: string }
@@ -61,16 +80,34 @@ function RouteMotion() {
               targets,
               (element) => {
                 const target = element as HTMLElement;
+                if (!target.isConnected) return;
                 remember(target);
                 const hero = target.matches(".hero-copy, .hero-media");
+                const shortcut = target.matches(".quick-access > a > span");
+                const item = shortcut ? target.parentElement! : target;
+                const index = Array.from(item.parentElement!.children).indexOf(
+                  item,
+                );
+                const stagger =
+                  shortcut ||
+                  target.matches(
+                    ".news-card,.program-card,.archive-card,.smart-card",
+                  );
                 controls.add(
                   animate(
                     target,
                     {
-                      transform: ["translateY(16px)", "translateY(0px)"],
-                      ...(hero ? {} : { opacity: [0.96, 1] }),
+                      transform: [
+                        shortcut ? "translateY(8px)" : "translateY(16px)",
+                        "translateY(0px)",
+                      ],
+                      ...(hero ? {} : { opacity: [0.72, 1] }),
                     },
-                    { duration: hero ? 0.55 : 0.42, ease: [0.22, 1, 0.36, 1] },
+                    {
+                      delay: stagger ? (index % (shortcut ? 6 : 3)) * 0.055 : 0,
+                      duration: hero ? 0.55 : 0.42,
+                      ease: [0.22, 1, 0.36, 1],
+                    },
                   ),
                 );
               },

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { ActionLink } from "@/components/ui/links";
 import { site } from "@/config/site";
+import { ScienceOrbit } from "./science-orbit";
 const shortcuts = [
   {
     title: "สมัครเรียน",
@@ -49,6 +50,26 @@ export function Hero() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
+        <svg
+          className="hero-traces"
+          aria-hidden="true"
+          viewBox="0 0 1440 600"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+        >
+          <g stroke="currentColor" strokeWidth="1.2">
+            {[
+              "M-60 540 Q185 684 422 494 T698 172 T1130 -60",
+              "M-80 515 C314 750 433 452 583 450 S898 670 1110 557 S1333 460 1500 563",
+              "M410 -40 C760 10 415 432 811 574 S1380 148 1500 298",
+            ].map((d) => (
+              <g key={d}>
+                <path d={d} opacity=".26" />
+                <path d={d} pathLength="100" className="trace-light" />
+              </g>
+            ))}
+          </g>
+        </svg>
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1 id="hero-title">
@@ -89,6 +110,7 @@ export function Hero() {
               <span>
                 <T text="เติบโตไปด้วยกัน ที่ SCI PSRU" />
               </span>
+              <ScienceOrbit />
             </figcaption>
           </figure>
         </div>

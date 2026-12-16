@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getPublicationConfig } from "@/config/publication";
 import { ChevronRight } from "lucide-react";
-import { newsPage, categories as getCategories } from "@/lib/cms/news";
+import { publicNews } from "@/lib/integrations/public-news";
 import { parseNewsQuery, type NewsSearchParams } from "@/features/news/query";
 import {
   NewsSearch,
@@ -31,8 +31,7 @@ export async function generateMetadata({
 }
 export default async function NewsPage({ searchParams }: Props) {
   const query = parseNewsQuery(await searchParams);
-  const news = newsPage(query),
-    categories = getCategories();
+  const { news, categories } = await publicNews(query);
   const selected =
     query.category !== null
       ? categories.items.find((c) => c.id === query.category)
@@ -64,6 +63,9 @@ export default async function NewsPage({ searchParams }: Props) {
           <T text="หมวดหมู่:" />{" "}
           <strong>{selected?.name || "หมวดหมู่ที่เลือก"}</strong>
         </p>
+      )}
+      {news.message && news.state !== "unavailable" && (
+        <p role="status">{news.message}</p>
       )}
       <ArchiveResults result={news} query={query} />
     </main>

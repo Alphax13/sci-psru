@@ -1,0 +1,130 @@
+<?php
+
+namespace Tests\Feature;
+
+use Database\Seeders\FacultySeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class FacultyTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_wordpress_archive_combines_only_public_news_and_preserves_local_pagination(): void
+    {
+        config(['faculty.wordpress_enabled'=>true]);
+        $post = ['id'=>1,'slug'=>'example','title'=>['rendered'=>'<b>Science &amp; News</b>'],
+            'link'=>'https://science.psru.ac.th/news/example/','status'=>'publish','date_gmt'=>'2026-01-01T00:00:00',
+            'excerpt'=>['protected'=>false,'rendered'=>'<script>hidden</script>Research'],'categories'=>[7],
+            '_embedded'=>['wp:term'=>[[['taxonomy'=>'category','id'=>7,'name'=>'Research']]],
+                'wp:featuredmedia'=>[['source_url'=>'https://example.org/invalid.jpg']]]];
+        $headers=['X-WP-TotalPages'=>'2'];
+        Http::fake(['https://science.psru.ac.th/wp-json/wp/v2/posts*'=>Http::sequence()
+            ->push([$post,['id'=>2,'status'=>'private']+$post,['id'=>3,'link'=>'https://example.org/']+$post,
+                ['id'=>4,'excerpt'=>['protected'=>true]]+$post],200,$headers)
+            ->push([['id'=>5,'date_gmt'=>'2025-01-01T00:00:00']+$post],200,$headers)
+            ->pushStatus(503)]);
+        DB::table('faculty_articles')->insert(['id'=>1,'title'=>'Local','body'=>'Local','category'=>7,
+            'state'=>'published','published'=>'2025-06-01 00:00:00']);
+        $this->getJson('/api/v1/site')->assertOk()->assertJsonPath('news.pagination.totalItems',3)
+            ->assertJsonPath('news.items.0.title','Science & News')->assertJsonPath('news.items.0.image',null)
+            ->assertJsonPath('news.items.0.excerpt','Research')->assertJsonPath('researchNews.items.1.id',1);
+        $this->getJson('/api/v1/news?q=science&category=7')->assertJsonCount(2,'items');
+        $this->assertSame(-5,app(\App\Services\FacultyStore::class)->news(['page'=>3],1)['items'][0]['id']);
+        Http::assertSentCount(2);
+        $this->travel(20)->minutes();
+        $this->getJson('/api/v1/news')->assertJsonCount(3,'items')->assertJsonPath('state','cached')
+            ->assertJsonPath('message',fn($message)=>is_string($message));
+    }
+
+    public function test_facebook_sync_keeps_only_public_posts_and_withdraws_successful_empty_results(): void
+    {
+        config(['faculty.facebook_token'=>'fixture-token','faculty.facebook_page_id'=>'123','faculty.facebook_graph_version'=>'v27.0']);
+        $post=['id'=>'123_456','message'=>'Public fixture','created_time'=>'2026-12-15T01:00:00+0000','permalink_url'=>'https://www.facebook.com/123/posts/456','full_picture'=>null,'is_published'=>true,'is_hidden'=>false,'privacy'=>['value'=>'EVERYONE']];
+        Http::fake(fn($r)=>str_contains($r->url(),'/me?')?Http::response(['id'=>'123','username'=>'science.psru.ac.th']):Http::response(['data'=>[$post]]));
+        $sync=app(\App\Services\FacebookSync::class);
+        $this->assertSame('success',$sync->run(true));
+        $this->getJson('/api/v1/site')->assertJsonCount(1,'facebook.items')->assertJsonPath('facebook.items.0.title','Public fixture');
+        Http::swap(new \Illuminate\Http\Client\Factory);
+        Http::fake(fn($r)=>str_contains($r->url(),'/me?')?Http::response(['id'=>'123','username'=>'science.psru.ac.th']):Http::response(['data'=>[]]));
+        $this->assertSame('empty',$sync->run(true));
+        $this->getJson('/api/v1/site')->assertJsonCount(0,'facebook.items');
+        Http::swap(new \Illuminate\Http\Client\Factory);
+        Http::fake(fn()=>Http::response([],403));$this->assertSame('error',$sync->run(true));
+        $this->getJson('/api/v1/site')->assertJsonCount(0,'facebook.items');
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(FacultySeeder::class);
+        config(['faculty.admin_hash' => password_hash('test-only-password', PASSWORD_BCRYPT)]);
+        Storage::fake('local');
+    }
+
+    private function admin(): static
+    {
+        return $this->withSession(['faculty_admin' => hash('sha256', config('faculty.admin_hash'))]);
+    }
+
+    public function test_public_site_excludes_drafts_and_admin_requires_session(): void
+    {
+        $this->getJson('/api/v1/health')->assertOk()->assertJson(['status' => 'ok']);
+        $this->get('/api/v1/sitemap.xml')->assertOk()->assertSee('https://science.psru.ac.th/programs/chemistry/',false)->assertDontSee('/admin/',false);
+        $this->getJson('/api/v1/site')->assertOk()->assertJsonCount(12, 'programs.items');
+        $this->getJson('/api/v1/admin')->assertUnauthorized();
+        $this->postJson('/api/v1/login', ['password' => 'wrong'])->assertUnauthorized();
+        $this->postJson('/api/v1/login', ['password' => 'test-only-password'])->assertOk();
+        $this->getJson('/api/v1/admin')->assertOk();
+        $this->postJson('/api/v1/logout')->assertOk();
+        $this->getJson('/api/v1/admin')->assertUnauthorized();
+    }
+
+    public function test_news_lifecycle_images_categories_revision_and_plain_text(): void
+    {
+        $base = ['title' => 'ข่าวทดสอบ', 'body' => 'เนื้อหา <script>fixture</script>', 'category' => 8, 'extra' => [7], 'state' => 'draft', 'alt' => 'ภาพทดสอบ', 'photo' => UploadedFile::fake()->image('photo.png', 40, 30)];
+        $r = $this->admin()->post('/api/v1/admin/news', $base, ['Accept' => 'application/json'])->assertOk();
+        $id = $r->json('id');
+        $this->getJson('/api/v1/news/'.$id)->assertNotFound();
+        $this->get('/api/v1/news/'.$id.'/image')->assertNotFound();
+        $this->admin()->postJson('/api/v1/admin/news', [...$base, 'photo' => null, 'id' => $id, 'revision' => 1, 'state' => 'published'])->assertOk();
+        $this->getJson('/api/v1/news?category=7&q=เนื้อหา')->assertJsonCount(1, 'items');
+        $this->getJson('/api/v1/news/'.$id)->assertJsonPath('body', $base['body']);
+        $this->get('/api/v1/news/'.$id.'/image')->assertOk()->assertHeader('Content-Type', 'image/webp');
+        $this->admin()->postJson('/api/v1/admin/news', [...$base, 'photo' => null, 'id' => $id, 'revision' => 1, 'state' => 'archived'])->assertStatus(409);
+        $this->admin()->postJson('/api/v1/admin/news', [...$base, 'photo' => null, 'id' => $id, 'revision' => 2, 'state' => 'archived'])->assertOk();
+        $this->get('/api/v1/news/'.$id.'/image')->assertNotFound();
+        $this->getJson('/api/v1/news')->assertJsonCount(0, 'items');
+    }
+
+    public function test_invalid_image_preserves_database_and_does_not_publish(): void
+    {
+        $this->admin()->post('/api/v1/admin/news', ['title' => 'invalid', 'body' => 'body', 'category' => 8, 'state' => 'published', 'alt' => 'image', 'photo' => UploadedFile::fake()->createWithContent('bad.png', 'not an image')], ['Accept' => 'application/json'])->assertStatus(422);
+        $this->assertDatabaseCount('faculty_articles', 0);
+    }
+
+    public function test_content_edits_are_validated_audited_and_html_is_sanitized(): void
+    {
+        $row = DB::table('faculty_content')->where('section', 'pages')->first();
+        $this->admin()->postJson('/api/v1/admin/content/pages/'.$row->code, ['revision' => 1, 'title' => 'Updated', 'html' => '<p>Allowed</p><script>alert(1)</script>'])->assertOk();
+        $payload = json_decode(DB::table('faculty_content')->where('id', $row->id)->value('payload'), true);
+        $this->assertStringNotContainsString('<script', $payload['html']);
+        $this->assertStringContainsString('Allowed', $payload['html']);
+        $this->assertDatabaseHas('faculty_audit', ['target' => 'pages/'.$row->code]);
+        $this->admin()->postJson('/api/v1/admin/content/pages/'.$row->code, ['revision' => 1, 'title' => 'Stale', 'html' => 'stale'])->assertStatus(409);
+    }
+
+    public function test_tqf_never_exposes_unverified_records_and_research_excludes_contacts(): void
+    {
+        Http::fake(['sciplatform.psru.ac.th/*' => Http::response(['data' => [['private' => 'fixture']], 'pagination' => []])]);
+        $this->getJson('/api/v1/tqf')->assertJsonPath('state', 'unavailable')->assertJsonCount(0, 'items');
+        $html = '<h1>ผลงานวิจัย</h1><form><input name="q"><select name="year"><option value="2026">2026</option></select><select name="index"><option value="TCI1">TCI กลุ่ม 1</option></select></form><a href="/research/cmtest00000000000000000001"><div><span>TCI กลุ่ม 1</span><span>2026</span></div><h3>Public title</h3><p>Journal</p><div>private@example.invalid</div></a>';
+        Http::fake(['sci-tech-research-portal.vercel.app/*' => Http::response($html,200,['Content-Type'=>'text/html; charset=utf-8'])]);
+        $response = $this->getJson('/api/v1/research')->assertOk()->assertJsonPath('items.0.title','Public title');
+        $this->assertStringNotContainsString('private@example.invalid',$response->getContent());
+    }
+}

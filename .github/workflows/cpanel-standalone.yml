@@ -1,0 +1,64 @@
+name: Build cPanel Standalone ZIP
+
+on:
+  workflow_dispatch:
+    inputs:
+      node_version:
+        description: "Exact Passenger Node version confirmed by IT (e.g. 22.x.y, no v prefix)"
+        required: true
+        type: string
+      site_url:
+        description: "Approved HTTPS origin, e.g. https://science.psru.ac.th"
+        required: true
+        default: "https://science.psru.ac.th"
+        type: string
+      indexable:
+        description: "Enable indexing only after domain/content approval"
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Linux x64 glibc runner; no deploy, SSH, FTP or cPanel credentials.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env:
+      HOSTING_NODE_VERSION: ${{ inputs.node_version }}
+      SITE_URL: ${{ inputs.site_url }}
+      SITE_INDEXABLE: ${{ inputs.indexable && 'true' || 'false' }}
+      FACEBOOK_AUTO_SYNC: "false"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Require an exact runtime version
+        shell: bash
+        run: '[[ "$HOSTING_NODE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node_version }}
+          cache: npm
+      - run: npm ci --include=dev
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: Check publication settings
+        run: node --import tsx scripts/release-check.ts
+        if: ${{ !inputs.indexable }}
+      - name: Check production publication settings
+        run: node --import tsx scripts/release-check.ts --production
+        if: ${{ inputs.indexable }}
+      - run: npx playwright install --with-deps chromium
+      - name: Build, test isolated package, ZIP and test extracted package
+        run: npm run deploy:standalone
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sci-website-v2-linux-x64-node-${{ inputs.node_version }}
+          path: |
+            dist/sci-website-v2.zip
+            dist/sci-website-v2.zip.sha256
+            dist/deployment.json
+          if-no-files-found: error
+          retention-days: 14

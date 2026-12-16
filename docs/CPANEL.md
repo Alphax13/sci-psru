@@ -1,5 +1,9 @@
 # cPanel Application Manager / Passenger
 
+> **อัปเดตล่าสุด:** ผู้ใช้เลือก static frontend + Laravel/PHP แบบ ETMS แล้ว ใช้ [DEPLOYMENT.md](../DEPLOYMENT.md) และ `npm run deploy:zip` สำหรับชุด PHP โดยไม่ใช้ Passenger ข้อความเกี่ยวกับ Standalone/source ZIP ด้านล่างเป็นประวัติทางเลือกเดิม
+
+> **วิธีปัจจุบัน 15 ธันวาคม 2569:** สำหรับ Passenger แบบอัปโหลด ZIP ที่ build เสร็จแล้วและไม่ใช้ SSH ให้ใช้ [DEPLOYMENT.md](../DEPLOYMENT.md) และ workflow cpanel-standalone.yml แทนขั้นตอน source ZIP ด้านล่าง app.js ปัจจุบันโหลด generated standalone server และต้องมี deployment.json จากชุด deploy:zip ข้อความด้านล่างเก็บเป็นประวัติการติดตั้งเดิม/ทางเลือก Meridian ไม่ใช่ขั้นตอนติดตั้ง Standalone รุ่นปัจจุบัน
+
 ## สลับหน้าเว็บโดยเก็บ WordPress — 14 ธันวาคม 2569
 
 คำขอล่าสุดอนุญาตให้เว็บใหม่แทนหน้าสาธารณะโดยเก็บ WordPress ไว้ แทนข้อจำกัด preview ในบันทึกก่อนหน้า ตรวจ UI บัญชี science จริง: Home `/web/science`, WordPress root `/web/science/public_html`, Application Manager ไม่มีแอป และ Meridian มี AI App Hosting / Node.js พร้อมอัปโหลด ZIP และ build อัตโนมัติ เลือก Node 22, npm และ production run mode ได้ จึงไม่ต้องมี Terminal สำหรับเส้นทางนี้

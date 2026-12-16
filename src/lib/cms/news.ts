@@ -25,7 +25,11 @@ export function categories(): ContentResult<NewsCategory> {
     })),
   };
 }
-export function newsPage(query: NewsQuery, perPage = 9): NewsPage {
+export function newsPage(
+  query: NewsQuery,
+  perPage = 9,
+  offset = (query.page - 1) * perPage,
+): NewsPage {
   const args = [
     query.category,
     query.category,
@@ -47,7 +51,7 @@ export function newsPage(query: NewsQuery, perPage = 9): NewsPage {
         where +
         " ORDER BY a.published DESC,a.id DESC LIMIT ? OFFSET ?",
     )
-    .all(...args, perPage, (query.page - 1) * perPage);
+    .all(...args, perPage, offset);
   return {
     state: "live",
     message: null,

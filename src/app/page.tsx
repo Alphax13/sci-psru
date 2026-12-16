@@ -11,7 +11,7 @@ import { FacultyVideo } from "@/components/home/faculty-video";
 import "./home-categories.css";
 import { AlbumSection } from "@/components/home/album-section";
 import { TextLink } from "@/components/ui/links";
-import { latestNews } from "@/lib/cms/news";
+import { publicNews } from "@/lib/integrations/public-news";
 import { getPrograms } from "@/lib/integrations/programs";
 import { getResearchNews } from "@/lib/integrations/research";
 import { getSmartServices } from "@/lib/integrations/smart";
@@ -27,7 +27,8 @@ function ContentLoading({ name }: { name: string }) {
   );
 }
 async function News() {
-  return <NewsCenter result={latestNews()} />;
+  const { news } = await publicNews({category:null,page:1,q:""},24);
+  return <NewsCenter result={news} />;
 }
 async function Programs() {
   return <ProgramExplorer result={await getPrograms()} />;
@@ -42,6 +43,31 @@ export default function Home() {
   return (
     <main id="main" className="home-page" tabIndex={-1}>
       <Hero />
+      <section
+        className="section news-section"
+        id="news"
+        aria-labelledby="news-title"
+      >
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <span className="news-kicker" lang="en">SCI PSRU · NEWS &amp; EVENTS</span>
+              <h2 id="news-title">
+                <T text="ข่าวสารและกิจกรรม" />
+              </h2>
+              <p>
+                <T text="ข่าวสาร กิจกรรม และประกาศจากคณะ" />
+              </p>
+            </div>
+            <TextLink href="/news">
+              <T text="ข่าวทั้งหมด" />
+            </TextLink>
+          </div>
+          <Suspense fallback={<ContentLoading name="ข่าวสาร" />}>
+            <News />
+          </Suspense>
+        </div>
+      </section>
       <div
         className="home-category learning-category"
         data-home-category="learning"
@@ -79,30 +105,6 @@ export default function Home() {
         className="home-category stories-category"
         data-home-category="stories"
       >
-        <section
-          className="section news-section"
-          id="news"
-          aria-labelledby="news-title"
-        >
-          <div className="container">
-            <div className="section-heading">
-              <div>
-                <h2 id="news-title">
-                  <T text="ข่าวสารและกิจกรรม" />
-                </h2>
-                <p>
-                  <T text="ข่าวสาร กิจกรรม และประกาศจากคณะ" />
-                </p>
-              </div>
-              <TextLink href="/news">
-                <T text="ข่าวทั้งหมด" />
-              </TextLink>
-            </div>
-            <Suspense fallback={<ContentLoading name="ข่าวสาร" />}>
-              <News />
-            </Suspense>
-          </div>
-        </section>
         <FacebookSection />
         <AlbumSection />
       </div>

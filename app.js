@@ -1,51 +1,45 @@
-/* eslint-disable @typescript-eslint/no-require-imports -- cPanel Passenger loads app.js as CommonJS. */
-const { createServer } = require("node:http");
-const { existsSync } = require("node:fs");
+/* eslint-disable @typescript-eslint/no-require-imports -- Passenger loads CommonJS. */
+// Next's generated standalone server is the only HTTP server. Passenger binds
+// the first listen() call to its managed Unix socket (automatic integration).
+const { existsSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
 
-// Passenger's default entry point. Keep `npm start` for the normal Next server.
 const [major, minor] = process.versions.node.split(".").map(Number);
 if (major < 22 || (major === 22 && minor < 13)) {
-  throw new Error("SCI PSRU requires Node.js 22.13 or later.");
+  throw new Error(
+    "SCI PSRU requires Node.js >=22.13 with node:sqlite enabled.",
+  );
+}
+process.chdir(__dirname);
+process.env.NODE_ENV = "production";
+process.env.HOSTNAME = "127.0.0.1";
+const manifestPath = join(__dirname, "deployment.json");
+if (!existsSync(manifestPath) || !existsSync(join(__dirname, "server.js"))) {
+  throw new Error(
+    "Incomplete standalone package. Use npm run deploy:zip and extract the entire ZIP.",
+  );
+}
+const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+if (
+  manifest.platform !== process.platform ||
+  manifest.arch !== process.arch ||
+  manifest.node !== process.versions.node
+) {
+  throw new Error(
+    "Deployment runtime mismatch. Rebuild for this OS, architecture and exact Node.js version.",
+  );
 }
 if (!existsSync(join(__dirname, ".next", "BUILD_ID"))) {
   throw new Error(
-    "Build the application on this server with npm run build first.",
+    "Missing .next/BUILD_ID. Extract the complete standalone ZIP including dotfiles.",
   );
 }
-process.env.NODE_ENV = "production";
-const next = require("next");
-const port = Number(process.env.PORT || 3000);
-if (!Number.isInteger(port) || port < 1 || port > 65535) {
-  throw new Error("PORT must be an integer between 1 and 65535.");
+try {
+  require("node:sqlite");
+  require("sharp");
+} catch {
+  throw new Error(
+    "Native dependency unavailable: confirm Node.js node:sqlite, CPU architecture and Linux glibc compatibility.",
+  );
 }
-const application = next({ dev: false, dir: __dirname });
-const handle = application.getRequestHandler();
-
-application
-  .prepare()
-  .then(() => {
-    const server = createServer(async (request, response) => {
-      try {
-        await handle(request, response);
-      } catch {
-        console.error("SCI PSRU request failed.");
-        if (!response.headersSent) {
-          response.statusCode = 500;
-          response.end("Internal server error");
-        } else response.destroy();
-      }
-    });
-    server.on("error", () => {
-      console.error("SCI PSRU could not start its HTTP server.");
-      process.exit(1);
-    });
-    // Passenger intercepts listen() to use its managed socket; no public port is needed.
-    server.listen(port, "127.0.0.1", () => {
-      console.log("SCI PSRU production application ready.");
-    });
-  })
-  .catch(() => {
-    console.error("SCI PSRU could not prepare its production build.");
-    process.exit(1);
-  });
+require("./server.js");

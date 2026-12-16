@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 import { getPublicationConfig } from "./src/config/publication";
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["127.0.0.1", "localhost"],
   ...(process.env.STATIC_EXPORT === "true"
     ? { output: "export", trailingSlash: true, distDir: "out" }
-    : {}),
+    : { output: "standalone" }),
+  outputFileTracingIncludes: {
+    "/*": ["./src/lib/cms/schema.sql", "./node_modules/@img/**/*"],
+  },
   agentRules: false,
   experimental: {
     agentUpgrade: false,

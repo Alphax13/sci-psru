@@ -1,5 +1,25 @@
 # SCI PSRU Website V2.0 — Modern Digital Faculty
 
+## รันบนเครื่อง
+
+ทั้ง [Next.js พอร์ต 3000](http://127.0.0.1:3000/#news) และ [Laravel พอร์ต 3088](http://127.0.0.1:3088/#news) อ่านข่าวสาธารณะจาก WordPress ได้เองและรวมกับข่าวที่เผยแพร่ในฐานข้อมูลของแต่ละรุ่น หน้าแรกเลื่อนดู 24 ข่าวล่าสุดได้ทีละ 3 ข่าว เลือก “ข่าวทั้งหมด” เพื่อค้นหาทั้งคลัง ปิดเฉพาะการดึง WordPress ได้ด้วย `WORDPRESS_NEWS_ENABLED=false` ใน `.env.local` สำหรับ Next.js หรือ `backend/.env` สำหรับ Laravel
+
+กดปุ่มมุมขวาบนของภาพบัณฑิตเพื่อหยุดหรือเล่นอะตอมและเส้นแสงต่อ ใช้ปุ่ม Enter หรือ Space ได้ โมเดลหยุดวาดเมื่อเลื่อนพ้นจอ เมื่อเปิด Reduce Motion จะใช้ภาพนิ่งและซ่อนปุ่มนี้
+
+หน้าแรกโหลด Three.js แยกสำหรับโมเดลอะตอมเมื่อเบราว์เซอร์รองรับ WebGL 2 และอนุญาตการเคลื่อนไหว มี SVG สำรอง ใช้ Lenis ช่วยเลื่อนด้วยล้อเมาส์ในหน้าสาธารณะ ส่วนจอสัมผัสใช้การเลื่อนของเบราว์เซอร์ เปิด Reduce Motion ในระบบเพื่อปิดเอฟเฟกต์ ไม่มีค่า env หรือขั้นตอนติดตั้งเพิ่มบน cPanel
+
+รุ่น Laravel รวมข่าวเผยแพร่จาก WordPress และข่าวที่เขียนใน CMS ใหม่ใน [หน้าข่าว](http://127.0.0.1:3088/news/) อัตโนมัติ ข่าว WordPress เปิดบทความเดิมและแก้ไขที่ต้นทางเท่านั้น ตรวจการตั้งค่าและเส้นทางที่ต้องรักษาใน [คู่มือ cPanel](DEPLOYMENT.md)
+
+สำหรับเครื่องที่เตรียม `npm ci`, PHP 8.2+, `backend/vendor` จาก Composer, `backend/.env` และฐานข้อมูลท้องถิ่นพร้อมข้อมูลตั้งต้นแล้ว ให้ใช้ `npm run dev:php` เพื่อสร้างเว็บและเปิด [หน้าเว็บ](http://127.0.0.1:3088/) กับ [CMS Laravel](http://127.0.0.1:3088/admin/) ในพอร์ตเดียว ตรวจ [สถานะฐานข้อมูล](http://127.0.0.1:3088/sci-api/api/v1/health) ได้โดยไม่ต้องเปิดพอร์ต 8000 เพิ่ม ใช้ `npm run preview:php` เพื่อเปิดผล build เดิม หากแก้ frontend ให้หยุดด้วย Ctrl+C แล้วรัน `npm run dev:php` ใหม่
+
+หน้าแอดมินใช้รหัสผ่านอย่างเดียว รุ่น Laravel อ่าน `CMS_ADMIN_PASSWORD_HASH` (bcrypt) จาก `backend/.env` ส่วน `npm run dev` เปิด Next.js รุ่นเดิมที่พอร์ต 3000 ซึ่งอ่าน `CMS_ADMIN_HASH` จาก `.env.local` ตั้งผ่าน `npm run admin:setup` ทั้งสองรุ่นใช้ฐานข้อมูลแยกกัน ให้จัดการเนื้อหาสำหรับชุด PHP ที่พอร์ต 3088 เท่านั้น อย่าใช้ฐานข้อมูลหรือรหัส Production ในเครื่องทดสอบ
+
+**แนวทาง cPanel ปัจจุบัน:** static frontend ใน `frontend/` + Laravel12/PHP API ใน `backend/` + MySQL ตามระบบ ETMS ที่ผู้ใช้ให้ตรวจ ไม่ใช้ Node/Passenger บนโฮสต์ สร้างชุดทดสอบและแพ็กด้วย `npm run deploy:zip` หรือ `.\scripts\prepare-cpanel-deploy.ps1` ได้ `dist/sci-website-v2.zip` และ `deploy/science-psru/` ดู [DEPLOYMENT.md](DEPLOYMENT.md) สำหรับตำแหน่งไฟล์/env/phpMyAdmin/update/rollback
+
+`src/` และคำสั่ง dev/build แบบ Node เดิมยังเก็บไว้เพื่อรักษางานเดิมและเปรียบเทียบระหว่างย้ายระบบ ไม่ใช่ backend ที่ต้องอัปโหลดสำหรับชุด PHP ปัจจุบัน ข้อมูล CMS เดิมย้ายแยกด้วย `npm run cms:export-php -- --database ...` ไม่รวมข่าวร่าง/ฐานข้อมูลจริงไปกับ deployment ZIP
+
+อัปเดต dependencies ล่าสุดที่เข้ากันได้เมื่อ 15 ธันวาคม 2569: Lucide 1.92.0, React types 19.3.4, Prettier 3.10.3 และแพ็กเกจทางอ้อมใน lockfile ตรวจ registry แล้ว Next.js 16.5.1 / React 19.3.1 ยังเป็นรุ่นล่าสุด คง TypeScript 6.0.3 และ ESLint 9.39.5 แบบระบุรุ่นแน่นอนเพราะชุด lint ของ Next.js ยังไม่รองรับ major ใหม่ รายละเอียดและผลตรวจอยู่ใน [RELEASE.md](docs/RELEASE.md) และ [QA.md](docs/QA.md)
+
 ## ระบบจัดการเว็บไซต์และฐานข้อมูล SQLite
 
 เว็บอ่านข่าวจากฐานข้อมูลของตนเอง เปิด [คู่มือหลังบ้าน](docs/CMS.md) สำหรับการตั้งบัญชี การสำรองข้อมูล และข้อกำหนดโฮสติ้ง ข้อมูลในคู่มือการขึ้นระบบเดิมที่อ้างถึง WordPress และ static export เป็นประวัติของรุ่นก่อน
@@ -8,7 +28,9 @@ Phase1 หน้าแรก, Phase2 Smart News Center, Phase3 Curriculum Explor
 
 ต้นแบบเดิมเก็บที่ `index.html` สำหรับอ้างอิงเท่านั้น แอปใหม่เริ่มจาก `src/app` ไม่มีการ deploy หรือแก้เว็บไซต์เดิม
 
-สำหรับ cPanel ดู [docs/CPANEL.md](docs/CPANEL.md): ถ้าเปิด Meridian Web Apps สามารถ build/deploy ผ่าน UI ได้ ส่วน Application Manager / Passenger มี startup `app.js` และ source ZIP จาก `python scripts/package-cpanel.py` ไม่รวม secrets, Windows build หรือ node_modules ใช้ Node.js 22.13+ และ build บน Linux ก่อนลงทะเบียนบนโดเมนทดสอบ หากไม่มีทั้ง Terminal/SSH และ UI build จึงให้ผู้ดูแลช่วยขั้นตอน build
+สำหรับ **cPanel Passenger แบบไม่ใช้ SSH** ดู [DEPLOYMENT.md](DEPLOYMENT.md): ใช้ Next.js Standalone, build บน Linux ผ่าน GitHub Actions แล้วอัปโหลด `dist/sci-website-v2.zip` ด้วย File Manager รวม runtime node_modules/public/.next/static พร้อม `app.js` ไม่ต้อง npm install/build บนโฮสต์ ต้องยืนยัน Node รุ่นเต็ม/CPU/glibc ของ Passenger ก่อนสร้างชุดจริง ไม่รวมฐานข้อมูลหรือ secrets ใน ZIP ข้อมูลการติดตั้ง source ZIP รุ่นก่อนอยู่ docs/CPANEL.md
+
+`npm run deploy:zip` ใช้บน Linux x64/glibc พร้อม `HOSTING_NODE_VERSION` ตรงกับ Node ที่กำลัง build; มี native/HTTP/CMS browser tests และตรวจ ZIP หลัง extract ก่อนออก artifact เครื่อง Windows ตรวจได้ด้วย `npm run deploy:zip -- --local-validation` ซึ่งแยกไฟล์ไว้ `dist/local-validation/` และใช้บน Linux ไม่ได้ `/api/health` ตรวจ Node server/SQLite readiness โดยไม่เปิดเผยรายละเอียดภายใน
 
 ## การเลือกภาษา
 
@@ -18,7 +40,7 @@ Phase1 หน้าแรก, Phase2 Smart News Center, Phase3 Curriculum Explor
 
 ## เริ่มใช้งาน
 
-ใช้ Node.js22.13+ (ตรวจด้วย Node24.19.0) และ npm
+ใช้ Node.js22.13+ และ npm; รอบอัปเดตล่าสุดตรวจด้วย Node26.13.0 / npm11.20.0 ไม่ได้เปลี่ยน runtime ของโฮสต์
 
 ```powershell
 npm ci
@@ -51,6 +73,8 @@ npm run test:e2e
 ```
 
 Playwright ทดสอบ Chromium ที่ 320,375,768,1024,1440px, menu/focus/Escape, filters/search/empty, preview headers/SEO และ axe accessibility. เปลี่ยน URL ผ่าน PLAYWRIGHT_BASE_URL ได้ ผลรันทดสอบจริงและข้อจำกัดอยู่ [docs/QA.md](docs/QA.md)
+
+ทดสอบหลังบ้านกับฐาน SQLite ชั่วคราวด้วย `npm run test:cms` หลัง build โดยไม่เปลี่ยนฐานจริง หากไม่มี Chromium ของ Playwright แต่ติดตั้ง Chrome อยู่ ใช้ `$env:TEST_BROWSER='chrome'` ก่อนรันได้ ตั้ง `CAPTURE_ADMIN=true` และ `CAPTURE_ADMIN_DIR` เป็นโฟลเดอร์ที่มีอยู่เพื่อเก็บภาพหน้าจอ ชุดนี้ปิด auto-sync Facebook และแทน iframe วิดีโอด้วย fixture เพื่อไม่ให้บริการภายนอกกระทบการทดสอบ CMS
 
 ทดสอบระบบหลังบ้านหลังจาก build ด้วยฐานข้อมูลชั่วคราว
 
