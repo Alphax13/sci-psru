@@ -7,8 +7,15 @@ import { sections, sectionKey, states, fieldLabels } from "@/lib/cms/sections";
 import { site } from "@/config/site";
 import { Portrait } from "@/app/admin/portrait";
 import {
-  Plus,
-  SquarePen,
+  Newspaper,
+  Tags,
+  FileText,
+  Users,
+  GraduationCap,
+  Layers,
+  MessagesSquare,
+  Images,
+  History,
   Search,
   Menu,
   LogOut,
@@ -16,7 +23,28 @@ import {
   LockKeyhole,
 } from "lucide-react";
 import Image from "next/image";
-type Article = {
+import dynamic from "next/dynamic";
+import { Dashboard } from "./news-dashboard";
+import { ProgramForm, ProgramList } from "./programs-admin";
+import { PeopleAdmin, PersonContext, RoleFields } from "./people-admin";
+const NewsEditor = dynamic(() => import("./news-editor"), {
+  ssr: false,
+  loading: () => <p>กำลังโหลดตัวแก้ไข…</p>,
+});
+const icons: Record<string, typeof Newspaper> = {
+  news: Newspaper,
+  categories: Tags,
+  pages: FileText,
+  people: Users,
+  programs: GraduationCap,
+  services: Layers,
+  facebook: MessagesSquare,
+  album: Images,
+  audit: History,
+};
+export type Article = {
+  versions?: Record<string, { title: string; html: string }>;
+  thumbnail?: string;
   id: number;
   title: string;
   body: string;
@@ -29,12 +57,13 @@ type Article = {
   category_names: string[];
   updated_at: string;
 };
-type RecordRow = {
+export type RecordRow = {
   code: string;
   revision: number;
   data: Record<string, unknown>;
 };
 type ResponseData = {
+  notice?: string;
   items: (
     | Article
     | RecordRow
@@ -60,6 +89,14 @@ export default function Admin() {
     : "news";
   const edit = params.get("edit");
   const q = params.get("q") || "";
+  const listParams = new URLSearchParams({ section });
+  if (section === "people" || section === "programs") {
+    for (const field of ["group", "part", "subject", "q", "level"]) {
+      const value = params.get(field);
+      if (value) listParams.set(field, value);
+    }
+  }
+  const listUrl = "/admin/?" + listParams.toString();
   const [generation, setGeneration] = useState(0),
     [message, setMessage] = useState(""),
     [error, setError] = useState(""),
@@ -70,7 +107,7 @@ export default function Admin() {
     error: unauthorized,
     loading,
   } = useApi<ResponseData | null>(
-    `/admin?section=${section}&q=${encodeURIComponent(q)}&refresh=${generation}`,
+    `/admin?section=${section}&edit=${encodeURIComponent(edit || "")}&q=${encodeURIComponent(["news", "people", "programs"].includes(section) ? "" : q)}&refresh=${generation}`,
     null,
   );
   const refresh = () => setGeneration((n) => n + 1);
@@ -87,7 +124,7 @@ export default function Admin() {
       await mutate(endpoint, new FormData(e.currentTarget));
       setMessage(endpoint === "/login" ? "" : "บันทึกเรียบร้อยแล้ว");
       if (after) after();
-      else window.location.assign("/admin/?section=" + section + "&saved=1");
+      else window.location.assign(listUrl + "&saved=1");
     } catch (e) {
       setError(e instanceof Error ? e.message : "บันทึกไม่สำเร็จ");
     } finally {
@@ -101,11 +138,24 @@ export default function Admin() {
         <div className="cms-brand">
           <Image src="/images/faculty-logo.png" alt="" width={56} height={56} />
           <div>
-            <strong>{site.name}</strong>
-            <span>{site.university}</span>
+            <strong>{signedIn ? "SCI PSRU" : site.name}</strong>
+            <span>{signedIn ? "ระบบจัดการเว็บไซต์" : site.university}</span>
           </div>
         </div>
+        {signedIn && (
+          <form className="desk-search" action="/admin/">
+            <Search size={17} />
+            <input
+              type="search"
+              name="q"
+              defaultValue={q}
+              placeholder="ค้นหาข่าวในระบบ"
+              aria-label="ค้นหาข่าวในระบบ"
+            />
+          </form>
+        )}
         <div className="cms-tools">
+          {signedIn && <strong>ผู้ดูแลระบบ</strong>}
           <a href="/">
             <ExternalLink size={17} />
             ดูเว็บไซต์
@@ -162,11 +212,11 @@ export default function Admin() {
       ? (data.items as Article[]).find((r) => String(r.id) === edit)
       : undefined;
   return (
-    <main id="main" className="cms" lang="th">
+    <main id="main" className="cms desk" lang="th">
       {brand}
       <div className="container cms-grid">
         <nav className="cms-nav" aria-label="เมนูจัดการเว็บไซต์">
-          <h1>ระบบจัดการเว็บไซต์</h1>
+          <h1>เมนูหลัก</h1>
           <button
             className="cms-menu"
             aria-expanded={open}
@@ -180,183 +230,136 @@ export default function Admin() {
             id="cms-navigation"
             style={open ? { display: "flex" } : undefined}
           >
-            {Object.entries(tabs).map(([id, label]) => (
-              <a
-                key={id}
-                href={"/admin/?section=" + id}
-                aria-current={section === id ? "page" : undefined}
-              >
-                {label}
-              </a>
-            ))}
+            {Object.entries(tabs).map(([id, label]) => {
+              const Icon = icons[id];
+              return (
+                <div key={id}>
+                  {id === "pages" ? (
+                    <small>ข้อมูลคณะ</small>
+                  ) : id === "facebook" ? (
+                    <small>สื่อและกิจกรรม</small>
+                  ) : id === "audit" ? (
+                    <small>ระบบ</small>
+                  ) : null}
+                  <a
+                    key={id}
+                    href={"/admin/?section=" + id}
+                    aria-current={section === id ? "page" : undefined}
+                  >
+                    <Icon size={18} />
+                    {label}
+                  </a>
+                </div>
+              );
+            })}
           </div>
         </nav>
-        <section>
+        <section className={section === "news" && !edit ? "desk-overview" : ""}>
           {(message || params.get("saved")) && (
             <p role="status">{message || "บันทึกเรียบร้อยแล้ว"}</p>
           )}
           {error && <p role="alert">บันทึกไม่สำเร็จ {error} ข้อมูลที่กรอกยังอยู่</p>}
           {section === "news" && (
             <>
-              <h2>{edit ? (article ? "แก้ไขข่าว" : "เขียนข่าวใหม่") : "ข่าวสาร"}</h2>
-              {edit ? (
-                <form key={edit} onSubmit={(e) => submit(e, "/admin/news")}>
+              {edit && <h2>{article ? "แก้ไขข่าว" : "เขียนข่าวใหม่"}</h2>}
+              {edit && edit !== "new" && !article ? (
+                <p role="alert">ไม่พบข่าวที่แก้ไขได้</p>
+              ) : edit ? (
+                <form
+                  className="desk-form"
+                  key={edit}
+                  onSubmit={(e) => submit(e, "/admin/news")}
+                >
                   <input type="hidden" name="id" value={article?.id || ""} />
                   <input
                     type="hidden"
                     name="revision"
                     value={article?.revision || 0}
                   />
-                  <label>
-                    หัวข้อข่าว
-                    <input
-                      required
-                      name="title"
-                      defaultValue={article?.title || ""}
-                      maxLength={300}
-                    />
-                  </label>
-                  <label>
-                    หมวดข่าวหลัก
-                    <select
-                      name="category"
-                      defaultValue={article?.category || 8}
-                    >
+                  <NewsEditor article={article} />
+                  <div className="desk-options">
+                    <label>
+                      หมวดข่าวหลัก
+                      <select
+                        name="category"
+                        defaultValue={article?.category || 8}
+                      >
+                        {data.categories.map((c) => (
+                          <option value={c.id} key={c.id}>
+                            {c.name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <fieldset className="cms-extra">
+                      <legend>หมวดเพิ่มเติม (เลือกได้หลายหมวด)</legend>
                       {data.categories.map((c) => (
-                        <option value={c.id} key={c.id}>
+                        <label key={c.id}>
+                          <input
+                            type="checkbox"
+                            name="extra[]"
+                            value={c.id}
+                            defaultChecked={article?.extra.includes(c.id)}
+                          />
                           {c.name}
-                        </option>
+                        </label>
                       ))}
-                    </select>
-                  </label>
-                  <fieldset className="cms-extra">
-                    <legend>หมวดเพิ่มเติม (เลือกได้หลายหมวด)</legend>
-                    {data.categories.map((c) => (
-                      <label key={c.id}>
-                        <input
-                          type="checkbox"
-                          name="extra[]"
-                          value={c.id}
-                          defaultChecked={article?.extra.includes(c.id)}
-                        />
-                        {c.name}
-                      </label>
-                    ))}
-                  </fieldset>
-                  <label>
-                    เนื้อหาข่าว
-                    <textarea
-                      required
-                      name="body"
-                      rows={14}
-                      defaultValue={article?.body || ""}
-                      maxLength={80000}
-                    />
-                  </label>
-                  <label>
-                    ภาพปก
-                    <input
-                      type="file"
-                      name="photo"
-                      accept="image/jpeg,image/png,image/webp"
-                    />
-                  </label>
-                  {article?.photo && (
-                    <>
-                      <Image
-                        unoptimized
-                        width={400}
-                        height={240}
-                        src={apiBase + "/news/" + article.id + "/image"}
-                        alt={article.alt}
+                    </fieldset>
+
+                    <label>
+                      ภาพปก
+                      <input
+                        type="file"
+                        name="photo"
+                        accept="image/jpeg,image/png,image/webp"
                       />
-                      <label>
-                        <input type="checkbox" name="remove" value="1" />
-                        ลบภาพปก
-                      </label>
-                    </>
-                  )}
-                  <label>
-                    คำอธิบายภาพ
-                    <input
-                      name="alt"
-                      defaultValue={article?.alt || ""}
-                      maxLength={300}
-                    />
-                  </label>
-                  <label>
-                    สถานะ
-                    <select
-                      name="state"
-                      defaultValue={article?.state || "draft"}
-                    >
-                      {Object.entries(states).map(([id, label]) => (
-                        <option value={id} key={id}>
-                          {label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <button disabled={pending}>บันทึกข่าว</button>
-                  <a href="/admin/">ยกเลิก</a>
+                    </label>
+                    {article?.photo && (
+                      <>
+                        <Image
+                          unoptimized
+                          width={400}
+                          height={240}
+                          src={apiBase + "/admin/news/" + article.id + "/image"}
+                          alt={article.alt}
+                        />
+                        <label>
+                          <input type="checkbox" name="remove" value="1" />
+                          ลบภาพปก
+                        </label>
+                      </>
+                    )}
+                    <label>
+                      คำอธิบายภาพ
+                      <input
+                        name="alt"
+                        defaultValue={article?.alt || ""}
+                        maxLength={300}
+                      />
+                    </label>
+                    <label>
+                      สถานะ
+                      <select
+                        name="state"
+                        defaultValue={article?.state || "draft"}
+                      >
+                        {Object.entries(states).map(([id, label]) => (
+                          <option value={id} key={id}>
+                            {label}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <button disabled={pending}>บันทึกข่าว</button>
+                    <a href="/admin/">ยกเลิก</a>
+                  </div>
                 </form>
               ) : (
-                <>
-                  <div className="cms-heading">
-                    <a className="cms-primary" href="/admin/?edit=new">
-                      <Plus size={18} />
-                      เขียนข่าว
-                    </a>
-                    <Filter section={section} q={q} />
-                  </div>
-                  <table className="cms-news">
-                    <thead>
-                      <tr>
-                        <th scope="col">ลำดับ</th>
-                        <th scope="col">ชื่อข่าว</th>
-                        <th scope="col">หมวดข่าว</th>
-                        <th scope="col">สถานะ</th>
-                        <th scope="col">แก้ไขล่าสุด</th>
-                        <th scope="col">จัดการ</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {(data.items as Article[]).map((a) => (
-                        <tr key={a.id}>
-                          <td>{a.id}</td>
-                          <th scope="row">
-                            <a href={"/admin/?edit=" + a.id}>{a.title}</a>
-                          </th>
-                          <td>{a.category_names?.join(" · ")}</td>
-                          <td>
-                            <span className="cms-state" data-state={a.state}>
-                              {states[a.state]}
-                            </span>
-                          </td>
-                          <td>
-                            {a.updated_at &&
-                              new Date(
-                                a.updated_at.replace(" ", "T") + "Z",
-                              ).toLocaleString("th-TH", {
-                                timeZone: "Asia/Bangkok",
-                                dateStyle: "medium",
-                                timeStyle: "short",
-                              })}
-                          </td>
-                          <td>
-                            <a href={"/admin/?edit=" + a.id}>
-                              <SquarePen size={16} />
-                              แก้ไข
-                            </a>
-                            {a.state === "published" && (
-                              <a href={"/news/detail/?id=" + a.id}>เปิดข่าว</a>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </>
+                <Dashboard
+                  items={data.items as Article[]}
+                  q={q}
+                  notice={data.notice}
+                />
               )}
             </>
           )}
@@ -370,7 +373,7 @@ export default function Admin() {
                 </label>
                 <button disabled={pending}>เพิ่มหมวด</button>
               </form>
-              {data.categories.map((c) => (
+              {(data.items as ResponseData["categories"]).map((c) => (
                 <div key={c.id} className="cms-row">
                   {c.name}
                   <small>{c.count} ข่าวเผยแพร่</small>
@@ -421,43 +424,33 @@ export default function Admin() {
                   }
                 >
                   <input type="hidden" name="revision" value={row.revision} />
-                  {sections[key].fields.map((field) => (
-                    <label key={field}>
-                      {fieldLabels[field]}
-                      {field === "level" ? (
-                        <select
-                          name={field}
-                          defaultValue={String(row.data[field] || "bachelor")}
-                        >
-                          <option value="bachelor">ปริญญาตรี</option>
-                          <option value="master">ปริญญาโท</option>
-                          <option value="doctoral">ปริญญาเอก</option>
-                        </select>
-                      ) : field === "html" || field === "details" ? (
-                        <textarea
-                          name={field}
-                          rows={field === "html" ? 20 : 5}
-                          defaultValue={
-                            Array.isArray(row.data[field])
-                              ? (row.data[field] as string[]).join("\n")
-                              : String(row.data[field] ?? "")
-                          }
-                        />
+                  {key === "people" && <PersonContext row={row} />}
+                  {key === "programs" ? (
+                    <ProgramForm row={row} />
+                  ) : (
+                    sections[key].fields.map((field) =>
+                      field === "details" ? (
+                        <RoleFields key={field} row={row} />
                       ) : (
-                        <input
-                          name={field}
-                          defaultValue={String(row.data[field] ?? "")}
-                          type={
-                            field === "year"
-                              ? "number"
-                              : field === "email"
-                                ? "email"
-                                : "text"
-                          }
-                        />
-                      )}
-                    </label>
-                  ))}
+                        <label key={field}>
+                          {fieldLabels[field]}
+                          {field === "html" ? (
+                            <textarea
+                              name={field}
+                              rows={20}
+                              defaultValue={String(row.data[field] ?? "")}
+                            />
+                          ) : (
+                            <input
+                              name={field}
+                              type={field === "email" ? "email" : "text"}
+                              defaultValue={String(row.data[field] ?? "")}
+                            />
+                          )}
+                        </label>
+                      ),
+                    )
+                  )}
                   {key === "people" && (
                     <Portrait
                       current={
@@ -468,8 +461,12 @@ export default function Admin() {
                     />
                   )}
                   <button disabled={pending}>บันทึกการแก้ไข</button>
-                  <a href={"/admin/?section=" + key}>ยกเลิก</a>
+                  <a href={listUrl}>ยกเลิก</a>
                 </form>
+              ) : key === "programs" ? (
+                <ProgramList rows={records} initial={listParams} />
+              ) : key === "people" ? (
+                <PeopleAdmin rows={records} initial={listParams} />
               ) : (
                 <>
                   <Filter section={section} q={q} />

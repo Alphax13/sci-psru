@@ -40,7 +40,7 @@ export function ResearchSection({
             <T text="ข่าววิจัยจากคณะ" />
           </h3>
           {result.items.length ? (
-            result.items.map((n) => (
+            result.items.slice(0, 5).map((n) => (
               <a className="research-story" key={n.id} href={n.url}>
                 {n.title}
                 <ArrowUpRight size={21} aria-hidden="true" />

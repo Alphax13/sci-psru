@@ -66,14 +66,13 @@ test("next, previous, thumbnails and keyboard change the selected photo and orig
   );
 });
 
-test("play advances slides and hovering the photo pauses until explicitly restarted", async ({
+test("autoplay advances slides and pauses until explicitly restarted", async ({
   page,
 }) => {
+  await page.clock.install();
   await page.goto("/");
   const album = page.locator("#album");
   await album.scrollIntoViewIfNeeded();
-  await page.clock.install();
-  await album.getByRole("button", { name: "เล่นสไลด์โชว์", exact: true }).click();
   await expect(
     album.getByRole("button", { name: "หยุดสไลด์โชว์", exact: true }),
   ).toBeVisible();
@@ -81,7 +80,7 @@ test("play advances slides and hovering the photo pauses until explicitly restar
   await expect(
     album.locator(".album-thumbnails [aria-current=true]"),
   ).toHaveAttribute("aria-label", "แสดงภาพที่ 2");
-  await album.locator(".album-stage").hover();
+  await album.locator(".album-play").click();
   await expect(
     album.getByRole("button", { name: "เล่นสไลด์โชว์", exact: true }),
   ).toBeVisible();

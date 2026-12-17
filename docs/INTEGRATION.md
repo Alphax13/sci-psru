@@ -2,7 +2,7 @@
 
 ## ข่าวใน Laravel วันที่ 16 ธันวาคม 2569
 
-WordPressNews อ่าน GET สาธารณะจาก https://science.psru.ac.th/wp-json/wp/v2/posts โดยใช้ status=publish, per_page=100, page และ _embed=wp:featuredmedia,wp:term ไม่ส่ง credential ไม่ตาม redirect ตรวจ X-WP-TotalPages จำกัด 10 หน้า 4 MiB ต่อหน้า timeout 12 วินาทีต่อครั้งและงบรวมประมาณ 24 วินาที ข้ามข่าว protected และลิงก์นอกโดเมน ดึง title/excerpt เป็นข้อความ date_gmt เป็น UTC และภาพจาก uploads เท่านั้น ใช้ id ติดลบในรายการเพื่อแยกจาก CMS เช่น -4920 เปิดผ่าน url ต้นฉบับ ไม่ใช้ API รายละเอียดข่าวท้องถิ่น
+WordPressNews อ่าน GET สาธารณะจาก https://science.psru.ac.th/wp-json/wp/v2/posts โดยใช้ status=publish, per_page=100, page และ _embed=wp:featuredmedia,wp:term ไม่ส่ง credential ไม่ตาม redirect ตรวจ X-WP-TotalPages จำกัด 10 หน้า 4 MiB ต่อหน้า timeout 12 วินาทีต่อครั้งและงบรวมประมาณ 24 วินาที ข้ามข่าว protected และลิงก์นอกโดเมน ดึง title/excerpt เป็นข้อความ date_gmt เป็น UTC และภาพจาก uploads เท่านั้น ใช้ id ติดลบในรายการเพื่อแยกจาก CMS เช่น -4920 เปิด /news/detail/?id=-4920 ผ่าน API /sci-api/api/v1/news/-4920 ซึ่งอ่าน GET /wp-json/wp/v2/posts/4920?_fields=id,status,content เฉพาะข่าวสาธารณะในรายการ ตรวจรหัสและ content.protected ก่อนแปลงเป็นข้อความและองค์ประกอบที่อนุญาต แคชตาม CONTENT_REVALIDATE_SECONDS จำกัด 4 MiB และ 12 วินาที ไม่ตาม redirect และไม่ส่งข้อมูลรับรอง รูปและเอกสารยังอ้างอิงต้นทาง
 
 FacultyStore รวมตามวันที่กับ CMS เฉพาะ published ที่ site/news/categories โดยอิงรหัสหมวดเดิมของคณะ หมวด 7 คือวิจัย ค้น WordPress จากชื่อและคำย่อ CMS จากชื่อและเนื้อหา เก็บแคชเฉพาะข้อมูลแสดงผลตาม CONTENT_REVALIDATE_SECONDS ปกติ 900 วินาที เมื่อขัดข้องลองอีกครั้งหลัง 60 วินาที ใช้ผลเดิมได้สูงสุด 48 ชั่วโมงพร้อม checkedAt และ message ไม่คัดลอกลงตารางบทความ ตรวจจริงพบ 108 ข่าว 14 ข่าววิจัย ยังต้องยืนยัน routing บน cPanel เมื่อเปลี่ยนเว็บ
 
@@ -28,7 +28,25 @@ FacultyStore รวมตามวันที่กับ CMS เฉพาะ p
 
 ฐาน SQLite ต้องย้าย/สำรองแยกและตั้ง CMS_DATABASE=/web/science/app-data/sci-website-v2/faculty.sqlite พร้อม parent writable ไม่รวม DB หรือ secret env ใน artifact ค่า SITE_URL/SITE_INDEXABLE ต้องสอดคล้องระหว่าง build/runtime เพราะ Next serialize config/headers; การเปลี่ยนโดเมน/indexing ต้อง rebuild Health check คืนสถานะ DB แบบ generic ไม่แสดง path/secret และไม่รับรอง upstream services
 
-## Facebook sync — 15 ธันวาคม 2569
+## บุคลากรและหลักสูตรใน Laravel
+
+หน้าบุคลากรจัดหัวข้อจาก group และ section สำหรับสายวิชาการใช้สาขาวิชาบรรทัดแรกของ details ช่องตำแหน่งและระดับบันทึกเป็น position และ rank ในข้อมูลบุคลากร พร้อมสร้าง details สำหรับหน้าสาธารณะ ข้อมูลเดิมอ่านได้โดยไม่ต้องย้ายฐาน
+
+หน้าแก้ไขหลักสูตรเดิมใช้รหัสเดียวกันใน faculty_content ส่วน programs, details และ documents โดยบันทึกพร้อมกันและตรวจ revision ของ programs ใช้ slug เดิมสำหรับหน้า static ลิงก์เอกสารที่แก้ใหม่แสดงสถานะรอตรวจสอบ ไม่ยืนยันการเปิดรับสมัครโดยอัตโนมัติ
+
+## ข่าวหลายภาษาใน Laravel
+
+คำขอ POST /sci-api/api/v1/admin/news รับ versions[th|en|zh-CN][title|html] เฉพาะแอดมินที่มีเซสชันและ CSRF ที่ถูกต้อง ระบบกรอง HTML ด้วย HTMLPurifier แล้วเก็บใน faculty_content หมวด news_versions ใช้ code ตรงกับรหัสข่าว บันทึกในธุรกรรมเดียวกับ faculty_articles และตรวจ revision เดิม ใช้ภาษาไทยเป็นหลักเมื่อมี หากไม่มีใช้ภาษาแรกที่กรอก ไม่แปลข้อความอัตโนมัติ API รายการข่าวเผยแพร่เฉพาะชื่อกับคำย่อในแต่ละภาษา ส่วนรายละเอียดส่งเนื้อหา HTML ที่กรองแล้วด้วย
+
+## Facebook บน Laravel และ XAMPP — 17 ธันวาคม 2569
+
+ทดสอบจริงกับ XAMPP แล้ว เมื่อ Meta ตอบ HTTP 400 รหัส 12 สำหรับ username ที่ /me และมี FACEBOOK_PAGE_ID เป็นตัวเลข ระบบขอ id,username,access_token สำหรับเพจที่กำหนดเท่านั้น ตรวจรหัสและชื่อเพจก่อนอ่าน published_posts โทเคนที่ได้อยู่ในหน่วยความจำเฉพาะรอบนั้น หากโทเคนต้นทางหมดอายุต้องเปลี่ยนใน backend/.env
+
+กำหนด FACEBOOK_PAGE_ACCESS_TOKEN เฉพาะใน backend/.env และ FACEBOOK_AUTO_SYNC=true ใช้ FACEBOOK_PAGE_ID เพื่อจำกัดเพจเพิ่มเติม ระบบตรวจชื่อเพจ science.psru.ac.th และเลือกโพสต์สาธารณะจาก published_posts ใน Graph API รุ่นที่ตั้งไว้เท่านั้น ห้ามใส่โทเคนใน frontend
+
+หน้าแรกอ่าน GET /sci-api/api/v1/facebook เมื่อเปิดหน้า ทุก 60 วินาทีขณะแท็บแสดงอยู่ และเมื่อกลับมาที่แท็บ ใน APP_ENV=local การอ่านนี้จะลองซิงก์หากถึงรอบ โดยใช้ lock ร่วมและเว้นอย่างน้อย 120 วินาที บนเซิร์ฟเวอร์ต้องตั้ง cron ให้รัน php artisan schedule:run ทุกนาทีจาก backend ระบบใช้ MySQL เก็บผลล่าสุดและเวลา checkedAt เมื่อดึงไม่สำเร็จจะคงรายการเดิมและระบุ failed การดึงเป็นรอบไม่รับประกันเวลาเผยแพร่ทันที
+
+## Facebook sync รุ่น SQLite — 15 ธันวาคม 2569
 
 คง server-only Graph adapter เดิม ใช้ Page token ผ่าน Authorization header, ตรวจ Page ID/username เทียบเพจคณะ และอ่าน published_posts จำกัด10รายการ ตรวจ schema/URL/สถานะ published, hidden และ privacy ก่อนลง SQLite; ไม่เพิ่ม endpoint หรือสิทธิ์ใหม่ รูปอ่านเฉพาะ HTTPS subdomains ของ fbcdn.net พร้อม timeout/byte/pixel limits แล้วแปลงเป็น local WebP
 

@@ -13,9 +13,10 @@ Route::prefix('api/v1')->group(function () {
     Route::get('health', [FacultyController::class, 'health']);
     Route::get('sitemap.xml', [FacultyController::class, 'sitemap']);
     Route::get('site', [FacultyController::class, 'state']);
+    Route::get('facebook', [FacultyController::class, 'facebook']);
     Route::get('categories', [FacultyController::class, 'categories']);
     Route::get('news', [FacultyController::class, 'news']);
-    Route::get('news/{id}', [FacultyController::class, 'article'])->whereNumber('id');
+    Route::get('news/{id}', [FacultyController::class, 'article'])->where('id', '-?[1-9][0-9]{0,17}');
     Route::get('news/{id}/image', [FacultyController::class, 'image'])->whereNumber('id');
     Route::get('media/{code}', [FacultyController::class, 'media'])->where('code', '[A-Za-z0-9_-]+');
     Route::get('csrf', [FacultyController::class, 'csrf']);
@@ -23,6 +24,7 @@ Route::prefix('api/v1')->group(function () {
     Route::post('logout', [FacultyController::class, 'logout']);
     Route::get('admin', [FacultyController::class, 'admin']);
     Route::post('admin/news', [FacultyController::class, 'saveArticle']);
+    Route::get('admin/news/{id}/image', [FacultyController::class, 'previewImage'])->whereNumber('id');
     Route::post('admin/categories', [FacultyController::class, 'saveCategory']);
     Route::post('admin/content/{section}/{code}', [FacultyController::class, 'saveRecord']);
     Route::post('admin/facebook/{code}/visibility', [FacultyController::class, 'toggle']);

@@ -46,12 +46,6 @@ export default async function FacultyPage({ params }: Props) {
     page.path === "/about/board" ? parseCommittees(page.html) : null;
   const isAbout =
     page.path.startsWith("/about/") || page.path === "/public-information";
-  const checked = result.checkedAt
-    ? new Intl.DateTimeFormat("th-TH", {
-        dateStyle: "long",
-        timeZone: "Asia/Bangkok",
-      }).format(new Date(result.checkedAt))
-    : null;
   return (
     <main id="main" tabIndex={-1} className="faculty-page">
       <div className="faculty-intro">
@@ -113,10 +107,6 @@ export default async function FacultyPage({ params }: Props) {
               dangerouslySetInnerHTML={{ __html: page.html }}
             />
           )}
-          <p className="faculty-source-note">
-            <T text="ข้อมูลจากเว็บไซต์คณะ · นำเข้าเมื่อ" /> {checked}{" "}
-            <T text="· แสดงตามข้อมูลที่เผยแพร่ ณ วันที่นำเข้า" />
-          </p>
           {page.kind === "gallery" && (
             <Link className="text-link" href="/gallery">
               <T text="กลับไปภาพกิจกรรมทั้งหมด" />

@@ -101,12 +101,14 @@ test("personnel accessibility, source attribution and preview metadata", async (
       .analyze();
     expect(result.violations).toEqual([]);
   }
-  await expect(page.locator(".personnel-freshness")).toContainText("ดึงข้อมูลเมื่อ");
+  await expect(page.locator(".personnel-freshness")).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText("ดึงข้อมูลเมื่อ");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     "content",
     /noindex/,
   );
+  await page.goto("/personnel/?group=all");
   await expect(
-    page.locator('.personnel-sources a[href^="https://science.psru.ac.th/"]'),
+    page.locator('.personnel-section-heading a[href^="https://science.psru.ac.th/"]'),
   ).toHaveCount(4);
 });

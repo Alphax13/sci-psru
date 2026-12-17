@@ -3,6 +3,7 @@
 return [
     'wordpress_enabled' => env('WORDPRESS_NEWS_ENABLED', true),
     'admin_hash' => env('CMS_ADMIN_PASSWORD_HASH', ''),
+    'database_admin' => env('CMS_DATABASE_ADMIN', false),
     'frontend_url' => env('FRONTEND_URL', 'https://science.psru.ac.th'),
     'api_prefix' => env('CMS_PUBLIC_PREFIX', '/sci-api'),
     'facebook_token' => env('FACEBOOK_PAGE_ACCESS_TOKEN'),

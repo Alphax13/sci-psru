@@ -1,5 +1,5 @@
 "use client";
-import { T, useTranslate } from "@/components/language";
+import { T, useTranslate, useLanguage } from "@/components/language";
 import { useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ImageIcon } from "lucide-react";
@@ -28,13 +28,15 @@ export function NewsCenter({ result }: { result: ContentResult<NewsItem> }) {
   );
   const pages = Math.ceil(filtered.length / 3);
   const current = page < pages ? page : 0;
-  const items = filtered.slice(current * 3, current * 3 + 3);
+  const language = useLanguage();
+  const items = filtered
+    .slice(current * 3, current * 3 + 3)
+    .map((item) => ({ ...item, ...item.versions?.[language] }));
   return (
     <>
       {result.message && result.state !== "unavailable" && (
         <p role="status">
           {result.message}{" "}
-          {result.checkedAt && dateFormat.format(new Date(result.checkedAt))}
         </p>
       )}
       <div className="news-toolbar">

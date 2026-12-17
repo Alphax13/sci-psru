@@ -33,6 +33,9 @@
   "dependencies": {
     "@fontsource-variable/noto-sans-thai": "^5.3.1",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
     "domhandler": "^6.0.1",
     "he": "^2.0.0",
     "htmlparser2": "^12.0.0",

@@ -12,12 +12,16 @@ for (const file of [
 }
 const php =
   process.env.PHP_BINARY ||
-  (existsSync(".tools/php/php.exe") ? resolve(".tools/php/php.exe") : "php");
+  (existsSync(".tools/php/php.exe") ? resolve(".tools/php/php.exe") :
+    process.platform === "win32" && existsSync("C:/xampp/php/php.exe") ? "C:/xampp/php/php.exe" : "php");
+const extensions = php === "C:/xampp/php/php.exe" &&
+  !spawnSync(php, ["-m"], { encoding: "utf8" }).stdout?.match(/^gd\s*$/mi)
+  ? ["-d", "extension=gd"] : [];
 const address = "127.0.0.1:3088";
 console.log(`Local Laravel CMS: http://${address}/admin/`);
 const result = spawnSync(
   php,
-  ["-S", address, "-t", "frontend/out", "scripts/php-preview-router.php"],
+  [...extensions, "-S", address, "-t", "frontend/out", "scripts/php-preview-router.php"],
   {
     stdio: "inherit",
     env: {

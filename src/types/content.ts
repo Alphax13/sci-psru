@@ -19,6 +19,7 @@ export type ContentResult<T> = {
   message: string | null;
 };
 export type NewsItem = {
+  versions?: Record<string, { title: string; excerpt: string; html?: string }>;
   id: number;
   title: string;
   excerpt: string;
@@ -47,6 +48,12 @@ export type ProgramDocument = {
   bytes: number;
 };
 export type ProgramDetails = Program & {
+  englishName?: string | null;
+  degree?: string | null;
+  duration?: string | null;
+  credits?: number | null;
+  eligibility?: string | null;
+  contact?: string | null;
   slug: string;
   overview: string | null;
   overviewPage: number | null;

@@ -34,11 +34,27 @@ class FacultyTest extends TestCase
             ->assertJsonPath('news.items.0.title','Science & News')->assertJsonPath('news.items.0.image',null)
             ->assertJsonPath('news.items.0.excerpt','Research')->assertJsonPath('researchNews.items.1.id',1);
         $this->getJson('/api/v1/news?q=science&category=7')->assertJsonCount(2,'items');
+        $this->admin()->getJson('/api/v1/admin?section=news')->assertJsonCount(3,'items')
+            ->assertJsonPath('items.0.id',-1)->assertJsonPath('items.1.id',1);
         $this->assertSame(-5,app(\App\Services\FacultyStore::class)->news(['page'=>3],1)['items'][0]['id']);
         Http::assertSentCount(2);
         $this->travel(20)->minutes();
         $this->getJson('/api/v1/news')->assertJsonCount(3,'items')->assertJsonPath('state','cached')
             ->assertJsonPath('message',fn($message)=>is_string($message));
+    }
+
+    public function test_facebook_resolves_only_configured_page_and_uses_its_token(): void
+    {
+        config(['faculty.facebook_token'=>'user-fixture','faculty.facebook_page_id'=>'123']);
+        Http::fake([
+            'https://graph.facebook.com/*/me?*'=>Http::response(['error'=>['code'=>12]],400),
+            'https://graph.facebook.com/*/123?*'=>Http::response(['id'=>'123','username'=>'science.psru.ac.th','access_token'=>'page-fixture']),
+            'https://graph.facebook.com/*/123/published_posts?*'=>Http::response(['data'=>[]]),
+        ]);
+        $sync=app(\App\Services\FacebookSync::class);
+        $this->assertSame('empty',$sync->run(true));
+        Http::assertSent(fn ($r)=>str_contains($r->url(),'/123/published_posts?') && $r->hasHeader('Authorization','Bearer page-fixture'));
+        $this->assertStringNotContainsString('page-fixture',json_encode($sync->status()));
     }
 
     public function test_facebook_sync_keeps_only_public_posts_and_withdraws_successful_empty_results(): void
@@ -47,7 +63,11 @@ class FacultyTest extends TestCase
         $post=['id'=>'123_456','message'=>'Public fixture','created_time'=>'2026-12-15T01:00:00+0000','permalink_url'=>'https://www.facebook.com/123/posts/456','full_picture'=>null,'is_published'=>true,'is_hidden'=>false,'privacy'=>['value'=>'EVERYONE']];
         Http::fake(fn($r)=>str_contains($r->url(),'/me?')?Http::response(['id'=>'123','username'=>'science.psru.ac.th']):Http::response(['data'=>[$post]]));
         $sync=app(\App\Services\FacebookSync::class);
-        $this->assertSame('success',$sync->run(true));
+        config(['faculty.facebook_auto_sync'=>true]);
+        $this->assertSame('success',$sync->run());
+        $this->assertSame('busy',$sync->run());
+        $this->getJson('/api/v1/facebook')->assertOk()->assertJsonCount(1,'items')
+            ->assertJsonPath('items.0.title','Public fixture')->assertJsonPath('automatic',true);
         $this->getJson('/api/v1/site')->assertJsonCount(1,'facebook.items')->assertJsonPath('facebook.items.0.title','Public fixture');
         Http::swap(new \Illuminate\Http\Client\Factory);
         Http::fake(fn($r)=>str_contains($r->url(),'/me?')?Http::response(['id'=>'123','username'=>'science.psru.ac.th']):Http::response(['data'=>[]]));
@@ -55,6 +75,8 @@ class FacultyTest extends TestCase
         $this->getJson('/api/v1/site')->assertJsonCount(0,'facebook.items');
         Http::swap(new \Illuminate\Http\Client\Factory);
         Http::fake(fn()=>Http::response([],403));$this->assertSame('error',$sync->run(true));
+        $this->getJson('/api/v1/facebook')->assertJsonPath('failed',true)
+            ->assertJsonPath('checkedAt',fn ($date)=>is_string($date));
         $this->getJson('/api/v1/site')->assertJsonCount(0,'facebook.items');
     }
 
@@ -101,6 +123,48 @@ class FacultyTest extends TestCase
         $this->getJson('/api/v1/news')->assertJsonCount(0, 'items');
     }
 
+    public function test_multilingual_article_filters_html_and_keeps_translations_private_until_publication(): void
+    {
+        $payload = ['category'=>8, 'state'=>'draft', 'versions'=>[
+            'th'=>['title'=>'ข่าวทดสอบ','html'=>'<p><strong>ทดสอบ</strong></p>'],
+            'en'=>['title'=>'Sample','html'=>'<p onclick="bad()">Text<script>alert(1)</script></p>'],
+            'zh-CN'=>['title'=>'新闻','html'=>'<h2>科学</h2>'],
+        ]];
+        $id = $this->admin()->postJson('/api/v1/admin/news', $payload)->assertOk()->json('id');
+        $this->getJson('/api/v1/news/'.$id)->assertNotFound();
+        $this->admin()->getJson('/api/v1/admin?section=news&edit='.$id)
+            ->assertJsonPath('items.0.versions.en.html', '<p>Text</p>');
+        $this->admin()->postJson('/api/v1/admin/news', [...$payload,'id'=>$id,'revision'=>1,'state'=>'published'])->assertOk();
+        $this->getJson('/api/v1/news/'.$id)->assertJsonPath('versions.zh-CN.html','<h2>科学</h2>');
+        $this->getJson('/api/v1/news?q=Sample')->assertJsonPath('items.0.versions.en.title','Sample')
+            ->assertJsonMissingPath('items.0.versions.en.html');
+    }
+
+    public function test_program_details_and_staff_fields_are_shared_with_public_directory(): void
+    {
+        $admin=$this->admin();
+        $rows=$admin->getJson('/api/v1/admin?section=programs')->assertOk()->json('items');
+        $row=collect($rows)->firstWhere('code','u1');
+        $p=$row['data'];
+        $doc=$p['document'];
+        $data=['revision'=>$row['revision'],'programForm'=>1,'level'=>$p['level'],'year'=>$p['year'],'name'=>$p['name'],
+            'url'=>$p['url'],'overview'=>'Test overview','careerPaths'=>"First\nSecond",'credits'=>123,'duration'=>'Test duration',
+            'viewerUrl'=>$doc['viewerUrl'],'directPdf'=>$doc['pdfUrl'],'documentTitle'=>$doc['title']];
+        $admin->postJson('/api/v1/admin/content/programs/u1',['viewerUrl'=>'https://example.org/test']+$data)->assertStatus(422);
+        $admin->postJson('/api/v1/admin/content/programs/u1',$data)->assertOk();
+        $admin->postJson('/api/v1/admin/content/programs/u1',$data)->assertStatus(409);
+        $admin->postJson('/api/v1/admin/content/people/support-1',[
+            'revision'=>1,'structuredRole'=>1,'name'=>'Test','position'=>'Staff','rank'=>'Senior','details'=>'',
+        ])->assertOk();
+        $site=$this->getJson('/api/v1/site')->assertOk()->json();
+        $actual=collect($site['programs']['items'])->firstWhere('id','u1');
+        $this->assertSame(['First','Second'],$actual['careerPaths']);
+        $this->assertSame(123,$actual['credits']);
+        $this->assertSame('checked',$actual['document']['status']);
+        $person=collect($site['personnel']['items'])->firstWhere('id','support-1');
+        $this->assertSame(['ตำแหน่ง : Staff','ระดับ : Senior'],$person['details']);
+    }
+
     public function test_invalid_image_preserves_database_and_does_not_publish(): void
     {
         $this->admin()->post('/api/v1/admin/news', ['title' => 'invalid', 'body' => 'body', 'category' => 8, 'state' => 'published', 'alt' => 'image', 'photo' => UploadedFile::fake()->createWithContent('bad.png', 'not an image')], ['Accept' => 'application/json'])->assertStatus(422);
@@ -123,8 +187,12 @@ class FacultyTest extends TestCase
         Http::fake(['sciplatform.psru.ac.th/*' => Http::response(['data' => [['private' => 'fixture']], 'pagination' => []])]);
         $this->getJson('/api/v1/tqf')->assertJsonPath('state', 'unavailable')->assertJsonCount(0, 'items');
         $html = '<h1>ผลงานวิจัย</h1><form><input name="q"><select name="year"><option value="2026">2026</option></select><select name="index"><option value="TCI1">TCI กลุ่ม 1</option></select></form><a href="/research/cmtest00000000000000000001"><div><span>TCI กลุ่ม 1</span><span>2026</span></div><h3>Public title</h3><p>Journal</p><div>private@example.invalid</div></a>';
+        $html = '<template id="B:0"></template><div hidden id="S:0"><template id="P:1"></template></div>'
+            .'<div hidden id="S:1">'.$html.'</div><script>$RS("S:1","P:1");$RC("B:0","S:0")</script>'
+            .'<div hidden><a href="/research/cmtest00000000000000000002"><h3>Hidden</h3></a></div>';
         Http::fake(['sci-tech-research-portal.vercel.app/*' => Http::response($html,200,['Content-Type'=>'text/html; charset=utf-8'])]);
         $response = $this->getJson('/api/v1/research')->assertOk()->assertJsonPath('items.0.title','Public title');
+        $response->assertJsonCount(1,'items');
         $this->assertStringNotContainsString('private@example.invalid',$response->getContent());
     }
 }

@@ -39,6 +39,7 @@ export function ProgramDetail({ program }: { program: ProgramDetails }) {
           <T text={programLevels[program.level]} />
         </span>
         <h1>{program.name}</h1>
+        {program.englishName && <p lang="en">{program.englishName}</p>}
         <p>
           <CalendarDays size={18} aria-hidden="true" />
           <T text="ปีหลักสูตร พ.ศ." /> {program.year}
@@ -56,7 +57,7 @@ export function ProgramDetail({ program }: { program: ProgramDetails }) {
             </h2>
             {program.overview ? (
               <>
-                <p>{program.overview}</p>
+                <p className="whitespace-pre-line">{program.overview}</p>
                 <SourcePage program={program} page={program.overviewPage} />
               </>
             ) : (
@@ -99,6 +100,20 @@ export function ProgramDetail({ program }: { program: ProgramDetails }) {
               </p>
             )}
           </section>
+          {program.eligibility && (
+            <section className="program-detail-section">
+              <h2>คุณสมบัติผู้สมัคร</h2>
+              <p className="whitespace-pre-line">{program.eligibility}</p>
+            </section>
+          )}
+          {program.contact && (
+            <section className="program-detail-section">
+              <h2>ติดต่อหลักสูตร</h2>
+              <p className="whitespace-pre-line wrap-anywhere">
+                {program.contact}
+              </p>
+            </section>
+          )}
           <section
             className="program-detail-section"
             aria-labelledby="documents-title"
@@ -159,6 +174,24 @@ export function ProgramDetail({ program }: { program: ProgramDetails }) {
             <T text="ข้อมูลหลักสูตร" />
           </h2>
           <dl>
+            {program.degree && (
+              <div>
+                <dt>ชื่อปริญญา</dt>
+                <dd>{program.degree}</dd>
+              </div>
+            )}
+            {program.duration && (
+              <div>
+                <dt>ระยะเวลาศึกษา</dt>
+                <dd>{program.duration}</dd>
+              </div>
+            )}
+            {program.credits && (
+              <div>
+                <dt>หน่วยกิตรวม</dt>
+                <dd>{program.credits} หน่วยกิต</dd>
+              </div>
+            )}
             <div>
               <dt>
                 <GraduationCap size={18} aria-hidden="true" />

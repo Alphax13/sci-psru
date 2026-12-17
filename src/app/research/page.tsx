@@ -74,19 +74,7 @@ export default async function ResearchPage({ searchParams }: Props) {
         query={query}
         result={result}
       />
-      {staticExport && (
-        <p className="research-query-note">
-          <T text="ผลงานด้านล่างเป็นสำเนา ณ เวลาสร้างเว็บไซต์ การค้นหาและข้อมูลล่าสุดเปิดที่พอร์ทัลคณะ" />
-        </p>
-      )}
-      <ResearchResults
-        query={query}
-        result={
-          staticExport
-            ? { ...result, pages: [], message: "สำเนาผลงาน ณ เวลาสร้างเว็บไซต์" }
-            : result
-        }
-      />
+      <ResearchResults query={query} result={staticExport ? {...result,pages:[]} : result} />
       <ResearchResources />
       <ResearchNews result={news} />
     </main>

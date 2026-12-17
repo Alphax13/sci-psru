@@ -47,6 +47,97 @@ class WordPressNews
         }
     }
 
+    public function article(int $id): array
+    {
+        $archive = $this->read();
+        $items = array_column($archive['items'], null, 'id');
+        $item = $items[-$id] ?? null;
+        abort_unless($item, $archive['message'] ? 503 : 404);
+        $item['url'] = '/news/detail/?id=-'.$id;
+        $key = 'faculty.wp.article.'.$id;
+        $content = Cache::get($key);
+        if ($content === null) {
+            try {
+                $response = Http::acceptJson()->withoutRedirecting()->connectTimeout(4)->timeout(12)
+                    ->withOptions(['curl' => PHP_OS_FAMILY === 'Windows' ? [CURLOPT_SSL_OPTIONS => CURLSSLOPT_NATIVE_CA] : [],
+                        'progress' => static function ($total, $received) {
+                            if (max($total, $received) > 4194304) {
+                                throw new RuntimeException('Oversized article');
+                            }
+                        }])
+                    ->get(self::ORIGIN.'/wp-json/wp/v2/posts/'.$id, ['_fields' => 'id,status,content']);
+            } catch (\Throwable) {
+                abort(503);
+            }
+            abort_if(in_array($response->status(), [401,403,404], true), 404);
+            abort_unless($response->ok() && str_starts_with($response->header('Content-Type') ?? '', 'application/json'), 503);
+            $post = $response->json();
+            abort_unless(($post['id'] ?? null) === $id && ($post['status'] ?? '') === 'publish'
+                && ($post['content']['protected'] ?? true) === false, 404);
+            $html = $post['content']['rendered'] ?? null;
+            abort_unless(is_string($html) && strlen($html) <= 4194304, 503);
+            $links = [];
+            foreach ($items as $story) {
+                $links[rtrim(rawurldecode($story['url']), '/')] = '/news/detail/?id='.$story['id'];
+            }
+            $doc = new \DOMDocument();
+            $doc->loadHTML('<html><head><meta charset="utf-8"></head><body>'.$html.'</body></html>',
+                LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING);
+            $content = $this->blocks($doc->getElementsByTagName('body')->item(0), $links);
+            Cache::put($key, $content, config('faculty.cache_seconds'));
+        }
+
+        return $item + ['content' => $content];
+    }
+
+    // Return only text, known elements and validated URLs. Never forward HTML attributes.
+    private function blocks(\DOMNode $parent, array $links, int $depth = 0): array
+    {
+        $result = [];
+        foreach ($parent->childNodes as $node) {
+            if ($node instanceof \DOMText) {
+                $result[] = $node->textContent;
+                continue;
+            }
+            if (!$node instanceof \DOMElement || $depth > 32) {
+                continue;
+            }
+            $tag = $node->tagName;
+            if (in_array($tag, ['script','style','noscript','svg','form','template'], true)) {
+                continue;
+            }
+            if (in_array($tag, ['img','a','iframe','embed','object'], true)) {
+                $url = trim($node->getAttribute(match ($tag) {'a'=>'href','object'=>'data',default=>'src'}));
+                if (str_starts_with($url, '/')) {
+                    $url = self::ORIGIN.$url;
+                }
+                if ($tag === 'img') {
+                    if ($this->validUrl($url, '/wp-content/uploads/')) {
+                        $result[] = ['tag'=>'img','url'=>$url,'alt'=>$node->getAttribute('alt')];
+                    }
+                    continue;
+                }
+                $target = $links[rtrim(rawurldecode($url), '/')] ?? null;
+                if (!$target && ($this->validUrl($url, '/wp-content/uploads/') ||
+                    (filter_var($url, FILTER_VALIDATE_URL) && str_starts_with($url, 'https://')
+                    && strtolower(parse_url($url, PHP_URL_HOST) ?? '') !== 'science.psru.ac.th'))) {
+                    $target = $url;
+                }
+                if ($target) {
+                    $result[] = ['tag'=>'a','url'=>$target,'children'=>$this->blocks($node, $links, $depth+1) ?: ['เปิดเอกสารแนบ']];
+                    continue;
+                }
+            }
+            $children = $this->blocks($node, $links, $depth+1);
+            if (in_array($tag, ['p','br','strong','b','em','i','ul','ol','li','h2','h3','h4','blockquote','figure','figcaption','table','tbody','tr','td','th','div'], true)) {
+                $result[] = compact('tag','children');
+            } else {
+                array_push($result, ...$children);
+            }
+        }
+        return $result;
+    }
+
     private function fetch(): array
     {
         $items = [];

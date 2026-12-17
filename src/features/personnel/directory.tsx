@@ -9,10 +9,22 @@ import {
   Search,
   UserRound,
   Mail,
+  Landmark,
+  GraduationCap,
+  BookOpen,
+  BriefcaseBusiness,
+  Users,
 } from "lucide-react";
 import type { getPersonnel } from "@/lib/integrations/personnel";
 import { personnelSources } from "@/config/personnel-sources";
 import "@/app/personnel/personnel.css";
+const groupIcons = {
+  executive: Landmark,
+  chairs: GraduationCap,
+  academic: BookOpen,
+  support: BriefcaseBusiness,
+  all: Users,
+};
 
 export function PersonnelDirectory({
   result,
@@ -54,12 +66,6 @@ export function PersonnelDirectory({
     if (query) search.set("q", query);
     return `/personnel?${search}`;
   }
-  const date = result.checkedAt
-    ? new Intl.DateTimeFormat("th-TH", {
-        dateStyle: "long",
-        timeZone: "Asia/Bangkok",
-      }).format(new Date(result.checkedAt))
-    : null;
   return (
     <main id="main" tabIndex={-1} className="personnel-page">
       <div className="personnel-intro">
@@ -85,16 +91,26 @@ export function PersonnelDirectory({
       </div>
       <div className="container personnel-content">
         <nav className="personnel-tabs" aria-label="หมวดบุคลากร">
-          {[{ id: "all", label: "ทุกหมวด" }, ...personnelSources].map(
-            (source) => (
-              <Link
-                key={source.id}
-                href={tabUrl(source.id)}
-                aria-current={group === source.id ? "page" : undefined}
-              >
-                <T text={source.label} />
-              </Link>
-            ),
+          {[...personnelSources, { id: "all" as const, label: "ทุกหมวด" }].map(
+            (source) => {
+              const Icon = groupIcons[source.id];
+              return (
+                <Link
+                  key={source.id}
+                  href={tabUrl(source.id)}
+                  aria-current={group === source.id ? "page" : undefined}
+                >
+                  <Icon size={19} aria-hidden="true" />
+                  <T
+                    text={
+                      source.id === "chairs"
+                        ? "ประธานหลักสูตรสาขาวิชา"
+                        : source.label
+                    }
+                  />
+                </Link>
+              );
+            },
           )}
         </nav>
         <form
@@ -106,10 +122,8 @@ export function PersonnelDirectory({
           <input type="hidden" name="group" value={group} />
           <label className="search-field">
             <Search size={20} aria-hidden="true" />
-            <span className="sr-only">
-              <T text="ชื่อ ตำแหน่ง สาขาวิชา หรืออีเมล" />
-            </span>
             <SearchInput
+              aria-label="ชื่อ ตำแหน่ง สาขาวิชา หรืออีเมล"
               type="search"
               name="q"
               defaultValue={query}
@@ -127,16 +141,6 @@ export function PersonnelDirectory({
             </Link>
           )}
         </form>
-        <p className="personnel-freshness">
-          {result.message}
-          {date && (
-            <>
-              {" "}
-              <T text="· ดึงข้อมูลเมื่อ" />{" "}
-              <time dateTime={result.checkedAt!}>{date}</time>
-            </>
-          )}
-        </p>
         <p className="personnel-count" role="status">
           <T text="พบ" /> {items.length} <T text="รายการในหมวดที่เลือก" />
           {query && (
@@ -167,6 +171,16 @@ export function PersonnelDirectory({
         {activeGroups.map((source) => {
           const records = items.filter((item) => item.group === source.id);
           if (!records.length) return null;
+          const sections = new Map<string, typeof records>();
+          for (const person of records) {
+            const name =
+              source.id === "academic"
+                ? person.details[0] || "ไม่ระบุสาขาวิชา"
+                : person.section || source.label;
+            if (!sections.has(name)) sections.set(name, []);
+            sections.get(name)!.push(person);
+          }
+          const parts = [...sections.entries()];
           return (
             <section
               key={source.id}
@@ -175,89 +189,104 @@ export function PersonnelDirectory({
             >
               <div className="personnel-section-heading">
                 <h2 id={`group-${source.id}`}>
-                  <T text={source.label} />
+                  <T text={source.id==="chairs"?"ประธานหลักสูตรสาขาวิชา":source.label} />
                 </h2>
                 <a className="text-link" href={source.source}>
                   <T text="ดูหน้าต้นทาง" />
                   <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
               </div>
-              <div className="personnel-grid">
-                {records.map((person) => (
-                  <article
-                    key={person.id}
-                    className="personnel-card"
-                    data-personnel-id={person.id}
-                  >
-                    <div className="personnel-photo">
-                      {person.image ? (
-                        <Image
-                          src={person.image}
-                          unoptimized={person.image.startsWith("/personnel/photo/")}
-                          alt={`ภาพ${person.name}`}
-                          width={360}
-                          height={480}
-                          sizes="(max-width: 479px) 90vw, (max-width: 1023px) 42vw, 280px"
-                        />
-                      ) : (
-                        <UserRound size={48} aria-hidden="true" />
-                      )}
-                    </div>
-                    <div className="personnel-card-body">
-                      {person.section && (
-                        <p className="personnel-section-label">
-                          {person.section}
-                        </p>
-                      )}
-                      <h3>{person.name}</h3>
-                      {person.details.map((detail, index) => (
-                        <p className="personnel-detail" key={index}>
-                          {detail}
-                        </p>
-                      ))}
-                      <div className="personnel-email">
-                        {person.email ? (
-                          <a href={`mailto:${person.email}`}>
-                            <Mail size={16} aria-hidden="true" />
-                            <span>{person.email}</span>
-                          </a>
-                        ) : (
-                          <span>
-                            <T text="ต้นทางไม่ได้ระบุอีเมล" />
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
+              {parts.length > 1 && (
+                <nav
+                  className="directory-index"
+                  aria-label={"ไปยังหัวข้อใน" + source.label}
+                >
+                  {parts.map(([name, list]) => (
+                    <a key={name} href={"#unit-" + list[0].id}>
+                      {name.replace(/^ประธานหลักสูตรสาขาวิชา \((.+)\)$/, "$1")}
+                    </a>
+                  ))}
+                </nav>
+              )}
+              {parts.map(([name, list]) => (
+                <div
+                  key={name}
+                  className="directory-unit"
+                  id={"unit-" + list[0].id}
+                >
+                  <h3>
+                    {name}
+                    <span>{list.length} รายการ</span>
+                  </h3>
+                  <div className="personnel-grid">
+                    {list.map((person) => (
+                      <article
+                        key={person.id}
+                        className={
+                          "personnel-card" +
+                          (person.group === "executive" &&
+                          person.details[0] === "คณบดี"
+                            ? " dean-card"
+                            : "")
+                        }
+                        data-personnel-id={person.id}
+                      >
+                        <div className="personnel-photo">
+                          {person.image ? (
+                            <Image
+                              src={person.image}
+                              unoptimized={person.image.startsWith(
+                                "/personnel/photo/",
+                              )}
+                              alt={`ภาพ${person.name}`}
+                              width={360}
+                              height={480}
+                              sizes="(max-width: 479px) 90vw, (max-width: 1023px) 42vw, 280px"
+                            />
+                          ) : (
+                            <UserRound size={48} aria-hidden="true" />
+                          )}
+                        </div>
+                        <div className="personnel-card-body">
+                          <h4>{person.name}</h4>
+                          {person.details.map((detail, index) => {
+                            const role = detail.match(
+                              /^(ตำแหน่ง|ระดับ)\s*[:：]\s*(.+)$/,
+                            );
+                            return (
+                              <p className="personnel-detail" key={index}>
+                                {role ? (
+                                  <>
+                                    <strong>{role[1]}</strong> {role[2]}
+                                  </>
+                                ) : (
+                                  detail
+                                )}
+                              </p>
+                            );
+                          })}
+                          <div className="personnel-email">
+                            {person.email ? (
+                              <a href={`mailto:${person.email}`}>
+                                <Mail size={16} aria-hidden="true" />
+                                <span>{person.email}</span>
+                              </a>
+                            ) : (
+                              <span>
+                                <T text="ต้นทางไม่ได้ระบุอีเมล" />
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </section>
           );
         })}
-        <aside className="personnel-sources" aria-label="แหล่งข้อมูลบุคลากร">
-          <h2>
-            <T text="แหล่งข้อมูลทางการ" />
-          </h2>
-          <p>
-            <T text="รายชื่อตามที่ปรากฏบนเว็บไซต์คณะ ณ วันที่ดึงข้อมูล การแสดงรายชื่อไม่ใช่การยืนยันสถานะการปฏิบัติงานปัจจุบัน" />
-          </p>
-          <div>
-            {personnelSources.map((source) => (
-              <a
-                key={source.id}
-                className="text-link"
-                href={`https://science.psru.ac.th/${source.path}/`}
-              >
-                <T text={source.label} />
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-          <Link className="text-link" href="/services">
-            <T text="ไปยังบริการดิจิทัลสำหรับบุคลากร" />
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        </aside>
+
       </div>
     </main>
   );

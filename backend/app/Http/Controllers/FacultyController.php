@@ -4,9 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Services\FacebookSync;
 use App\Services\FacultyStore;
+use App\Services\ArticleText;
+use App\Services\ProgramEditor;
+use App\Services\WordPressNews;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
+use App\Services\FacultyMedia;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
@@ -14,9 +18,56 @@ class FacultyController extends Controller
 {
     public function __construct(private FacultyStore $store) {}
 
+    private function adminMode(): string
+    {
+        return match (config('faculty.database_admin')) {
+            true, 1, '1', 'true' => 'database',
+            false, 0, '0', 'false' => 'env',
+            default => 'invalid',
+        };
+    }
+
+    private function adminHash(): string
+    {
+        $value = match ($this->adminMode()) {
+            'database' => DB::table('faculty_settings')->where('name', 'admin_hash')->value('payload'),
+            'env' => config('faculty.admin_hash'),
+            default => null,
+        };
+
+        return is_string($value) ? trim($value, " \t\r\n") : '';
+    }
+
+    private function logVerification(#[\SensitiveParameter] string $hash, bool $verified): void
+    {
+        $mode = $this->adminMode();
+        try {
+            Log::build([
+                'driver' => 'single',
+                'path' => storage_path('logs/auth-diagnostics.log'),
+                'permission' => 0600,
+                'locking' => true,
+            ])->withoutContext()->info('cms.login', [
+                'hash_source' => match ($mode) {
+                    'database' => 'faculty_settings.admin_hash',
+                    'env' => 'CMS_ADMIN_PASSWORD_HASH',
+                    default => 'none',
+                },
+                'hash_present' => $hash !== '',
+                'hash_length' => strlen($hash),
+                'hash_algorithm' => password_get_info($hash)['algoName'],
+                'config_mode' => $mode,
+                'password_verify' => $verified,
+            ]);
+        } catch (\Throwable) {
+            // A log write failure must never change the authentication decision.
+        }
+    }
+
     private function guard(Request $r): void
     {
-        abort_unless($r->session()->get('faculty_admin') === hash('sha256', config('faculty.admin_hash')), 401);
+        $hash = $this->adminHash();
+        abort_unless($hash !== '' && $r->session()->get('faculty_admin') === hash('sha256', $hash), 401);
     }
 
     public function health()
@@ -34,6 +85,15 @@ class FacultyController extends Controller
     public function state()
     {
         return response()->json($this->store->state())->header('Cache-Control', 'no-store');
+    }
+
+    public function facebook(FacebookSync $sync)
+    {
+        // Local preview has no cron. The sync service locks and limits attempts across tabs.
+        if (app()->environment('local')) {
+            $sync->run();
+        }
+        return response()->json($this->store->facebook())->header('Cache-Control', 'no-store');
     }
 
     public function categories()
@@ -62,6 +122,9 @@ class FacultyController extends Controller
 
     public function article(string $id)
     {
+        if (str_starts_with($id, '-')) {
+            return app(\App\Services\WordPressNews::class)->article(-(int) $id);
+        }
         $row = DB::table('faculty_articles')->where('state', 'published')->find($id);
         abort_unless($row, 404);
 
@@ -71,9 +134,17 @@ class FacultyController extends Controller
     public function image(string $id)
     {
         $row = DB::table('faculty_articles')->where('state', 'published')->find($id);
-        abort_unless($row?->image_path && Storage::disk('local')->exists($row->image_path), 404);
+        abort_unless($row?->image_path, 404);
 
-        return response()->file(Storage::disk('local')->path($row->image_path), ['Content-Type' => 'image/webp', 'Cache-Control' => 'no-cache', 'X-Content-Type-Options' => 'nosniff']);
+        return FacultyMedia::response($row->image_path, 'image/webp');
+    }
+
+    public function previewImage(Request $r, string $id)
+    {
+        $this->guard($r);
+        $path = DB::table('faculty_articles')->where('id', $id)->value('image_path');
+        abort_unless($path, 404);
+        return FacultyMedia::response($path, 'image/webp')->header('Cache-Control', 'private, no-store');
     }
 
     public function media(string $code)
@@ -84,9 +155,9 @@ class FacultyController extends Controller
             abort_unless($post && empty($post['hidden']) && empty($post['inactive']),404);
         }
         $m = DB::table('faculty_media')->where('code', $code)->first();
-        abort_unless($m && Storage::disk('local')->exists($m->path), 404);
+        abort_unless($m, 404);
 
-        return response()->file(Storage::disk('local')->path($m->path), ['Content-Type' => $m->mime, 'Cache-Control' => 'no-cache', 'X-Content-Type-Options' => 'nosniff']);
+        return FacultyMedia::response($m->path, $m->mime);
     }
 
     public function csrf(Request $r)
@@ -104,9 +175,12 @@ class FacultyController extends Controller
     public function login(Request $r)
     {
         $r->validate(['password' => 'required|string|max:256']);
-        abort_if(strlen((string)$r->input('password'))>72,422,'รหัสผ่านต้องไม่เกิน 72 ไบต์');
-        $hash = config('faculty.admin_hash');
-        abort_unless(is_string($hash) && $hash !== '' && password_verify($r->string('password'), $hash), 401, 'เข้าสู่ระบบไม่สำเร็จ');
+        $password = $r->input('password');
+        abort_if(strlen($password) > 72 || str_contains($password, "\0"), 422, 'รูปแบบรหัสผ่านไม่ถูกต้อง');
+        $hash = $this->adminHash();
+        $verified = password_get_info($hash)['algo'] !== null && password_verify($password, $hash);
+        $this->logVerification($hash, $verified);
+        abort_unless($verified, 401, 'เข้าสู่ระบบไม่สำเร็จ');
         $r->session()->regenerate();
         $r->session()->put('faculty_admin', hash('sha256', $hash));
 
@@ -127,27 +201,45 @@ class FacultyController extends Controller
         $section = $r->query('section', 'news');
         $q = mb_substr((string) $r->query('q', ''), 0, 200);
         if ($section === 'news') {
-            $items = DB::table('faculty_articles')->orderByDesc('id')->get()->map(function ($a) {
+            $edit = $r->integer('edit');
+            $items = DB::table('faculty_articles')->when($edit, fn ($query) => $query->where('id', $edit))->orderByDesc('id')->get()->map(function ($a) use ($edit) {
                 $a->extra = DB::table('faculty_article_categories')->where('article', $a->id)->pluck('category')->all();
                 $a->photo = (bool) $a->image_path;
+                $a->updated_at ??= $a->published ?? $a->created_at;
                 $a->category_names=DB::table('faculty_categories')->whereIn('id',array_merge([$a->category],$a->extra))->pluck('name')->all();
                 unset($a->image_path);
+                if ($edit) {
+                    $a->versions = ArticleText::read($a->id);
+                } else {
+                    unset($a->body);
+                }
 
                 return $a;
             })->all();
+            if (!$r->filled('edit')) {
+                $archive = app(WordPressNews::class)->read();
+                foreach ($archive['items'] as $post) {
+                    $items[] = (object) [
+                        'id' => $post['id'], 'title' => $post['title'], 'state' => 'published',
+                        'category_names' => array_column($post['categories'], 'name'),
+                        'thumbnail' => $post['image']['url'] ?? null, 'updated_at' => $post['date'],
+                    ];
+                }
+                usort($items, fn ($a, $b) => strtotime($b->updated_at) <=> strtotime($a->updated_at));
+            }
         } elseif ($section === 'categories') {
-            $items = $this->store->categories();
+            $items = $this->store->publicCategories()['items'];
         } elseif ($section === 'audit') {
             $items = DB::table('faculty_audit')->orderByDesc('id')->limit(100)->get()->all();
         } else {
             abort_unless(in_array($section, ['pages', 'people', 'programs', 'services', 'facebook', 'album']), 404);
-            $items = $this->store->rows($section);
+            $items = $section === 'programs' ? ProgramEditor::rows($this->store) : $this->store->rows($section);
         }
         if ($q !== '') {
             $items = array_values(array_filter($items, fn ($v) => mb_stripos(json_encode($v, JSON_UNESCAPED_UNICODE), $q) !== false));
         }
 
-        return ['items' => $items, 'categories' => $this->store->categories(), 'sync' => ['enabled' => app(FacebookSync::class)->available(), 'status' => app(FacebookSync::class)->status()]];
+        return ['items' => $items, 'notice' => $archive['message'] ?? null, 'categories' => $this->store->categories(), 'sync' => ['enabled' => app(FacebookSync::class)->available(), 'status' => app(FacebookSync::class)->status()]];
     }
 
     private function photo(Request $r, string $field, bool $portrait = false): ?string
@@ -165,10 +257,7 @@ class FacultyController extends Controller
         $ratio = min(1, ($portrait ? 720 : 1600) / $meta[0], ($portrait ? 960 : 1600) / $meta[1]);
         $output = imagescale($image, max(1, (int) round($meta[0] * $ratio)), max(1, (int) round($meta[1] * $ratio)));
         $path = 'media/'.Str::uuid().'.webp';
-        Storage::disk('local')->makeDirectory('media');
-        if (! imagewebp($output, Storage::disk('local')->path($path), 84)) {
-            abort(500);
-        }
+        FacultyMedia::save($path, $output, 84);
         imagedestroy($output);
         imagedestroy($image);
 
@@ -178,10 +267,15 @@ class FacultyController extends Controller
     public function saveArticle(Request $r)
     {
         $this->guard($r);
+        $versions = $r->has('versions') ? ArticleText::fromRequest($r) : [];
+        if ($versions) {
+            $primary = $versions['th'] ?? reset($versions);
+            $r->merge(['title' => $primary['title'], 'body' => $primary['text']]);
+        }
         $data = $r->validate(['id' => 'nullable|integer|min:1', 'revision' => 'nullable|integer|min:0', 'title' => 'required|string|max:300', 'body' => 'required|string|max:80000', 'category' => 'required|integer|exists:faculty_categories,id', 'state' => ['required', Rule::in(['draft', 'published', 'archived'])], 'alt' => 'nullable|string|max:300', 'extra' => 'nullable|array|max:100', 'extra.*' => 'integer|exists:faculty_categories,id']);
         $photo = $this->photo($r, 'photo');
         try {
-            $id = DB::transaction(function () use ($r, $data, $photo) {
+            $id = DB::transaction(function () use ($r, $data, $photo, $versions) {
                 $id = $data['id'] ?? null;
                 $old = $id ? DB::table('faculty_articles')->where('id', $id)->lockForUpdate()->first() : null;
                 if ($id) {
@@ -196,6 +290,14 @@ class FacultyController extends Controller
                 } else {
                     $id = DB::table('faculty_articles')->insertGetId([...$row, 'created_at' => now()]);
                 }
+                if ($versions) {
+                    DB::table('faculty_content')->updateOrInsert(['section'=>'news_versions','code'=>(string)$id], [
+                        'payload'=>json_encode($versions, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+                        'updated_at'=>now(), 'revision'=>$row['revision'],
+                    ]);
+                } elseif (ArticleText::read($id)) {
+                    abort(409, 'กรุณาเปิดตัวแก้ไขหลายภาษาเพื่อบันทึกข่าวนี้');
+                }
                 DB::table('faculty_article_categories')->where('article', $id)->delete();
                 foreach (array_unique($data['extra'] ?? []) as $cat) {
                     if ($cat != $data['category']) {
@@ -208,7 +310,7 @@ class FacultyController extends Controller
             });
         } catch (\Throwable $e) {
             if ($photo) {
-                Storage::disk('local')->delete($photo);
+                FacultyMedia::delete($photo);
             } throw $e;
         }
 
@@ -238,6 +340,9 @@ class FacultyController extends Controller
                 'html' => 'present|nullable|string|max:900000','email' => 'nullable|email|max:200','details' => 'present|nullable|string|max:20000','year' => 'required|integer|min:2400|max:2700','level' => 'required|in:bachelor,master,doctoral',default => 'required|string|max:'.($section==='facebook'?1500:200)
             };
         }
+        if ($section === 'people' && $r->has('structuredRole')) {
+            $rules += ['position'=>'nullable|string|max:300','rank'=>'nullable|string|max:150','branch'=>'nullable|string|max:300'];
+        }
         $data = $r->validate($rules);
         $portrait = $section === 'people' ? $this->photo($r, 'portrait', true) : null;
         try {
@@ -248,6 +353,9 @@ class FacultyController extends Controller
                 foreach ($fields[$section] as $field) {
                     $payload[$field] = $data[$field] ?? null;
                 }
+                if ($section === 'programs' && $r->has('programForm')) {
+                    ProgramEditor::save($r, $code, $payload);
+                }
                 if ($section === 'pages') {
                     $config = \HTMLPurifier_Config::createDefault();
                     $config->set('Cache.SerializerPath', storage_path('framework/cache'));
@@ -255,6 +363,22 @@ class FacultyController extends Controller
                 }
                 if ($section === 'people') {
                     $payload['details'] = array_values(array_filter(preg_split('/\R/', (string)($data['details']??''))));
+                    if ($r->has('structuredRole')) {
+                        $position = $data['position'] ?? null;
+                        $rank = $data['rank'] ?? null;
+                        $branch = $data['branch'] ?? null;
+                        $academic = in_array($payload['group'], ['academic','chairs'], true);
+                        abort_if($academic && !$branch, 422, 'กรุณาระบุสาขาวิชา');
+                        abort_if(!$academic && !$position, 422, 'กรุณาระบุตำแหน่ง');
+                        $payload['position'] = $position;
+                        $payload['rank'] = $rank;
+                        $payload['details'] = array_values(array_filter([
+                            $academic ? $branch : null,
+                            $position ? ($payload['group']==='executive' ? $position : 'ตำแหน่ง : '.$position) : null,
+                            $rank ? 'ระดับ : '.$rank : null,
+                            ...$payload['details'],
+                        ]));
+                    }
                     abort_if(count($payload['details'])>20||array_filter($payload['details'],fn($line)=>mb_strlen($line)>1000),422,'รายละเอียดเกินขอบเขต');
                     if ($portrait) {
                         $mediaCode = 'portrait-'.$code;
@@ -273,7 +397,7 @@ class FacultyController extends Controller
             });
         } catch (\Throwable $e) {
             if ($portrait) {
-                Storage::disk('local')->delete($portrait);
+                FacultyMedia::delete($portrait);
             } throw $e;
         }
 

@@ -1,5 +1,5 @@
 "use client";
-import { T } from "@/components/language";
+import { T, useLanguage } from "@/components/language";
 
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -17,6 +17,7 @@ import {
   ArchiveResults,
 } from "@/features/news/archive";
 export default function NewsPage() {
+  const language = useLanguage();
   const query = parseNewsQuery(Object.fromEntries(useSearchParams()));
   const site = useSite();
   const {
@@ -70,10 +71,6 @@ export default function NewsPage() {
       {!error && !loading && news.message && news.state !== "unavailable" && (
         <p role="status">
           {news.message}{" "}
-          {news.checkedAt &&
-            new Date(news.checkedAt).toLocaleString("th-TH", {
-              timeZone: "Asia/Bangkok",
-            })}
         </p>
       )}
       {!loading && (
@@ -81,7 +78,13 @@ export default function NewsPage() {
           result={
             error
               ? { ...news, state: "unavailable", items: [], message: error }
-              : news
+              : {
+                  ...news,
+                  items: news.items.map((item) => ({
+                    ...item,
+                    ...item.versions?.[language],
+                  })),
+                }
           }
           query={query}
         />

@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  Info,
   SearchX,
   CloudOff,
   RotateCcw,
@@ -205,34 +204,6 @@ export function ResearchResults({
         </div>
       )}
       <ResearchPagination query={query} result={result} />
-      <aside className="research-source">
-        <Info size={21} aria-hidden="true" />
-        <div>
-          <h3>
-            <T text="ที่มาข้อมูลและการอัปเดต" />
-          </h3>
-          <p>
-            <T text="แสดงเฉพาะข้อมูลการเผยแพร่จากหน้าสาธารณะของพอร์ทัลคณะ ข้อมูลอาจเป็นแคชตามรอบอัปเดต อ่านรายละเอียดและเอกสารที่เว็บไซต์ต้นทาง" />
-          </p>
-          {result.checkedAt && (
-            <p>
-              <T text="ตรวจข้อมูล" />{" "}
-              <time dateTime={result.checkedAt}>
-                {new Intl.DateTimeFormat("th-TH", {
-                  dateStyle: "medium",
-                  timeStyle: "short",
-                  timeZone: "Asia/Bangkok",
-                }).format(new Date(result.checkedAt))}
-              </time>{" "}
-              <T text="(เวลาไทย)" />
-            </p>
-          )}
-          <a href={result.source}>
-            <T text="ดูผลสืบค้นจากแหล่งข้อมูลต้นทาง" />
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
-        </div>
-      </aside>
     </section>
   );
 }

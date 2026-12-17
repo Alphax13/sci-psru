@@ -23,6 +23,8 @@ const port = String(35000 + Math.floor(Math.random() * 15000)),
 const env = {
   ...process.env,
   APP_ENV: "local",
+  CMS_DATABASE_ADMIN: "false",
+  FACEBOOK_AUTO_SYNC: "false",
   WORDPRESS_NEWS_ENABLED: "false",
   APP_DEBUG: "false",
   APP_KEY: "base64:" + randomBytes(32).toString("base64"),
@@ -48,7 +50,7 @@ for (const args of [
 }
 const server = spawn(
   php,
-  ["-S", "127.0.0.1:" + port, "scripts/php-preview-router.php"],
+  [...(process.env.TEST_LOAD_GD ? ["-d", "extension=gd"] : []), "-S", "127.0.0.1:" + port, "scripts/php-preview-router.php"],
   { env, stdio: "ignore" },
 );
 let browser;
@@ -103,10 +105,16 @@ try {
     ).status(),
   ).toBe(419);
   await page.getByRole("link", { name: "เขียนข่าว", exact: true }).click();
-  await page.locator("[name=title]").fill("ทดสอบ PHP CMS");
+  await page.locator(".versions label input").fill("ทดสอบ PHP CMS");
   await page
-    .locator("[name=body]")
+    .locator(".tiptap")
     .fill("เนื้อหา <script>window.bad=true</script>");
+  await click("English");
+  await page.locator(".versions label input").fill("English title");
+  await click("ตัวหนา");
+  await expect(page.locator(".tiptap")).toBeFocused();
+  await page.keyboard.type("Science story");
+  await page.locator(".lang-tabs button").first().click();
   await page.locator('input[name="extra[]"][value="7"]').check();
   await page.locator("[name=photo]").setInputFiles({
     name: "bad.png",
@@ -115,7 +123,7 @@ try {
   });
   await click("บันทึกข่าว");
   await expect(page.getByRole("alert")).toBeVisible();
-  await expect(page.locator("[name=title]")).toHaveValue("ทดสอบ PHP CMS");
+  await expect(page.locator(".versions label input")).toHaveValue("ทดสอบ PHP CMS");
   await page
     .locator("[name=photo]")
     .setInputFiles("public/images/faculty-logo.png");
@@ -128,6 +136,7 @@ try {
     (await page.request.get("/sci-api/api/v1/news/1/image")).status(),
   ).toBe(404);
   await page.goto("/admin/?edit=1");
+  await expect(page.locator(".tiptap")).toContainText("เนื้อหา");
   await page.locator("[name=state]").selectOption("published");
   await click("บันทึกข่าว");
   await expect(page).toHaveURL(/saved=1/);
@@ -138,12 +147,18 @@ try {
   await page.goto("/news/detail/?id=1");
   await expect(main).toContainText("เนื้อหา <script>window.bad=true</script>");
   expect(await page.evaluate(() => window.bad)).toBeUndefined();
+  await page.evaluate(() => localStorage.setItem("sci-language","en"));
+  await page.reload();
+  await expect(main.locator("h1")).toHaveText("English title");
+  await expect(main.locator(".rich-body strong")).toHaveText("Science story");
+  await page.evaluate(() => localStorage.removeItem("sci-language"));
   expect(
     (await page.request.get("/sci-api/api/v1/news/1/image")).headers()[
       "content-type"
     ],
   ).toContain("image/webp");
   await page.goto("/admin/?edit=1");
+  await expect(page.locator(".tiptap")).toBeVisible();
   await page.locator("[name=state]").selectOption("archived");
   await click("บันทึกข่าว");
   await expect(page).toHaveURL(/saved=1/);
@@ -157,6 +172,24 @@ try {
   await expect(page).toHaveURL(/saved=1/);
   await page.goto("/services/");
   await expect(main).toContainText("ทดสอบบริการ PHP");
+  await page.goto("/admin/?section=programs");
+  await expect(page.locator(".course-group")).toHaveCount(3);
+  await page.goto("/admin/?section=programs&edit=u1");
+  await page.locator("[name=credits]").fill("123");
+  await page.locator("[name=overview]").fill("คำอธิบายทดสอบ");
+  await click("บันทึกการแก้ไข");
+  await expect(page).toHaveURL(/saved=1/);
+  await page.goto("/programs/chemistry/");
+  await expect(main).toContainText("123 หน่วยกิต");
+  await expect(main).toContainText("คำอธิบายทดสอบ");
+  await page.goto("/admin/?section=people&edit=support-1");
+  await page.locator("[name=position]").fill("ตำแหน่งทดสอบ");
+  await page.locator("[name=rank]").fill("ระดับทดสอบ");
+  await click("บันทึกการแก้ไข");
+  await expect(page).toHaveURL(/saved=1/);
+  await page.goto("/personnel/?group=support");
+  await expect(page.locator(".directory-unit")).toHaveCount(3);
+  await expect(page.locator('[data-personnel-id="support-1"]')).toContainText("ระดับทดสอบ");
   await page.goto("/admin/?section=people&edit=executive-7");
   await page
     .locator("[name=portrait]")

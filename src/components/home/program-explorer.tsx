@@ -125,23 +125,6 @@ export function ProgramExplorer({
           )}
         </button>
       )}
-      <p className="source-note">
-        {result.message}
-        {result.checkedAt && (
-          <>
-            {" "}
-            <T text="· ตรวจข้อมูล" />{" "}
-            {new Intl.DateTimeFormat("th-TH", {
-              dateStyle: "long",
-              timeZone: "Asia/Bangkok",
-            }).format(new Date(result.checkedAt))}
-          </>
-        )}{" "}
-        ·{" "}
-        <a href={result.source}>
-          <T text="ดูแหล่งข้อมูล" />
-        </a>
-      </p>
     </>
   );
 }

@@ -9,7 +9,15 @@ class PublicSources
 {
     private function read(string $url, int $limit, string $accept): string
     {
-        $response = Http::accept($accept)->timeout(12)->connectTimeout(5)->withOptions(['allow_redirects' => false, 'stream' => true])->get($url);
+        $response = Http::accept($accept)->timeout(12)->connectTimeout(5)->withOptions([
+            'allow_redirects' => false,
+            'curl' => PHP_OS_FAMILY === 'Windows' ? [CURLOPT_SSL_OPTIONS => CURLSSLOPT_NATIVE_CA] : [],
+            'progress' => static function ($total, $received) use ($limit) {
+                if (max($total, $received) > $limit) {
+                    throw new \RuntimeException('Oversized source');
+                }
+            },
+        ])->get($url);
         if (! $response->successful()) {
             throw new \RuntimeException('Unavailable source');
         }
@@ -61,7 +69,13 @@ class PublicSources
     {
         if(!config('faculty.research_enabled'))return ['state'=>'unavailable','items'=>[],'source'=>'https://sci-tech-research-portal.vercel.app/research','checkedAt'=>null,'message'=>'ปิดการอ่านผลงานวิจัยอยู่','filters'=>['years'=>[],'indexes'=>[]],'page'=>(int)($q['page']??1),'pages'=>[],'outOfRange'=>false];
         ksort($q);
-        return Cache::remember('faculty_public_research_'.hash('sha256',json_encode($q)),config('faculty.cache_seconds'),fn()=>$this->readResearch($q));
+        $key = 'faculty_public_research_v3_'.hash('sha256',json_encode($q));
+        if ($cached = Cache::get($key)) {
+            return $cached;
+        }
+        $result = $this->readResearch($q);
+        Cache::put($key, $result, $result['state'] === 'unavailable' ? 60 : config('faculty.cache_seconds'));
+        return $result;
     }
 
     private function readResearch(array $q): array
@@ -83,6 +97,17 @@ class PublicSources
                     foreach (iterator_to_array($from->childNodes) as $child) {
                         $to->parentNode->insertBefore($child, $to);
                     }$to->parentNode->removeChild($to);
+                }
+            }
+            // Completed React boundaries are sent in hidden S containers after their placeholders.
+            preg_match_all('/\$RC\("B:([a-f0-9]+)","S:\1"\)/', $html, $completed);
+            foreach (array_slice($completed[1], 0, 200) as $id) {
+                $target = $xp->query('//template[@id="B:'.$id.'"]')->item(0);
+                $content = $xp->query('//div[@hidden and @id="S:'.$id.'"]')->item(0);
+                if ($target && $content && $target->parentNode) {
+                    foreach (iterator_to_array($content->childNodes) as $child) {
+                        $target->parentNode->insertBefore($child, $target);
+                    }
                 }
             }
             $years = [];

@@ -3,7 +3,7 @@
 }
 .personnel-intro {
   background: #fff0bd;
-  padding-block: 28px 40px;
+  padding-block: 20px 24px;
   border-bottom: 4px solid var(--gold);
 }
 .personnel-breadcrumb {
@@ -12,7 +12,7 @@
   gap: 10px;
   color: var(--muted);
   font-size: 13px;
-  margin-bottom: 24px;
+  margin-bottom: 12px;
 }
 .personnel-breadcrumb a:hover {
   text-decoration: underline;
@@ -27,7 +27,7 @@
   font-size: 16px;
 }
 .personnel-content {
-  padding-top: 32px;
+  padding-top: 22px;
 }
 .personnel-tabs {
   display: flex;
@@ -75,16 +75,16 @@
 .personnel-freshness {
   font-size: 13px;
   color: var(--muted);
-  margin-top: 24px;
+  margin-top: 12px;
   max-width: 960px;
 }
 .personnel-count {
-  margin-block: 12px 32px;
+  margin-block: 6px 18px;
   font-size: 14px;
 }
 .personnel-group {
   --personnel-accent: #b98200;
-  margin-block: 32px 56px;
+  margin-block: 18px 48px;
 }
 .personnel-group-chairs {
   --personnel-accent: #2563eb;
@@ -137,7 +137,7 @@
   font-size: 12px;
   margin-bottom: 8px;
 }
-.personnel-card h3 {
+.personnel-card h4 {
   font-size: 17px;
   line-height: 1.7;
   margin-bottom: 8px;
@@ -147,6 +147,77 @@
   font-size: 14px;
   color: #34475e;
   margin-top: 4px;
+}
+.personnel-tabs a {
+  gap: 8px;
+  font-weight: 600;
+  justify-content: center;
+  flex: 1 1 auto;
+}
+.directory-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 24px;
+}
+.directory-index a {
+  padding: 9px 14px;
+  background: #f4f6fa;
+  border: 1px solid #dae2ed;
+  border-radius: 10px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.directory-index a:hover {
+  border-color: var(--personnel-accent);
+  text-decoration: underline;
+}
+.directory-unit {
+  scroll-margin-top: 130px;
+  margin: 0 0 44px;
+}
+.directory-unit > h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  font-size: clamp(17px, 2vw, 21px);
+  background: color-mix(in srgb, var(--personnel-accent) 9%, white);
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+.directory-unit > h3 span {
+  flex: none;
+  font-weight: 500;
+  font-size: 13px;
+}
+.personnel-card .personnel-detail strong {
+  display: inline-block;
+  min-width: 68px;
+  color: var(--navy);
+}
+.personnel-grid .dean-card {
+  grid-column: 1/-1;
+  width: min(100%, 286px);
+  justify-self: center;
+  text-align: center;
+}
+.dean-card .personnel-email a {
+  justify-content: center;
+}
+@media (max-width: 600px) {
+  .directory-unit > h3 {
+    padding: 12px;
+  }
+  .directory-index a {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .personnel-tabs a {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
 }
 .personnel-email {
   font-size: 13px;
@@ -228,6 +299,15 @@
   }
 }
 @media (max-width: 479px) {
+  .personnel-tabs {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .personnel-tabs a {padding:8px;gap:6px}
+  .personnel-tabs svg {flex:none;width:16px}
+  .personnel-tabs a:last-child {grid-column:1/-1;justify-content:center}
+  .personnel-intro {padding-block:14px 18px}
+  .personnel-search .button {width:100%}
   .personnel-grid {
     grid-template-columns: 1fr;
   }

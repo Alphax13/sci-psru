@@ -1,0 +1,30 @@
+.rich-body :is(p, ul, ol, blockquote) {
+  margin-block: 0.65em;
+}
+.rich-body ul {
+  list-style: disc;
+  padding-inline-start: 1.6em;
+}
+.rich-body ol {
+  list-style: decimal;
+  padding-inline-start: 1.6em;
+}
+.rich-body blockquote {
+  padding-inline-start: 1em;
+  border-left: 4px solid #7866da;
+  color: #465674;
+}
+.rich-body a {
+  color: #4338ca;
+  text-decoration: underline;
+}
+.rich-body h2,
+.rich-body h3,
+.cms .rich-body h2 {
+  font-size: 1.4em;
+  font-weight: 700;
+  margin: 1em 0 0.4em;
+}
+.rich-body h3 {
+  font-size: 1.18em;
+}

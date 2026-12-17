@@ -24,7 +24,9 @@ const serverReducedMotion = () => true;
 
 export function AlbumCarousel({ photos }: { photos: AlbumPhoto[] }) {
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(true);
+  const [visible, setVisible] = useState(false);
+  const carousel = useRef<HTMLDivElement>(null);
   const reduced = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotion,
@@ -36,31 +38,30 @@ export function AlbumCarousel({ photos }: { photos: AlbumPhoto[] }) {
   const current = photos[index];
   const previous = photos[(index - 1 + photos.length) % photos.length];
   const next = photos[(index + 1) % photos.length];
-  const active = playing && !reduced;
+  const active = playing && !reduced && photos.length > 1;
   function move(step: number) {
     setPlaying(false);
     setIndex((value) => (value + step + photos.length) % photos.length);
   }
   useEffect(() => {
-    if (!active || photos.length < 2) return;
+    if (!active || !visible) return;
     const timer = window.setInterval(
       () => setIndex((value) => (value + 1) % photos.length),
       5500,
     );
     return () => window.clearInterval(timer);
-  }, [active, photos.length]);
+  }, [active, visible, photos.length]);
   useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onPreference = () => {
-      if (preference.matches) setPlaying(false);
-    };
-    const onVisibility = () => {
-      if (document.hidden) setPlaying(false);
-    };
-    preference.addEventListener("change", onPreference);
+    let inView = false;
+    const onVisibility = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      onVisibility();
+    });
+    if (carousel.current) observer.observe(carousel.current);
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
-      preference.removeEventListener("change", onPreference);
+      observer.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
@@ -82,19 +83,19 @@ export function AlbumCarousel({ photos }: { photos: AlbumPhoto[] }) {
   return (
     <div
       className="album-carousel"
+      ref={carousel}
       role="region"
       aria-roledescription="สไลด์โชว์"
       aria-label="ภาพความสำเร็จจากอัลบั้ม Facebook"
-      onFocusCapture={() => setPlaying(false)}
+      onFocusCapture={(event) => {
+        if (!event.target.closest(".album-play")) setPlaying(false);
+      }}
     >
       <div
         className="album-stage"
         role="group"
         tabIndex={0}
         aria-label="พื้นที่แสดงภาพ ใช้ปุ่มลูกศรซ้ายและขวาเพื่อเลื่อนภาพ"
-        onPointerEnter={(event) => {
-          if (event.pointerType === "mouse") setPlaying(false);
-        }}
         onPointerDown={(event) => {
           suppressClick.current = false;
           if (event.pointerType !== "mouse")
@@ -188,7 +189,7 @@ export function AlbumCarousel({ photos }: { photos: AlbumPhoto[] }) {
             type="button"
             className="album-control album-play"
             aria-label={active ? "หยุดสไลด์โชว์" : "เล่นสไลด์โชว์"}
-            disabled={!!reduced}
+            disabled={reduced || photos.length < 2}
             title={
               reduced
                 ? "ปิดการเล่นอัตโนมัติตามการตั้งค่าลดการเคลื่อนไหว"

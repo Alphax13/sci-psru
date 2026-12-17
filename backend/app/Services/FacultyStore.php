@@ -67,6 +67,8 @@ class FacultyStore
                 // Literal substring matching: escape LIKE wildcards supplied by users.
                 $term = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q['q']).'%';
                 $b->whereRaw("LOWER(title) LIKE LOWER(?) ESCAPE '!'", [$term])->orWhereRaw("LOWER(body) LIKE LOWER(?) ESCAPE '!'", [$term]);
+                $b->orWhereIn('id', DB::table('faculty_content')->select('code')->where('section', 'news_versions')
+                    ->whereRaw("LOWER(payload) LIKE LOWER(?) ESCAPE '!'", [$term]));
             });
         }
 
@@ -82,7 +84,9 @@ class FacultyStore
             $categories[] = ['id' => (int) $c->id, 'name' => $c->name];
         }
 
-        return ['id' => (int) $r->id, 'title' => $r->title, 'excerpt' => mb_substr($r->body, 0, 200), 'date' => Carbon::parse($r->published, 'UTC')->toIso8601String(),
+        $versions = array_map(fn ($v) => ['title'=>$v['title'], 'excerpt'=>mb_substr($v['text'], 0, 200)]
+            + ($body ? ['html'=>$v['html']] : []), ArticleText::read($r->id));
+        return ['versions' => (object)$versions, 'id' => (int) $r->id, 'title' => $r->title, 'excerpt' => mb_substr($r->body, 0, 200), 'date' => Carbon::parse($r->published, 'UTC')->toIso8601String(),
             'slug' => (string) $r->id, 'url' => '/news/detail/?id='.$r->id, 'categories' => $categories,
             'image' => $r->image_path ? ['url' => $this->endpoint('news/'.$r->id.'/image').'?v='.$r->revision, 'alt' => $r->alt] : null,
             ...($body ? ['body' => $r->body] : [])];
@@ -100,6 +104,9 @@ class FacultyStore
 
             return mb_stripos($item['title'].' '.$item['excerpt'], $q['q'] ?? '') !== false;
         }));
+        foreach ($items as $index => $story) {
+            $items[$index]['url'] = '/news/detail/?id='.$story['id'];
+        }
         $count = (clone $query)->count() + count($items);
         $offset = ($page - 1) * $perPage;
         // A local row can move down by at most the number of matching WP posts.
@@ -119,23 +126,38 @@ class FacultyStore
             'items' => array_values(array_filter(array_map(fn ($item) => $item['id'] < 0 ? $item : (isset($rows[$item['id']]) ? $this->item($rows[$item['id']]) : null), $items)))];
     }
 
+    public function facebook(): array
+    {
+        $sync = app(FacebookSync::class);
+        $status = $sync->status();
+        $enabled = config('faculty.facebook_enabled');
+        $items = $enabled ? array_values(array_filter($this->map('facebook'),
+            fn ($p) => empty($p['hidden']) && empty($p['inactive']))) : [];
+        usort($items, fn ($a, $b) => strcmp($b['publishedAt'] ?? '', $a['publishedAt'] ?? ''));
+        $items = array_slice($items, 0, 5);
+        foreach ($items as &$item) {
+            unset($item['photoKey']);
+        }
+        $last = $status['lastSuccess'] ?? (in_array($status['result'] ?? '', ['success','empty'], true) ? $status['attempt'] : null);
+        return [
+            'state' => $enabled && ($items || $last) ? 'cached' : 'unavailable',
+            'items' => $items, 'source' => 'https://www.facebook.com/science.psru.ac.th/',
+            'checkedAt' => $last ? gmdate('c', $last) : ($this->map('meta')['facebook']['checkedAt'] ?? null),
+            'message' => !$enabled ? 'ปิดการแสดงข้อมูลส่วนนี้อยู่' : (!$items ? 'ยังไม่มีโพสต์ที่แสดงได้' : null),
+            'automatic' => $sync->available() && config('faculty.facebook_auto_sync'),
+            'failed' => ($status['result'] ?? '') === 'error',
+        ];
+    }
+
     public function state(): array
     {
         $base = json_decode(DB::table('faculty_settings')->where('name', 'baseline')->value('payload') ?? 'null', true);
         abort_unless(is_array($base), 503, 'Faculty data unavailable');
-        foreach (['programs' => 'programs', 'personnel' => 'people', 'facebook' => 'facebook', 'album' => 'album', 'services' => 'services'] as $key => $section) {
+        $programs = array_column(ProgramEditor::rows($this), 'data', 'code');
+        $base['programs']['items'] = array_map(fn ($p)=>array_merge($p, $programs[$p['id']] ?? []), $base['programs']['items']);
+        foreach (['personnel' => 'people', 'album' => 'album', 'services' => 'services'] as $key => $section) {
             $current = $this->map($section);
             $items = array_map(fn ($item) => array_merge($item, $current[(string) $item['id']] ?? []), $base[$key]['items']);
-            if ($key === 'facebook') {
-                foreach ($current as $code => $item) {
-                    if (! in_array($code, array_column($items, 'id'), true)) {
-                        $items[] = $item;
-                    }
-                }
-                $items = array_values(array_filter($items, fn ($p) => empty($p['hidden']) && empty($p['inactive'])));
-                usort($items, fn ($a, $b) => strcmp($b['publishedAt'] ?? '', $a['publishedAt'] ?? ''));
-                $items = array_slice($items, 0, 5);
-            }
             $base[$key]['items'] = $items;
         }
         $current = $this->map('pages');
@@ -143,14 +165,7 @@ class FacultyStore
         $base['news'] = $this->news([], 24);
         $base['researchNews'] = $this->news(['category' => 7], 24);
         $base['categories'] = $this->publicCategories();
-        $sync = json_decode(DB::table('faculty_settings')->where('name', 'facebook_sync')->value('payload') ?? '{}', true);
-        $meta = $this->map('meta');
-        if (! empty($meta['facebook']['checkedAt'])) {
-            $base['facebook']['checkedAt'] = $meta['facebook']['checkedAt'];
-        }
-        if (in_array($sync['result'] ?? null, ['success', 'empty'], true)) {
-            $base['facebook']['checkedAt'] = gmdate('c', $sync['attempt']);
-        }
+        $base['facebook'] = $this->facebook();
 
         foreach (['programs' => 'programs_enabled', 'facebook' => 'facebook_enabled', 'album' => 'album_enabled'] as $key => $flag) {
             if (! config('faculty.'.$flag)) {

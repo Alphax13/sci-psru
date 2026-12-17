@@ -11,6 +11,9 @@ import dictionary from "@/config/translations.json";
 
 type Language = "th" | "en" | "zh-CN";
 const LanguageContext = createContext<Language>("th");
+export function useLanguage() {
+  return useContext(LanguageContext);
+}
 const key = "sci-language";
 let temporary: Language | undefined;
 function read(): Language {

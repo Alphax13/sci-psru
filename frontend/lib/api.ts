@@ -126,6 +126,6 @@ export async function mutate(
   if (r.status === 419) token = "";
   const result = await r.json();
   if (!r.ok) throw Error(result.message || "บันทึกไม่สำเร็จ");
-  if (path === "/logout") token = "";
+  if (path === "/login" || path === "/logout") token = "";
   return result;
 }

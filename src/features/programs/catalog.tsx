@@ -184,24 +184,10 @@ export function CatalogSource({
 }: {
   result: ContentResult<ProgramDetails>;
 }) {
-  const formatter = new Intl.DateTimeFormat("th-TH", {
-    dateStyle: "long",
-    timeZone: "Asia/Bangkok",
-  });
   return (
     <aside className="catalog-source">
       <Info size={20} aria-hidden="true" />
       <div>
-        <p>{result.message}</p>
-        {result.checkedAt && (
-          <p>
-            <T text="ตรวจข้อมูล" />{" "}
-            <time dateTime={result.checkedAt}>
-              {formatter.format(new Date(result.checkedAt))}
-            </time>{" "}
-            <T text="· ปีที่แสดงเป็นปีหลักสูตร ไม่ใช่กำหนดการรับสมัคร" />
-          </p>
-        )}
         <a href={result.source}>
           <T text="ดูแหล่งข้อมูลหลักสูตรคณะ" />
           <ArrowUpRight size={15} aria-hidden="true" />

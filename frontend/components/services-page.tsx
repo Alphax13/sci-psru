@@ -132,20 +132,6 @@ export default function Services() {
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </p>
-          {documents.checkedAt && (
-            <p>
-              <T text="ตรวจรูปแบบข้อมูลเมื่อ" />{" "}
-              <time dateTime={documents.checkedAt}>
-                {new Intl.DateTimeFormat("th-TH", {
-                  dateStyle: "medium",
-                  timeStyle: "short",
-                  timeZone: "Asia/Bangkok",
-                }).format(new Date(documents.checkedAt))}{" "}
-                <T text="น." />
-              </time>{" "}
-              <T text="· อาจเป็นแคช ไม่ใช่เวลาอัปเดตเอกสารต้นทาง" />
-            </p>
-          )}
         </div>
       </section>
     </main>

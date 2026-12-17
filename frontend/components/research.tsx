@@ -22,7 +22,7 @@ export default function ResearchPage() {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(query))
     if (value) params.set(key, String(value));
-  const { data: result } = useApi<ResearchResponse>("/research?" + params, {
+  const { data: result, loading } = useApi<ResearchResponse>("/research?" + params, {
     state: "unavailable",
     items: [],
     source: researchPortal,
@@ -34,7 +34,6 @@ export default function ResearchPage() {
     outOfRange: false,
   });
   const news = useSite().researchNews as ContentResult<NewsItem>;
-  const staticExport = false;
   return (
     <main id="main" className="container research-page" tabIndex={-1}>
       <nav className="research-breadcrumb" aria-label="เส้นทางหน้าเว็บ">
@@ -66,23 +65,10 @@ export default function ResearchPage() {
       </header>
       <ResearchSearch
         key={JSON.stringify(query)}
-        action={staticExport ? `${researchPortal}/research` : undefined}
         query={query}
         result={result}
       />
-      {staticExport && (
-        <p className="research-query-note">
-          <T text="ผลงานด้านล่างเป็นสำเนา ณ เวลาสร้างเว็บไซต์ การค้นหาและข้อมูลล่าสุดเปิดที่พอร์ทัลคณะ" />
-        </p>
-      )}
-      <ResearchResults
-        query={query}
-        result={
-          staticExport
-            ? { ...result, pages: [], message: "สำเนาผลงาน ณ เวลาสร้างเว็บไซต์" }
-            : result
-        }
-      />
+      {loading ? <p className="loading-state" role="status">กำลังโหลดผลงานวิจัย…</p> : <ResearchResults query={query} result={result} />}
       <ResearchResources />
       <ResearchNews result={news} />
     </main>

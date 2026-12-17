@@ -1,8 +1,12 @@
-# cPanel Application Manager / Passenger
+# คู่มือ cPanel สำหรับ SCI PSRU
+
+**เริ่มที่ [คู่มือ Deploy จาก XAMPP ผ่าน phpMyAdmin](../DEPLOYMENT.md)** สำหรับเว็บ PHP พอร์ต 3088 มีขั้นตอนเตรียม ZIP ย้ายข้อมูลจริง ตั้งรหัสผู้ดูแล วางไฟล์ ตั้ง cron และ rollback
+
+## เอกสารเก่า Application Manager / Passenger
 
 > **อัปเดตล่าสุด:** ผู้ใช้เลือก static frontend + Laravel/PHP แบบ ETMS แล้ว ใช้ [DEPLOYMENT.md](../DEPLOYMENT.md) และ `npm run deploy:zip` สำหรับชุด PHP โดยไม่ใช้ Passenger ข้อความเกี่ยวกับ Standalone/source ZIP ด้านล่างเป็นประวัติทางเลือกเดิม
 
-> **วิธีปัจจุบัน 15 ธันวาคม 2569:** สำหรับ Passenger แบบอัปโหลด ZIP ที่ build เสร็จแล้วและไม่ใช้ SSH ให้ใช้ [DEPLOYMENT.md](../DEPLOYMENT.md) และ workflow cpanel-standalone.yml แทนขั้นตอน source ZIP ด้านล่าง app.js ปัจจุบันโหลด generated standalone server และต้องมี deployment.json จากชุด deploy:zip ข้อความด้านล่างเก็บเป็นประวัติการติดตั้งเดิม/ทางเลือก Meridian ไม่ใช่ขั้นตอนติดตั้ง Standalone รุ่นปัจจุบัน
+> สำหรับ Passenger รุ่นเก่าดู [คู่มือ Standalone](DEPLOYMENT-STANDALONE.md) แยกจากแพ็กเกจ PHP
 
 ## สลับหน้าเว็บโดยเก็บ WordPress — 14 ธันวาคม 2569
 

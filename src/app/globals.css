@@ -767,12 +767,6 @@ svg {
 .blue-text {
   color: var(--blue);
 }
-.smart-section .section-heading h2 {
-  font-family: "Plus Jakarta Sans Variable", sans-serif;
-  font-weight: 800;
-  letter-spacing: -1px;
-  font-size: 40px;
-}
 .smart-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -799,8 +793,6 @@ svg {
 }
 .smart-card h3 {
   font-size: 16px;
-  font-family:
-    "Plus Jakarta Sans Variable", "Noto Sans Thai Variable", sans-serif;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -1322,9 +1314,6 @@ address svg {
     flex-direction: row;
     align-items: end;
     flex-wrap: wrap;
-  }
-  .smart-section .section-heading h2 {
-    font-size: 32px;
   }
   .smart-section .section-heading > .button {
     font-size: 11px;

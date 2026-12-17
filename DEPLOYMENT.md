@@ -1,5 +1,55 @@
 # ติดตั้ง SCI PSRU V2 บน cPanel แบบ ETMS — ไม่ใช้ SSH/Node บนโฮสต์
 
+## คู่มือย้ายจาก XAMPP ผ่าน phpMyAdmin · 17 ธันวาคม 2569
+
+สำหรับเว็บที่เปิดบนพอร์ต 3088 ใช้คู่มือนี้กับโดเมนทดสอบก่อน ผู้ดูแลโฮสต์ต้องยืนยัน Home, Document Root, PHP CLI และชื่อฐานข้อมูลจริง ตัวอย่างด้านล่างใช้ Home เป็น `/web/science` และ Document Root เป็น `/web/science/public_html` ไฟล์ API สาธารณะอ้าง backend จาก `dirname(__DIR__, 2)` หากโครงสร้างโฮสต์ต่างกัน ให้ตรวจพาธใน `public-sci-api/index.php` ก่อนใช้งาน
+
+### เลือกวิธีตามข้อมูลที่จะใช้
+
+| งาน | วิธีเตรียมฐานข้อมูล | ค่าที่ต้องตรวจ |
+|---|---|---|
+| ย้ายงานจาก XAMPP พร้อมข่าว บุคลากร หลักสูตรและรูปที่แก้แล้ว | ทำตามขั้นตอน A–D ด้านล่าง เลือกฐานใหม่ว่าง | เปิด database session/cache เมื่อมีตารางครบ |
+| เริ่มจากข้อมูลตั้งต้น | Import `database-initial.sql` เพียงครั้งเดียวในฐานใหม่ว่าง | ใช้ `SESSION_DRIVER=file` และ `CACHE_STORE=file` เพราะ SQL ชุดนี้ไม่มีตาราง sessions/cache |
+| อัปเดตเว็บที่เปิดใช้งานแล้ว | เก็บฐานเดิม สำรองและทำตามข้อ 8 | เก็บ .env, APP_KEY, สื่อ และข้อมูลที่ผู้ดูแลเพิ่มไว้ |
+
+### A. เตรียมไฟล์เว็บ
+
+1. ตรวจว่าการแก้ไขล่าสุดอยู่ในโค้ดที่ใช้สร้างแพ็กเกจ รวมถึงไฟล์ใหม่ เลือกวิธี build ตามข้อ 2 หรือ GitHub Actions จาก revision ที่ตรวจแล้ว ชุดทดสอบต้องมี PHP พร้อม GD/WebP, pdo_sqlite และ Composer dependencies ฝั่งพัฒนา
+2. ตรวจผล `dist/sci-website-v2.zip` ด้วย `Get-FileHash .\dist\sci-website-v2.zip -Algorithm SHA256` เทียบกับไฟล์ .sha256 ห้ามนำแพ็กเกจของรอบที่ทดสอบล้มเหลวไปใช้
+3. สำรองไฟล์เว็บเดิม ฐานเดิม .htaccess และ .env ไว้นอกพื้นที่สาธารณะ เตรียมพื้นที่ staging ว่าง แยกจาก WordPress และ ETMS
+
+### B. ส่งออก CMS จากเครื่องพัฒนา
+
+1. หยุดแก้เนื้อหาชั่วคราว เปิด [phpMyAdmin ในเครื่อง](http://localhost/phpmyadmin/) เลือก `sci_psru_local` → Export → Custom → SQL เลือก Structure and data สำหรับตารางด้านล่าง เปิดตัวเลือกปิดการตรวจ foreign key ชั่วคราวในไฟล์ส่งออก แล้วตรวจว่าท้ายไฟล์เปิดกลับ ไม่เลือก CREATE DATABASE, USE หรือ DROP TABLE
+2. เลือก `faculty_settings`, `faculty_content`, `faculty_categories`, `faculty_articles`, `faculty_article_categories`, `faculty_media`, `faculty_audit` และ `migrations` รูปที่บันทึกใหม่อยู่ในแถว blob: ของ faculty_settings ส่วนภาษาและรายละเอียดหลักสูตรอยู่ใน faculty_content ต้องย้ายครบชุด
+3. หากใช้ database driver ให้ส่งออก **เฉพาะโครงสร้าง** ของ `sessions`, `cache`, `cache_locks` แยกอีกไฟล์ ไม่ย้ายข้อมูลเซสชัน แคช ล็อก หรือคิวจากเครื่องพัฒนา เก็บไฟล์ SQL เป็นความลับเพราะมีร่างข่าว ข้อมูลบุคลากร และแฮชผู้ดูแล ไม่รวมใน ZIP หรือ Git
+4. ถ้ามีไฟล์เก่าที่ `backend/storage/app/private/media/` ให้คัดลอกไปยัง `sci-api/storage/app/private/media/` นอก public_html ด้วย ตรวจ upload limit ของ phpMyAdmin และ max_allowed_packet เมื่อมีรูปขนาดใหญ่
+
+### C. นำเข้าและตั้งค่า
+
+1. สร้างฐานและผู้ใช้ใน cPanel ผูกสิทธิ์เฉพาะฐานนั้น เลือกฐานว่างใน phpMyAdmin → Import ไฟล์จากข้อ B จนครบ **ไม่ต้องนำเข้า database-initial.sql เพิ่ม** หากนำเข้าไม่ครบ ให้ตรวจข้อผิดพลาดและเริ่มในฐานว่างอีกชุด ห้ามนำเข้าซ้ำทับฐานที่เปิดใช้งาน
+2. เทียบผล SQL ด้านล่างบนต้นทางและปลายทางก่อนเปิดการซิงก์
+
+```sql
+SELECT section, COUNT(*) AS records FROM faculty_content GROUP BY section;
+SELECT state, COUNT(*) AS articles FROM faculty_articles GROUP BY state;
+SELECT COUNT(*) AS media FROM faculty_media;
+SELECT COUNT(*) AS images FROM faculty_settings WHERE name LIKE 'blob:%';
+SELECT COUNT(*) AS baseline FROM faculty_settings WHERE name='baseline';
+```
+
+3. สร้าง .env สำหรับเซิร์ฟเวอร์ตามข้อ 3 ใช้ APP_KEY ใหม่สำหรับการติดตั้งครั้งแรก ตั้ง HTTPS ให้ตรงโดเมน staging และใช้รหัสแอดมินใหม่เฉพาะเซิร์ฟเวอร์ ห้ามอัปโหลด backend/.env ของเครื่องพัฒนา
+4. หากใช้แฮชในฐานข้อมูล ให้สร้าง bcrypt ใหม่ด้วยสคริปต์ข้อ 3 แล้วแก้เฉพาะ payload แถว name=admin_hash ใน faculty_settings **บนฐานใหม่** ผ่าน phpMyAdmin ใส่เฉพาะค่าแฮชไม่รวมเครื่องหมายคำพูด ตั้ง `CMS_DATABASE_ADMIN=true` และเว้น `CMS_ADMIN_PASSWORD_HASH=` ว่าง หากไม่มีแถวดังกล่าวให้เพิ่มแถวหรือเลือกโหมด `CMS_DATABASE_ADMIN=false` แล้วตั้ง bcrypt ใน .env ตามข้อ 3 แทน
+5. เมื่อมีตารางโครงสร้างจากข้อ B ครบ จึงตั้ง `SESSION_DRIVER=database` และ `CACHE_STORE=database` หากเลือก file ให้ตรวจสิทธิ์เขียน storage/framework เปิด Show Hidden Files ใน File Manager เพื่อดู .env และ .htaccess
+
+### D. ตรวจรับก่อนสลับเว็บ
+
+- วางไฟล์ตามผังอัปโหลดและข้อ 5 ตรวจ API และ HTTPS ตามข้อ 6 ดูว่า URL ของ API ส่ง JSON จริง ทดลองล็อกอินและออกจากระบบบน staging
+- เปิดข่าว WordPress จากหน้าแรกและหน้ารวมข่าว ตรวจว่าอยู่ที่ /news/detail/ และ API อ่าน /wp-json/wp/v2/posts/{id} ได้ ทดสอบข่าวหลายภาษาใน staging ตรวจรูปปกและข่าวร่าง
+- ตรวจ /personnel/ ทั้งสี่กลุ่ม /programs/ และหน้ารายละเอียด /research/ และฟอนต์ SCI SMART ตรวจสไลด์อัตโนมัติและปุ่มหยุด
+- ตั้ง cron ตามข้อ 7 ตรวจ /sci-api/api/v1/facebook ว่า automatic=true, failed=false และ checkedAt เปลี่ยนหลังรอบที่สำเร็จ เก็บ token ใน .env ของ backend เท่านั้น
+- สลับเว็บหลังได้รับอนุมัติเท่านั้น หากพบข้อผิดพลาดให้ใช้ข้อ 8 และตรวจ health, ข่าว, รูปภาพ และเส้นทาง WordPress ซ้ำ
+
 ## ข่าวจาก WordPress
 
 Laravel เปิดอ่านข่าวสาธารณะโดยอัตโนมัติ ตั้ง `WORDPRESS_NEWS_ENABLED=true` และ `CONTENT_REVALIDATE_SECONDS=900` ใน `/web/science/sci-api/.env` ไม่ต้องใช้รหัส WordPress ระบบจะตรวจข่าวเมื่อมีผู้เรียกหลังแคชหมดอายุ หากต้องการแสดงเฉพาะข่าวใน CMS ใหม่ให้ตั้ง `WORDPRESS_NEWS_ENABLED=false`
@@ -27,6 +77,19 @@ PHP **8.2+** (ทดสอบ local8.3.37; ETMS แนะนำ8.3), extensions 
 ไม่จำเป็นต้องยืนยันเวอร์ชัน Node ของ Passenger สำหรับวิธีนี้ แต่ต้องตรวจ PHP/ส่วนขยาย/MySQL ของโฮสต์จริงก่อนเปิดบริการ ยังไม่ถือว่า ETMS deploy ได้คือการยืนยัน PHP extensions หรือสิทธิ์ทุกอย่างของ SCI API ใหม่
 
 ## 2. สร้างแพ็กเกจบนเครื่องตนเอง
+
+สำหรับ Windows ที่มี XAMPP ใช้ค่าด้านล่างใน PowerShell ที่รากโปรเจกต์ก่อนรันคำสั่งสร้าง ZIP ตรวจว่า PHP CLI เปิด gd พร้อม WebP, zip และ pdo_sqlite แล้ว หาก php.exe โหลด gd อยู่แล้ว ไม่ต้องเปิด TEST_LOAD_GD ซ้ำ ตรวจว่า python เป็น Python 3 ที่ติดตั้งจริง หากใช้เพียง Windows Store alias ให้ใช้วิธี GitHub Actions ข้างล่างหรือระบุพาธ python.exe จริงใน PYTHON
+
+```powershell
+$env:PHP_BINARY = 'C:\xampp\php\php.exe'
+$env:COMPOSER_PHAR = (Resolve-Path '.tools\composer.phar').Path
+$env:TEST_BROWSER = 'msedge'
+& $env:PHP_BINARY -m
+python --version
+& $env:PHP_BINARY $env:COMPOSER_PHAR install --working-dir=backend
+```
+
+คำสั่งแพ็กสร้างโฟลเดอร์ deploy/science-psru ใหม่ทุกครั้ง ให้เก็บไฟล์ส่วนตัวและไฟล์ตั้งค่าจริงแยกจากโฟลเดอร์นี้
 
 ใช้ Node22.13+, npm, Python3, PHP8.2+/Composer2 และ Playwright browser ในเครื่องพัฒนา เครื่องนี้เตรียม PHP/Composer แบบ portable ไว้ใน `.tools/` ซึ่งไม่รวมใน Git/ZIP ถ้าเครื่องอื่นไม่มี PHP ให้ติดตั้งเอง หรือบน Windows รัน `python scripts/bootstrap-php-tools.py` เพื่อดาวน์โหลดจากแหล่งทางการพร้อมตรวจ checksum โดยไม่เปลี่ยน PHP ทั้งระบบ
 
@@ -79,6 +142,7 @@ APP_DEBUG=false
 APP_URL=https://science.psru.ac.th/sci-api
 FRONTEND_URL=https://science.psru.ac.th
 CMS_PUBLIC_PREFIX=/sci-api
+CMS_DATABASE_ADMIN=false
 CMS_ADMIN_PASSWORD_HASH='ค่า bcrypt ที่สร้างเอง'
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -170,7 +234,7 @@ Health ไม่แสดง paths/secrets และไม่ยืนยัน 
 * * * * * cd /web/science/sci-api && /usr/local/bin/php artisan schedule:run >> /dev/null 2>&1
 ```
 
-PHP path ต้องใช้ค่าที่โฮสต์ยืนยัน ไม่เดาว่า /usr/local/bin/php ใช้ทุกบัญชี งานตรวจทุก30นาทีและมี lock; กดดึงโพสต์ทันทีจากหลังบ้านได้เมื่อมี token เก็บเฉพาะ public/published ไม่ซ่อน และคงชื่อ/ตัวเลือกซ่อนที่ผู้ดูแลแก้ไว้ APIerrorคงสำเนาเดิม แต่ APIสำเร็จว่างจะถอนโพสต์/รูปเก่า ไม่มีการคัดลอกระบบ login ของ SCI SMART
+เลือก PHP CLI ที่โฮสต์ยืนยัน ใน cPanel เลือกความถี่ทุกนาทีแล้วใส่เฉพาะคำสั่งตั้งแต่ cd เป็นต้นไปในช่อง Command ตัวจัดตารางทำงานทุกนาทีและเว้นอย่างน้อย 120 วินาทีระหว่างการซิงก์อัตโนมัติ มี lock ป้องกันงานซ้อน หน้าเว็บตรวจรายการทุก 60 วินาทีขณะที่เปิดแท็บ กดดึงโพสต์ทันทีจากแอดมินได้เมื่อมี token หาก API ล้มเหลวจะคงข้อมูลรอบก่อน หากตอบสำเร็จแต่ไม่มีโพสต์สาธารณะจะนำรายการเดิมออกจากหน้าเว็บ
 
 ## 8. Update และ Rollback
 

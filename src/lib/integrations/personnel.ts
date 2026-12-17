@@ -97,7 +97,6 @@ export function getPersonnel(): ContentResult<PersonnelRecord> & {
     groups: groups.map(({ id, label, source }) => ({ id, label, source })),
     source: "https://science.psru.ac.th/",
     checkedAt,
-    message:
-      "ข้อมูลสำเนาจากหน้าบุคลากรที่เผยแพร่สาธารณะ ณ วันที่ดึงข้อมูล ตำแหน่งและสังกัดอาจเปลี่ยนแปลงได้",
+    message: null,
   };
 }

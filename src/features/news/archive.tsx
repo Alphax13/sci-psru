@@ -147,9 +147,9 @@ function ArchiveCard({
         <a
           href={item.url}
           className="text-link"
-          aria-label={`อ่านข่าวต้นฉบับ ${item.title}`}
+          aria-label={`อ่านรายละเอียด ${item.title}`}
         >
-          <T text="อ่านข่าวต้นฉบับ" />
+          <T text="อ่านรายละเอียด" />
           <ArrowUpRight size={17} aria-hidden="true" />
         </a>
       </div>
