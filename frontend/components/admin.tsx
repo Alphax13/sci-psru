@@ -1,8 +1,8 @@
 "use client";
 /* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-location-assign-relative-destination -- Static admin form navigation deliberately reloads session and API state. */
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { apiBase, mutate, useApi } from "@php/lib/api";
+import { apiBase, LoginThrottle, mutate, useApi } from "@php/lib/api";
 import { sections, sectionKey, states, fieldLabels } from "@/lib/cms/sections";
 import { site } from "@/config/site";
 import { Portrait } from "@/app/admin/portrait";
@@ -104,12 +104,26 @@ export default function Admin() {
     [open, setOpen] = useState(false);
   const {
     data,
-    error: unauthorized,
+    status,
     loading,
   } = useApi<ResponseData | null>(
     `/admin?section=${section}&edit=${encodeURIComponent(edit || "")}&q=${encodeURIComponent(["news", "people", "programs"].includes(section) ? "" : q)}&refresh=${generation}`,
     null,
   );
+  const [wait, setWait] = useState(0);
+  const [retryAt, setRetryAt] = useState(0);
+  useEffect(() => {
+    if (!retryAt) return;
+    const timer = window.setInterval(() => {
+      const left = Math.max(0, Math.ceil((retryAt - Date.now()) / 1000));
+      setWait(left);
+      if (!left) {
+        window.clearInterval(timer);
+        setError("");
+      }
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [retryAt]);
   const refresh = () => setGeneration((n) => n + 1);
   async function submit(
     e: FormEvent<HTMLFormElement>,
@@ -117,6 +131,7 @@ export default function Admin() {
     after?: () => void,
   ) {
     e.preventDefault();
+    if (pending || (endpoint === "/login" && wait)) return;
     setPending(true);
     setError("");
     setMessage("");
@@ -126,12 +141,16 @@ export default function Admin() {
       if (after) after();
       else window.location.assign(listUrl + "&saved=1");
     } catch (e) {
+      if (e instanceof LoginThrottle && e.seconds) {
+        setWait(e.seconds);
+        setRetryAt(Date.now() + e.seconds * 1000);
+      }
       setError(e instanceof Error ? e.message : "บันทึกไม่สำเร็จ");
     } finally {
       setPending(false);
     }
   }
-  const signedIn = !!data && !unauthorized;
+  const signedIn = !!data && status === 200;
   const brand = (
     <header className="cms-head">
       <div className="container">
@@ -185,6 +204,12 @@ export default function Admin() {
           <p>สำหรับผู้ดูแลเว็บไซต์คณะวิทยาศาสตร์และเทคโนโลยี</p>
           {loading ? (
             <p role="status">กำลังตรวจสอบเซสชัน…</p>
+          ) : status !== 401 ? (
+            <form onSubmit={(event) => submit(event, "/logout", () => window.location.reload())}>
+              <p role="alert">โหลดข้อมูลหลังบ้านไม่ได้ กรุณาตรวจสอบการเชื่อมต่อเซิร์ฟเวอร์และฐานข้อมูล แล้วลองโหลดอีกครั้ง</p>
+              <button type="button" disabled={pending} onClick={refresh}>โหลดข้อมูลอีกครั้ง</button>
+              <button disabled={pending}>ออกจากระบบ</button>
+            </form>
           ) : (
             <form onSubmit={(e) => submit(e, "/login", refresh)}>
               <label>
@@ -197,7 +222,9 @@ export default function Admin() {
                   maxLength={256}
                 />
               </label>
-              <button disabled={pending}>เข้าสู่ระบบ</button>
+              <button disabled={pending || wait > 0}>
+                {wait > 0 ? `ลองอีกครั้งใน ${wait} วินาที` : "เข้าสู่ระบบ"}
+              </button>
             </form>
           )}
           {error && <p role="alert">{error}</p>}

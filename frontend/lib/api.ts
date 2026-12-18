@@ -100,6 +100,12 @@ export function useSite() {
   return site;
 }
 let token = "";
+export class LoginThrottle extends Error {
+  constructor(readonly seconds: number) {
+    super("พยายามเข้าสู่ระบบหลายครั้งเกินไป กรุณารอก่อนลองอีกครั้ง");
+  }
+}
+
 export async function mutate(
   path: string,
   body: FormData | Record<string, unknown>,
@@ -124,6 +130,10 @@ export async function mutate(
     body: form ? body : JSON.stringify(body),
   });
   if (r.status === 419) token = "";
+  if (path === "/login" && r.status === 429) {
+    const seconds = Number(r.headers.get("Retry-After"));
+    throw new LoginThrottle(Number.isInteger(seconds) && seconds > 0 ? seconds : 0);
+  }
   const result = await r.json();
   if (!r.ok) throw Error(result.message || "บันทึกไม่สำเร็จ");
   if (path === "/login" || path === "/logout") token = "";

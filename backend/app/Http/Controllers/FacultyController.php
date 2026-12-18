@@ -7,6 +7,7 @@ use App\Services\FacultyStore;
 use App\Services\ArticleText;
 use App\Services\ProgramEditor;
 use App\Services\WordPressNews;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -177,7 +178,18 @@ class FacultyController extends Controller
         $r->validate(['password' => 'required|string|max:256']);
         $password = $r->input('password');
         abort_if(strlen($password) > 72 || str_contains($password, "\0"), 422, 'รูปแบบรหัสผ่านไม่ถูกต้อง');
-        $hash = $this->adminHash();
+        try {
+            $hash = $this->adminHash();
+        } catch (QueryException $e) {
+            if ((int) ($e->errorInfo[1] ?? $e->getCode()) !== 1045) {
+                throw $e;
+            }
+            Log::error('CMS login unavailable: database access denied (1045)');
+
+            return response()->json([
+                'message' => 'ระบบเชื่อมต่อฐานข้อมูลไม่ได้ กรุณาแจ้งผู้ดูแลระบบเพื่อตรวจสอบการเชื่อมต่อ',
+            ], 503);
+        }
         $verified = password_get_info($hash)['algo'] !== null && password_verify($password, $hash);
         $this->logVerification($hash, $verified);
         abort_unless($verified, 401, 'เข้าสู่ระบบไม่สำเร็จ');
