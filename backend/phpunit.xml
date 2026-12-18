@@ -20,7 +20,7 @@
     <php>
         <env name="WORDPRESS_NEWS_ENABLED" value="false" force="true"/>
         <env name="APP_ENV" value="testing"/>
-        <env name="CMS_DATABASE_ADMIN" value="false" force="true"/>
+        <env name="CMS_DATABASE_ADMIN" value="0" force="true"/>
         <env name="APP_URL" value="http://localhost" force="true"/>
         <env name="FRONTEND_URL" value="https://science.psru.ac.th" force="true"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>

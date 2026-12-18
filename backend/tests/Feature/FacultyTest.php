@@ -93,6 +93,34 @@ class FacultyTest extends TestCase
         return $this->withSession(['faculty_admin' => hash('sha256', config('faculty.admin_hash'))]);
     }
 
+    public function test_download_publication_and_access(): void
+    {
+        $path = '/api/v1/admin/downloads';
+        $this->postJson($path)->assertUnauthorized();
+        $fields = ['revision'=>0,'title'=>'Test download','category'=>'Test group'];
+        $this->admin()->postJson($path, $fields + ['file'=>UploadedFile::fake()->createWithContent('bad.pdf','invalid')])->assertStatus(422);
+        $this->postJson($path, $fields + ['file'=>UploadedFile::fake()->createWithContent('test.pdf','%PDF-test')])->assertOk();
+        $code = $this->getJson('/api/v1/admin?section=downloads')->assertOk()->json('items.0.code');
+        $url = '/api/v1/downloads/'.$code;
+        $this->get($url)->assertNotFound();
+        $this->getJson('/api/v1/site')->assertJsonCount(0,'downloads');
+        $this->postJson($path, ['code'=>$code,'revision'=>1,'published'=>1]+$fields)->assertOk();
+        $this->get($url)->assertOk()->assertContent('%PDF-test');
+        $this->getJson('/api/v1/site')->assertJsonPath('downloads.0.data.title','Test download');
+        $this->postJson($path,['code'=>$code,'revision'=>1,'remove'=>1])->assertStatus(409);
+        $this->postJson($path,['code'=>$code,'revision'=>2,'remove'=>1])->assertOk();
+        $this->get($url)->assertNotFound();
+        $this->postJson($path,['code'=>'ad14ff92a81244ac5be1']+$fields)->assertOk();
+        $this->getJson('/api/v1/site')->assertJsonPath('downloads.0.data.title','');
+    }
+
+    public function test_health_rejects_incomplete_news_import(): void
+    {
+        \Illuminate\Support\Facades\Schema::rename('faculty_articles', 'missing_articles');
+        $this->getJson('/api/v1/health')->assertStatus(503)
+            ->assertExactJson(['status' => 'unavailable', 'database' => 'unavailable']);
+    }
+
     public function test_public_site_excludes_drafts_and_admin_requires_session(): void
     {
         $this->getJson('/api/v1/health')->assertOk()->assertJson(['status' => 'ok']);

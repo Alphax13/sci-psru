@@ -6,13 +6,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { aboutNavigation } from "@/config/site";
-import { useSite } from "@php/lib/api";
+import { apiBase, useSite } from "@php/lib/api";
 import { parseCommittees } from "@/features/faculty/committees";
 import { CommitteeDirectory } from "@/components/faculty/committee-directory";
 import "@/app/(faculty)/faculty.css";
 
 export default function Faculty({ slug }: { slug: string[] }) {
-  const result = useSite().pages;
+  const { pages: result, downloads, loadingNews } = useSite();
   const page = result.pages.find((page) => page.path === `/${slug.join("/")}`);
   if (!page) notFound();
   const committees =
@@ -70,7 +70,17 @@ export default function Faculty({ slug }: { slug: string[] }) {
                 </p>
               }
             >
-              <FacultyDocuments documents={page.documents} />
+              {loadingNews ? (
+                <p role="status">กำลังโหลดเอกสาร…</p>
+              ) : downloads ? (
+                <FacultyDocuments
+                  documents={page.documents}
+                  changes={downloads}
+                  base={apiBase + "/downloads"}
+                />
+              ) : (
+                <p role="alert">ไม่สามารถโหลดรายการเอกสารได้ในขณะนี้</p>
+              )}
             </Suspense>
           ) : committees ? (
             <CommitteeDirectory groups={committees} />

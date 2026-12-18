@@ -93,6 +93,47 @@ try {
     });
   await page.fill("[name=password]", password);
   await click("เข้าสู่ระบบ");
+  await main.getByText("ไฟล์ดาวน์โหลด", { exact: true }).click();
+  await expect(page.locator(".dl-row")).toHaveCount(45);
+  if (process.env.CAPTURE_DOWNLOADS) {
+    for (const width of [320,375,768,1024,1440]) {
+      await page.setViewportSize({width,height:950});
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+      if (width===1440) await page.screenshot({path:"docs/downloads-admin.png"});
+    }
+  }
+  await click("เพิ่มไฟล์");
+  await page.fill(".dl-form [name=title]", "เอกสารทดสอบ");
+  await page.fill(".dl-form [name=category]", "หมวดทดสอบ");
+  await page.setInputFiles(".dl-form [name=file]", {
+    name:"test.pdf",mimeType:"application/pdf",buffer:Buffer.from("%PDF-test"),
+  });
+  await page.check(".dl-form [name=published]");
+  const savedFile = page.waitForResponse(r=>r.url().includes("/admin/downloads"));
+  await click("บันทึก");
+  const saveResponse=await savedFile;
+  expect(saveResponse.status()).toBe(200);
+  await expect(page.locator(".dl-row")).toHaveCount(46);
+  await page.goto("/downloads");
+  await page.locator(".dl-tabs a").filter({hasText:"หมวดทดสอบ"}).click();
+  await expect(page.locator(".document-item")).toHaveCount(1);
+  const fileUrl=await page.locator(".document-item a").getAttribute("href");
+  expect(await (await page.request.get(fileUrl)).text()).toBe("%PDF-test");
+  await page.goto("/admin?section=downloads");
+  await click("แก้ไข เอกสารทดสอบ");
+  page.once("dialog",dialog=>dialog.accept());
+  await click("ลบไฟล์");
+  await expect(page.locator(".dl-row")).toHaveCount(45);
+  await check(fileUrl,404);
+  if (process.env.CAPTURE_DOWNLOADS) {
+    await page.goto("/downloads");
+    await page.evaluate(()=>document.fonts.ready);
+    for (const width of [375,1440]) {
+      await page.setViewportSize({width,height:1050});
+      await page.screenshot({path:"docs/downloads-"+width+".png"});
+    }
+  }
+  await page.goto("/admin");
   await main.getByText("เขียนข่าว", { exact: true }).click();
   await page.fill("[name=title]", "ทดสอบ SQL");
   await page.check('input[name=extra][value="7"]');

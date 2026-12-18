@@ -5,8 +5,12 @@ import { useSearchParams } from "next/navigation";
 import { apiBase, LoginThrottle, mutate, useApi } from "@php/lib/api";
 import { sections, sectionKey, states, fieldLabels } from "@/lib/cms/sections";
 import { site } from "@/config/site";
+import { DownloadAdmin } from "@/features/faculty/download-admin";
+import initial from "../data/site.json";
+import type { Change } from "@/features/faculty/downloads";
 import { Portrait } from "@/app/admin/portrait";
 import {
+  Download,
   Newspaper,
   Tags,
   FileText,
@@ -34,6 +38,7 @@ const NewsEditor = dynamic(() => import("./news-editor"), {
 const icons: Record<string, typeof Newspaper> = {
   news: Newspaper,
   categories: Tags,
+  downloads: Download,
   pages: FileText,
   people: Users,
   programs: GraduationCap,
@@ -78,6 +83,7 @@ type ResponseData = {
 };
 const tabs = {
   news: "ข่าวสาร",
+  downloads: "ไฟล์ดาวน์โหลด",
   categories: "หมวดข่าว",
   ...Object.fromEntries(Object.entries(sections).map(([k, v]) => [k, v.label])),
   audit: "ประวัติการแก้ไข",
@@ -102,11 +108,7 @@ export default function Admin() {
     [error, setError] = useState(""),
     [pending, setPending] = useState(false),
     [open, setOpen] = useState(false);
-  const {
-    data,
-    status,
-    loading,
-  } = useApi<ResponseData | null>(
+  const { data, status, loading } = useApi<ResponseData | null>(
     `/admin?section=${section}&edit=${encodeURIComponent(edit || "")}&q=${encodeURIComponent(["news", "people", "programs"].includes(section) ? "" : q)}&refresh=${generation}`,
     null,
   );
@@ -205,9 +207,18 @@ export default function Admin() {
           {loading ? (
             <p role="status">กำลังตรวจสอบเซสชัน…</p>
           ) : status !== 401 ? (
-            <form onSubmit={(event) => submit(event, "/logout", () => window.location.reload())}>
-              <p role="alert">โหลดข้อมูลหลังบ้านไม่ได้ กรุณาตรวจสอบการเชื่อมต่อเซิร์ฟเวอร์และฐานข้อมูล แล้วลองโหลดอีกครั้ง</p>
-              <button type="button" disabled={pending} onClick={refresh}>โหลดข้อมูลอีกครั้ง</button>
+            <form
+              onSubmit={(event) =>
+                submit(event, "/logout", () => window.location.reload())
+              }
+            >
+              <p role="alert">
+                โหลดข้อมูลหลังบ้านไม่ได้ กรุณาตรวจสอบการเชื่อมต่อเซิร์ฟเวอร์และฐานข้อมูล
+                แล้วลองโหลดอีกครั้ง
+              </p>
+              <button type="button" disabled={pending} onClick={refresh}>
+                โหลดข้อมูลอีกครั้ง
+              </button>
               <button disabled={pending}>ออกจากระบบ</button>
             </form>
           ) : (
@@ -389,6 +400,17 @@ export default function Admin() {
                 />
               )}
             </>
+          )}
+          {section === "downloads" && (
+            <DownloadAdmin
+              documents={
+                initial.pages.pages.find((p) => p.path === "/downloads")
+                  ?.documents || []
+              }
+              changes={data.items as unknown as Change[]}
+              base={apiBase + "/downloads"}
+              save={(body) => mutate("/admin/downloads", body)}
+            />
           )}
           {section === "categories" && (
             <>

@@ -6,6 +6,7 @@ export type SiteData = Omit<
   typeof initial,
   "news" | "researchNews" | "categories"
 > & {
+  downloads?: import("@/features/faculty/downloads").Change[];
   news: NewsPage;
   loadingNews?: boolean;
   researchNews: NewsPage;

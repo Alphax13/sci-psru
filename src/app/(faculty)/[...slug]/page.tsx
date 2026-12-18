@@ -1,5 +1,6 @@
 import { T } from "@/components/language";
 import { Suspense } from "react";
+import {downloadChanges} from "@/lib/cms/downloads";
 import { FacultyDocuments } from "@/features/faculty/documents";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -97,7 +98,7 @@ export default async function FacultyPage({ params }: Props) {
                 </p>
               }
             >
-              <FacultyDocuments documents={page.documents} />
+              <FacultyDocuments documents={page.documents} changes={downloadChanges(false)} />
             </Suspense>
           ) : committees ? (
             <CommitteeDirectory groups={committees} />

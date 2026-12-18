@@ -1,5 +1,13 @@
 # การเชื่อมต่อและผลตรวจแหล่งข้อมูล
 
+## ไฟล์ดาวน์โหลด
+
+ใช้รหัสจากชื่อไฟล์เดิมในหน้า 1000 และ UUID สำหรับไฟล์ใหม่ เก็บชื่อ หมวด สถานะ ขนาดและนามสกุลใน section `downloads` พร้อม revision ตรวจการแก้ไขพร้อมกัน บันทึกประวัติใน audit ข้อมูลของสองระบบแยกกัน ไม่ต้องเปลี่ยน schema
+
+- Next.js ใช้ POST `/admin/downloads` พร้อมคุกกี้แอดมินและตรวจ origin เก็บไฟล์ใน SQLite section `download_files` และอ่านผ่าน GET `/api/downloads/{code}`
+- Laravel ใช้ POST `/api/v1/admin/downloads` พร้อมเซสชันและ CSRF เก็บไฟล์ใน faculty_settings ชื่อ `download:{code}` อ่านผ่าน GET `/api/v1/downloads/{code}` ใต้ prefix ของ API รายการสาธารณะมากับ site ส่วนรายการทั้งหมดอยู่ใน admin?section=downloads
+- ส่ง multipart ด้วย code, revision, title, category, file และ published=1 เมื่อเผยแพร่ ใช้ remove=1 เพื่อลบไฟล์ใหม่ การอ่านไฟล์ที่ซ่อนคืน 404 การซ่อนเอกสารเดิมมีผลเฉพาะรายการ ไฟล์ static ยังเป็นสาธารณะ การตรวจลายเซ็นไฟล์ไม่ได้สแกนมัลแวร์
+
 ## ข่าวใน Laravel วันที่ 16 ธันวาคม 2569
 
 WordPressNews อ่าน GET สาธารณะจาก https://science.psru.ac.th/wp-json/wp/v2/posts โดยใช้ status=publish, per_page=100, page และ _embed=wp:featuredmedia,wp:term ไม่ส่ง credential ไม่ตาม redirect ตรวจ X-WP-TotalPages จำกัด 10 หน้า 4 MiB ต่อหน้า timeout 12 วินาทีต่อครั้งและงบรวมประมาณ 24 วินาที ข้ามข่าว protected และลิงก์นอกโดเมน ดึง title/excerpt เป็นข้อความ date_gmt เป็น UTC และภาพจาก uploads เท่านั้น ใช้ id ติดลบในรายการเพื่อแยกจาก CMS เช่น -4920 เปิด /news/detail/?id=-4920 ผ่าน API /sci-api/api/v1/news/-4920 ซึ่งอ่าน GET /wp-json/wp/v2/posts/4920?_fields=id,status,content เฉพาะข่าวสาธารณะในรายการ ตรวจรหัสและ content.protected ก่อนแปลงเป็นข้อความและองค์ประกอบที่อนุญาต แคชตาม CONTENT_REVALIDATE_SECONDS จำกัด 4 MiB และ 12 วินาที ไม่ตาม redirect และไม่ส่งข้อมูลรับรอง รูปและเอกสารยังอ้างอิงต้นทาง

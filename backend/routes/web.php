@@ -22,6 +22,8 @@ Route::prefix('api/v1')->group(function () {
     Route::get('csrf', [FacultyController::class, 'csrf']);
     Route::post('login', [FacultyController::class, 'login'])->middleware('throttle:8,10');
     Route::post('logout', [FacultyController::class, 'logout']);
+    Route::get('downloads/{code}', [FacultyController::class, 'download'])->where('code','[a-f0-9-]+');
+    Route::post('admin/downloads', [FacultyController::class, 'saveDownload']);
     Route::get('admin', [FacultyController::class, 'admin']);
     Route::post('admin/news', [FacultyController::class, 'saveArticle']);
     Route::get('admin/news/{id}/image', [FacultyController::class, 'previewImage'])->whereNumber('id');

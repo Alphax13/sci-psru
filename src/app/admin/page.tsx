@@ -6,6 +6,7 @@ import {
   Plus,
   SquarePen,
   ExternalLink,
+  Download,
   Newspaper,
   Layers,
   Landmark,
@@ -20,6 +21,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { site } from "@/config/site";
+import { DownloadAdmin } from "@/features/faculty/download-admin";
+import { getFacultyPages } from "@/lib/integrations/faculty-pages";
+import { downloadChanges } from "@/lib/cms/downloads";
 import { MobileMenu } from "./mobile-menu";
 import { Portrait } from "./portrait";
 import {
@@ -51,6 +55,7 @@ export const metadata = {
 export const dynamic = "force-dynamic";
 const tabs = {
   news: "ข่าวสาร",
+  downloads: "ไฟล์ดาวน์โหลด",
   categories: "หมวดข่าว",
   ...Object.fromEntries(
     Object.entries(sections).map(([key, v]) => [key, v.label]),
@@ -60,6 +65,7 @@ const tabs = {
 const icons: Record<string, LucideIcon> = {
   news: Newspaper,
   categories: Layers,
+  downloads: Download,
   pages: Landmark,
   people: Users,
   programs: BookOpen,
@@ -196,6 +202,15 @@ export default async function Admin({
             </p>
           )}
           {section === "news" && <News edit={edit} q={q} />}
+          {section === "downloads" && (
+            <DownloadAdmin
+              documents={
+                getFacultyPages().pages.find((p) => p.path === "/downloads")
+                  ?.documents || []
+              }
+              changes={downloadChanges(true)}
+            />
+          )}
           {section === "categories" && (
             <>
               <h2>หมวดข่าว</h2>

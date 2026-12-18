@@ -160,6 +160,14 @@ class FacultyStore
             $items = array_map(fn ($item) => array_merge($item, $current[(string) $item['id']] ?? []), $base[$key]['items']);
             $base[$key]['items'] = $items;
         }
+        $base['downloads'] = [];
+        foreach ($this->rows('downloads') as $row) {
+            if ($row['data']['published']) {
+                $base['downloads'][] = $row;
+            } elseif (strlen($row['code']) === 20) {
+                $base['downloads'][] = ['code'=>$row['code'], 'revision'=>0, 'data'=>['published'=>false,'category'=>'','title'=>'','ext'=>'','size'=>0]];
+            }
+        }
         $current = $this->map('pages');
         $base['pages']['pages'] = array_map(fn ($p) => array_merge($p, $current[(string) $p['id']] ?? []), $base['pages']['pages']);
         $base['news'] = $this->news([], 24);

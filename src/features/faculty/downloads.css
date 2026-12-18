@@ -1,0 +1,115 @@
+.dl-tabs,
+.dl-bar,
+.dl-title,
+.dl-row,
+.dl-admin button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dl-tabs,
+.dl-title {
+  margin-top: 24px;
+}
+.dl-tabs a,
+.dl-admin button:not(.button) {
+  background: white;
+  border: 1px solid #c8d3e4;
+  padding: 9px 14px;
+  border-radius: 12px;
+  color: #18365e;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.dl-tabs a:hover,
+.dl-admin button:not(.button):hover {
+  background: #edf3fa;
+}
+.dl-tabs [aria-current="page"] {
+  background: #0b1930;
+  color: white;
+}
+.dl-tabs span {
+  margin-left: 5px;
+}
+.dl-tabs [aria-current] span {
+  color: #ffc629;
+}
+.dl-title,
+.dl-admin .dl-title {
+  background: #edf3fa;
+  border-left: 4px solid #ffc629;
+  border-radius: 0 12px 12px 0;
+  padding: 14px 18px;
+  font-size: 18px;
+  color: #0b1930;
+  overflow-wrap: anywhere;
+}
+.document-item h3 {
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.dl-admin {
+  background: white;
+  padding: clamp(12px, 3vw, 32px);
+  border-radius: 16px;
+  min-width: 0;
+}
+.dl-bar {
+  margin-bottom: 20px;
+}
+.dl-bar h2,
+.dl-row div {
+  flex: 1 1 200px;
+}
+.dl-admin a {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+.dl-row {
+  padding: 16px 4px;
+  border-bottom: 1px solid #dae2ef;
+}
+.dl-row small {
+  display: block;
+  color: #526176;
+  margin-top: 4px;
+}
+.dl-form {
+  display: grid;
+  gap: 18px;
+  max-width: 660px;
+}
+.dl-admin :is(input:not([type="checkbox"]), select) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid #b6c5d8;
+  border-radius: 10px;
+  padding: 10px;
+  background: white;
+  min-height: 44px;
+}
+.dl-bar :is(input, select) {
+  flex: 1 1 200px;
+}
+.dl-form label {
+  min-width: 0;
+}
+.dl-form input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+.dl-admin button[name="remove"],
+.dl-admin [role="alert"] {
+  color: #a61919;
+}
+.dl-admin button {
+  cursor: pointer;
+}

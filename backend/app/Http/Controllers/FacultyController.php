@@ -17,6 +17,8 @@ use Illuminate\Validation\Rule;
 
 class FacultyController extends Controller
 {
+    use ManagesDownloads;
+
     public function __construct(private FacultyStore $store) {}
 
     private function adminMode(): string
@@ -74,7 +76,9 @@ class FacultyController extends Controller
     public function health()
     {
         try {
-            DB::select('SELECT 1');
+            foreach (['faculty_articles', 'faculty_categories', 'faculty_article_categories', 'faculty_content', 'faculty_media', 'faculty_audit'] as $table) {
+                DB::table($table)->limit(1)->exists();
+            }
             if(!DB::table('faculty_settings')->where('name','baseline')->exists())throw new \RuntimeException('CMS not initialized');
 
             return response()->json(['status' => 'ok', 'database' => 'ok'])->header('Cache-Control', 'no-store');
@@ -239,6 +243,8 @@ class FacultyController extends Controller
                 }
                 usort($items, fn ($a, $b) => strtotime($b->updated_at) <=> strtotime($a->updated_at));
             }
+        } elseif ($section === 'downloads') {
+            $items = $this->store->rows('downloads');
         } elseif ($section === 'categories') {
             $items = $this->store->publicCategories()['items'];
         } elseif ($section === 'audit') {
