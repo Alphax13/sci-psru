@@ -1,5 +1,14 @@
 # การเชื่อมต่อและผลตรวจแหล่งข้อมูล
 
+## Laravel CMS บน /sci-api/api/v1
+
+คำสั่งเขียนต้องมีเซสชันผู้ดูแลและ CSRF ใช้ POST admin/content/{section}/new พร้อม revision=0 หรือใช้รหัสเดิมและ revision ปัจจุบันเมื่อแก้ไข ส่ง POST admin/remove/{section}/{code} พร้อม revision เพื่อลบ หมวดข่าวส่ง previous เป็นชื่อเดิมด้วย บันทึกหมวดผ่าน admin/categories และไฟล์ผ่าน admin/downloads แยกกัน เมื่อข้อมูลเปลี่ยนจะตอบ 409 ให้โหลดรายการใหม่ การลบหมวดที่มีข่าวผูกอยู่ตอบ 422
+
+ข่าว WordPress ใช้ POST admin/wordpress/{id} โดย id เป็นลบ ส่ง title, excerpt และ revision หรือ remove=1 พร้อม revision ตัวอย่างผลสำเร็จคือ {"ok":true} ระบบเก็บการเปลี่ยนแปลงแยกจากแคชต้นทางใน faculty_content ไม่มีการเขียนกลับไปยัง WordPress หรือ Facebook
+
+GET site ส่ง services.items สำหรับพอร์ทัล และ universityServices สำหรับลิงก์มหาวิทยาลัยสี่รายการจากผู้ดูแลและรายการที่เพิ่มเอง e-Document เป็น HTTP ตามที่ได้รับ ยังไม่ได้ยืนยัน HTTPS หรือทดสอบเข้าสู่ระบบภายนอก
+
+
 ## ไฟล์ดาวน์โหลด
 
 ใช้รหัสจากชื่อไฟล์เดิมในหน้า 1000 และ UUID สำหรับไฟล์ใหม่ เก็บชื่อ หมวด สถานะ ขนาดและนามสกุลใน section `downloads` พร้อม revision ตรวจการแก้ไขพร้อมกัน บันทึกประวัติใน audit ข้อมูลของสองระบบแยกกัน ไม่ต้องเปลี่ยน schema

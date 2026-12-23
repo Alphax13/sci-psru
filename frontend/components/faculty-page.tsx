@@ -3,7 +3,7 @@ import { T } from "@/components/language";
 import { Suspense } from "react";
 import { FacultyDocuments } from "@/features/faculty/documents";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+
 import { ChevronRight } from "lucide-react";
 import { aboutNavigation } from "@/config/site";
 import { apiBase, useSite } from "@php/lib/api";
@@ -14,11 +14,25 @@ import "@/app/(faculty)/faculty.css";
 export default function Faculty({ slug }: { slug: string[] }) {
   const { pages: result, downloads, loadingNews } = useSite();
   const page = result.pages.find((page) => page.path === `/${slug.join("/")}`);
-  if (!page) notFound();
+  if (!page && loadingNews)
+    return (
+      <main id="main" role="status">
+        กำลังโหลดหน้าคณะ…
+      </main>
+    );
+  if (!page)
+    return (
+      <main id="main" className="container">
+        <h1>ไม่พบหน้าคณะ</h1>
+        <Link href="/">กลับหน้าแรก</Link>
+      </main>
+    );
   const committees =
     page.path === "/about/board" ? parseCommittees(page.html) : null;
   const isAbout =
-    page.path.startsWith("/about/") || page.path === "/public-information";
+    page.path.startsWith("/faculty-page/") ||
+    page.path.startsWith("/about/") ||
+    page.path === "/public-information";
   return (
     <main id="main" tabIndex={-1} className="faculty-page">
       <div className="faculty-intro">
@@ -50,7 +64,14 @@ export default function Faculty({ slug }: { slug: string[] }) {
       >
         {isAbout && (
           <nav className="faculty-side-nav" aria-label="ข้อมูลเกี่ยวกับคณะ">
-            {aboutNavigation.map((item) => (
+            {[
+              ...aboutNavigation.filter((item) =>
+                result.pages.some((p) => p.path === item.href),
+              ),
+              ...result.pages
+                .filter((p) => p.path.startsWith("/faculty-page/"))
+                .map((p) => ({ href: p.path, label: p.title })),
+            ].map((item) => (
               <Link
                 href={item.href}
                 key={item.href}

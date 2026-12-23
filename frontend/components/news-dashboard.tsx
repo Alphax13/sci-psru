@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- static CMS */
+import { Remove } from "./manage-actions";
 import { useState } from "react";
 import {
   Newspaper,
@@ -174,9 +175,7 @@ export function Dashboard({
             edit = "/admin/?edit=" + a.id;
           const src =
             a.thumbnail ||
-            (a.photo
-              ? apiBase + "/admin/news/" + a.id + "/image"
-              : null);
+            (a.photo ? apiBase + "/admin/news/" + a.id + "/image" : null);
           return (
             <article className="desk-row" key={a.id}>
               <a className="story-name" href={a.id < 0 ? url : edit}>
@@ -207,11 +206,18 @@ export function Dashboard({
                 })}
               </time>
               <div className="desk-actions">
-                {a.id > 0 && (
+                {
                   <a href={edit} title="แก้ไข" aria-label={"แก้ไข " + a.title}>
                     <SquarePen size={17} />
                   </a>
-                )}
+                }
+                <Remove
+                  compact
+                  section={a.id < 0 ? "wordpress" : "news"}
+                  code={a.id}
+                  revision={a.revision}
+                  label={a.title}
+                />
                 {a.state === "published" && (
                   <a href={url} title="เปิดข่าว" aria-label={"เปิดข่าว " + a.title}>
                     <Eye size={18} />
@@ -242,7 +248,9 @@ export function Dashboard({
           </button>
         </div>
       </div>
-      <small>ข่าว WordPress เปิดอ่านได้ในเว็บนี้ หากต้องการแก้ไข ให้แก้ที่ WordPress</small>
+      <small>
+        ข่าว WordPress แก้หัวข้อ คำโปรย หรือลบออกจากเว็บคณะได้ โดยไม่กระทบต้นฉบับ
+      </small>
     </>
   );
 }

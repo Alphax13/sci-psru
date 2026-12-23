@@ -7,7 +7,6 @@ import {
   ArrowUpRight,
   Info,
   CalendarDays,
-  Clock3,
   GraduationCap,
 } from "lucide-react";
 import { site } from "@/config/site";
@@ -208,15 +207,6 @@ export function ProgramDetail({ program }: { program: ProgramDetails }) {
               </dt>
               <dd>
                 <T text="พ.ศ." /> {program.year}
-              </dd>
-            </div>
-            <div>
-              <dt>
-                <Clock3 size={18} aria-hidden="true" />
-                <T text="สถานะรับสมัคร" />
-              </dt>
-              <dd>
-                <T text="รอยืนยันจากประกาศล่าสุด" />
               </dd>
             </div>
           </dl>

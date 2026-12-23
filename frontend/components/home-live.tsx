@@ -36,7 +36,11 @@ export function Research() {
   );
 }
 export function Smart() {
+  const state = useSite();
   return (
-    <SmartSection result={useSite().services as ContentResult<SmartService>} />
+    <SmartSection
+      result={state.services as ContentResult<SmartService>}
+      university={state.universityServices}
+    />
   );
 }

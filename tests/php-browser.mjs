@@ -97,6 +97,8 @@ try {
   await page.locator("[name=password]").fill(password);
   await click("เข้าสู่ระบบ");
   await expect(page.locator("#cms-navigation")).toBeVisible();
+  await (await import("./admin-library.mjs")).checkLibrary(page);
+  await page.goto("/admin/");
   expect(
     (
       await page.request.post("/sci-api/api/v1/admin/news", {

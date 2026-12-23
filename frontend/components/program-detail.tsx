@@ -13,7 +13,8 @@ import {
   ProgramUnavailable,
 } from "@/features/programs/catalog";
 export default function Detail({ slug }: { slug: string }) {
-  const result = useSite().programs as ContentResult<ProgramDetails>;
+  const state = useSite();
+  const result = state.programs as ContentResult<ProgramDetails>;
   if (result.state === "unavailable")
     return (
       <main id="main" className="container programs-page" tabIndex={-1}>
@@ -24,6 +25,12 @@ export default function Detail({ slug }: { slug: string }) {
       </main>
     );
   const program = result.items.find((p) => p.slug === slug);
+  if (!program && state.loadingNews)
+    return (
+      <main id="main" role="status">
+        กำลังโหลดหลักสูตร…
+      </main>
+    );
   if (!program) notFound();
   const related = result.items
     .filter((p) => p.level === program.level && p.id !== program.id)

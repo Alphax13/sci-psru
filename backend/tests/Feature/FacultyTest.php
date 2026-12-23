@@ -41,6 +41,11 @@ class FacultyTest extends TestCase
         $this->travel(20)->minutes();
         $this->getJson('/api/v1/news')->assertJsonCount(3,'items')->assertJsonPath('state','cached')
             ->assertJsonPath('message',fn($message)=>is_string($message));
+        $this->admin()->postJson('/api/v1/admin/wordpress/-1',['revision'=>0,'title'=>'Local headline','excerpt'=>'Summary'])->assertOk();
+        $this->getJson('/api/v1/news')->assertJsonPath('items.0.title','Local headline');
+        $this->postJson('/api/v1/admin/wordpress/-1',['revision'=>1,'remove'=>1])->assertOk();
+        $this->getJson('/api/v1/news')->assertJsonMissing(['id'=>-1]);
+
     }
 
     public function test_facebook_resolves_only_configured_page_and_uses_its_token(): void
@@ -91,6 +96,57 @@ class FacultyTest extends TestCase
     private function admin(): static
     {
         return $this->withSession(['faculty_admin' => hash('sha256', config('faculty.admin_hash'))]);
+    }
+
+    public function test_content_lifecycle_and_public_projection(): void
+    {
+        config(['faculty.wordpress_enabled'=>false, 'faculty.facebook_enabled'=>true, 'faculty.album_enabled'=>true, 'faculty.programs_enabled'=>true]);
+        $this->postJson('/api/v1/admin/remove/pages/131',['revision'=>1])->assertUnauthorized();
+        $this->admin();
+        $this->postJson('/api/v1/admin/remove/audit/1',['revision'=>0])->assertNotFound();
+        $this->postJson('/api/v1/admin/content/services/new',['revision'=>0,'url'=>'https://example.org','name'=>'test','description'=>'test'])->assertUnprocessable();
+        foreach ([
+            'services'=>['name'=>'test','description'=>'test','url'=>'https://reg.psru.ac.th/'],
+            'people'=>['name'=>'test','details'=>'test','group'=>'support','unit'=>'test','position'=>'test','structuredRole'=>1],
+            'programs'=>['name'=>'test','level'=>'master','year'=>2569,'programForm'=>1,'url'=>'https://reg.psru.ac.th/'],
+            'pages'=>['title'=>'test','html'=>'<p>hello</p>'],
+            'album'=>['alt'=>'test','photo'=>UploadedFile::fake()->image('test.png',120,80)],
+            'facebook'=>['title'=>'test','permalink'=>'https://www.facebook.com/science.psru.ac.th/posts/1234'],
+        ] as $section=>$fields) {
+            $path='/api/v1/admin/content/'.$section.'/';
+            $this->post($path.'new',['revision'=>0]+$fields,['Accept'=>'application/json'])->assertOk();
+            $code=DB::table('faculty_content')->where('section',$section)->orderByDesc('id')->value('code');
+            unset($fields['photo']);
+            $label=array_key_first($fields);
+            $fields[$label]='changed';
+            $this->postJson($path.$code,['revision'=>1]+$fields)->assertOk();
+            $list=['services'=>'universityServices','pages'=>'pages.pages','people'=>'personnel.items'][$section] ?? $section.'.items';
+            $items=$this->getJson('/api/v1/site')->assertOk()->json($list);
+            $this->assertSame('changed',collect($items)->firstWhere('id',$code)[$label],$section);
+            $delete='/api/v1/admin/remove/'.$section.'/'.$code;
+            $this->postJson($delete,['revision'=>1])->assertConflict();
+            $this->postJson($delete,['revision'=>2])->assertOk();
+            $this->assertNull(collect($this->getJson('/api/v1/site')->json($list))->firstWhere('id',$code));
+            $this->assertDatabaseMissing('faculty_content',['section'=>$section,'code'=>$code]);
+        }
+        $this->postJson('/api/v1/admin/remove/services/imis',['revision'=>0])->assertOk();
+        $this->getJson('/api/v1/site')->assertJsonCount(3,'universityServices');
+        $this->postJson('/api/v1/admin/remove/services/asset',['revision'=>1])->assertOk();
+        $this->getJson('/api/v1/site')->assertJsonCount(4,'services.items');
+    }
+
+    public function test_category_rename_dependency_and_article_removal(): void
+    {
+        $this->admin()->postJson('/api/v1/admin/categories',['name'=>'Custom'])->assertOk();
+        $id=DB::table('faculty_categories')->where('name','Custom')->value('id');
+        $this->postJson('/api/v1/admin/categories',['id'=>$id,'name'=>'Renamed','previous'=>'Custom'])->assertOk();
+        $this->postJson('/api/v1/admin/news',['category'=>$id,'title'=>'test','body'=>'test','state'=>'draft'])->assertOk();
+        $article=DB::table('faculty_articles')->where('category',$id)->value('id');
+        $remove='/api/v1/admin/remove/categories/'.$id;
+        $this->postJson($remove,['previous'=>'Renamed','revision'=>0])->assertUnprocessable();
+        $this->postJson('/api/v1/admin/remove/news/'.$article,['revision'=>1])->assertOk();
+        $this->postJson($remove,['previous'=>'Renamed','revision'=>0])->assertOk();
+        $this->assertDatabaseMissing('faculty_categories',['id'=>$id]);
     }
 
     public function test_download_publication_and_access(): void

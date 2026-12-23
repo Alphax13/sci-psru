@@ -8,7 +8,7 @@ try {
   assert.match(await page.locator('#news').innerText(), /ขณะนี้ไม่สามารถโหลดข่าว/);
   assert.equal(await page.locator('.news-card').count(), 0);
   assert.match(await page.locator('#research').innerText(), /ขณะนี้ไม่สามารถโหลดข่าววิจัย/);
-  assert.equal(await page.locator('.smart-card').count(), 5);
+  assert.equal(await page.locator('.smart-card').count(), 9);
   assert.ok(await page.locator('.program-card').count() > 0);
   await page.locator('#news').scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${process.env.TEMP || 'C:/Windows/Temp'}/sci-psru-outage.png` });

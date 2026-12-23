@@ -135,6 +135,7 @@ return $data;
             }$seen = [];
             $updates = [];
             $old = app(FacultyStore::class)->map('facebook');
+            $removed = app(FacultyStore::class)->map('removed_facebook');
             $missing = 0;
             foreach ($data as $post) {
                 $id = $post['id'] ?? '';
@@ -147,6 +148,7 @@ return $data;
                     continue;
                 }
                 $code = substr(hash('sha256', $id), 0, 20);
+                if (isset($removed[$code])) continue;
                 $photo = null;
                 $photoKey = !empty($post['full_picture']) ? hash('sha256', explode('?', $post['full_picture'])[0]) : null;
                 if ($photoKey && (empty($old[$code]['image']) || ($old[$code]['photoKey'] ?? null) !== $photoKey)) {
@@ -159,12 +161,13 @@ return $data;
                 }
                 $previousPost = $old[$code] ?? [];
                 $image = $photo ? ['url' => app(FacultyStore::class)->endpoint('media/facebook-'.$code), 'alt' => '', 'width' => $photo['width'], 'height' => $photo['height']] : (! empty($post['full_picture']) ? ($previousPost['image'] ?? null) : null);
-                $updates[$code] = ['photo' => $photo, 'payload' => ['id' => $code, 'title' => ! empty($previousPost['customTitle']) ? $previousPost['title'] : mb_substr(trim($post['message'] ?? $post['story'] ?? 'โพสต์จาก Facebook คณะ'), 0, 1500), 'customTitle' => ! empty($previousPost['customTitle']), 'hidden' => ! empty($previousPost['hidden']), 'source' => 'https://www.facebook.com/science.psru.ac.th/', 'permalink' => $url, 'publishedAt' => gmdate('Y-m-d\TH:i:s.000\Z', strtotime($post['created_time'])), 'observedTimeLabel' => null, 'image' => $image]];
+                $updates[$code] = ['photo' => $photo, 'payload' => ['id' => $code, 'title' => ! empty($previousPost['customTitle']) ? $previousPost['title'] : mb_substr(trim($post['message'] ?? $post['story'] ?? 'โพสต์จาก Facebook คณะ'), 0, 1500), 'customTitle' => ! empty($previousPost['customTitle']), 'hidden' => ! empty($previousPost['hidden']), 'source' => 'https://www.facebook.com/science.psru.ac.th/', 'permalink' => !empty($previousPost['customLink']) ? $previousPost['permalink'] : $url, 'customLink'=>!empty($previousPost['customLink']), 'publishedAt' => gmdate('Y-m-d\TH:i:s.000\Z', strtotime($post['created_time'])), 'observedTimeLabel' => null, 'image' => $image]];
                 $updates[$code]['payload']['photoKey'] = $photo || !$photoKey ? $photoKey : ($previousPost['photoKey'] ?? null);
             }
             DB::transaction(function () use ($old, $updates, $attempt, $missing, $manual) {
                 $paths = DB::table('faculty_media')->where('code', 'like', 'facebook-%')->pluck('path', 'code');
                 foreach ($old as $code => $payload) {
+                    if (!empty($payload['manual'])) continue;
                     $path = $paths['facebook-'.$code] ?? null;
                     if ($path && (!isset($updates[$code]) || $updates[$code]['photo'] || !$updates[$code]['payload']['image'])) {
                         FacultyMedia::delete($path);

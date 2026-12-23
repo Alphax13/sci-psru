@@ -13,7 +13,7 @@ try {
   await page
     .getByRole("heading", { name: "ไม่สามารถโหลดเอกสารสาธารณะได้", exact: true })
     .waitFor();
-  assert.equal(await page.locator(".service-row").count(), 5);
+  assert.equal(await page.locator(".service-row").count(), 9);
   assert.equal(await page.locator(".services-documents time").count(), 0);
   assert.equal(
     await page.locator(".services-documents").getAttribute("data-state"),

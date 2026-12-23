@@ -1,3 +1,4 @@
+import { Remove } from "./manage-actions";
 import { useState } from "react";
 import {
   BookOpen,
@@ -8,6 +9,7 @@ import {
   ContactRound,
   Search,
 } from "lucide-react";
+import { programHref } from "@/features/programs/href";
 import { programLevels } from "@/config/program-labels";
 import type { RecordRow } from "./admin";
 import type { ProgramDetails } from "@/types/content";
@@ -94,7 +96,7 @@ export function ProgramList({
                   </span>
                   <div className="course-links">
                     <a
-                      href={"/programs/" + p.slug + "/"}
+                      href={programHref(p.slug)}
                       target="_blank"
                       rel="noopener"
                     >
@@ -112,6 +114,12 @@ export function ProgramList({
                       <SquarePen size={15} />
                       แก้ไข
                     </a>
+                    <Remove
+                      section="programs"
+                      code={row.code}
+                      label={p.name}
+                      revision={row.revision}
+                    />
                   </div>
                 </article>
               );
@@ -131,9 +139,11 @@ export function ProgramForm({ row }: { row: RecordRow }) {
       <input type="hidden" name="programForm" value="1" />
       <div className="course-top">
         <strong>{p.name}</strong>
-        <a href={"/programs/" + p.slug + "/"} target="_blank" rel="noopener">
-          ดูหน้าเว็บ <ExternalLink size={15} />
-        </a>
+        {row.code !== "new" && (
+          <a href={programHref(p.slug)} target="_blank" rel="noopener">
+            ดูหน้าเว็บ <ExternalLink size={15} />
+          </a>
+        )}
       </div>
       <fieldset>
         <legend>

@@ -1,5 +1,10 @@
 # QA — Phase1 Modern Homepage
 
+## Laravel CMS
+
+ใช้ npm run test:php และ npm run test:php:browser หลัง build frontend โดยตั้ง PHP_BINARY ให้ชี้ไปยัง PHP ที่มี GD และ PDO SQLite สคริปต์เบราว์เซอร์ใช้ SQLite ชั่วคราว กำหนด ADMIN_SHOTS เป็นโฟลเดอร์ปลายทางเมื่อต้องการบันทึกภาพ หน้ารายการ 10 เมนูตรวจความกว้าง 320, 375, 768, 1024 และ 1440 พิกเซล การทดสอบ CRUD และสิทธิ์ไม่ใช้ฐานข้อมูล MySQL จริง
+
+
 ## ดาวน์โหลดเอกสาร
 
 Playwright (Browser plugin not available) ตรวจ Next.js ที่ 320, 375, 768, 1024 และ 1440 px ทดสอบเพิ่ม PDF เผยแพร่ กรองหมวด ดาวน์โหลด ลบ และตรวจ 404 ด้วย npm run test:cms ใช้ CAPTURE_DOWNLOADS=1 เพื่อบันทึกภาพ [แอดมิน](downloads-admin.png) [เดสก์ท็อป](downloads-1440.png) [มือถือ](downloads-375.png) ทดสอบ Laravel API ด้วย SQLite ในหน่วยความจำ ไม่ได้ทดสอบ MySQL ของ XAMPP

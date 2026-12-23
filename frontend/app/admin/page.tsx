@@ -5,6 +5,7 @@ import "@php/components/rich.css";
 import "./desk.css";
 import "./people.css";
 import "./programs.css";
+import "./library.css";
 export const metadata = {
   title: "จัดการเว็บไซต์",
   robots: { index: false, follow: false },

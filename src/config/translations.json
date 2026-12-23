@@ -145,6 +145,8 @@
   ],
   "เปิด SCI SMART": ["Open SCI SMART", "打开 SCI SMART"],
   "เลือกบริการ": ["Choose a service", "选择服务"],
+  "บริการของมหาวิทยาลัย": ["University services", "大学服务"],
+  "ระบบประเมินการสอนออนไลน์": ["Online teaching evaluation", "在线教学评价系统"],
   "ทุกบริการเปิดผ่านพอร์ทัล SCI SMART": [
     "All services open through SCI SMART",
     "所有服务均通过 SCI SMART 访问"
@@ -203,7 +205,6 @@
   "พบ": ["Found", "找到"],
   "รายการในชุดข้อมูลที่ตรวจสอบ": ["verified entries", "条已核实记录"],
   "หลักสูตร พ.ศ.": ["Curriculum year (BE)", "课程年份（佛历）"],
-  "สถานะรับสมัคร: รอยืนยัน": ["Admissions pending confirmation", "招生状态待确认"],
   "เอกสาร": ["Documents", "文件"],
   "· ตรวจข้อมูล": ["· Checked", "· 核实于"],
   "ดูแหล่งข้อมูล": ["View source", "查看来源"],
@@ -374,8 +375,6 @@
   "ระดับการศึกษา": ["Study level", "教育层次"],
   "ปีหลักสูตร": ["Curriculum year", "课程年份"],
   "พ.ศ.": ["BE", "佛历"],
-  "สถานะรับสมัคร": ["Admissions status", "招生状态"],
-  "รอยืนยันจากประกาศล่าสุด": ["Awaiting confirmation", "等待最新公告确认"],
   "ตรวจสอบการรับสมัคร": ["Check admissions", "查看招生信息"],
   "กำหนดการ คุณสมบัติ และจำนวนรับ ใช้ตามประกาศรับสมัครของมหาวิทยาลัย": [
     "See university notices for dates, eligibility and available places.",

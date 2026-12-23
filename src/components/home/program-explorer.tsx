@@ -1,4 +1,5 @@
 "use client";
+import { programHref } from "@/features/programs/href";
 import { T, SearchInput } from "@/components/language";
 import { useState } from "react";
 import Link from "next/link";
@@ -81,7 +82,7 @@ export function ProgramExplorer({
                   </span>
                 </div>
                 <h3>
-                  <Link href={`/programs/${p.slug}`}>
+                  <Link href={programHref(p.slug)}>
                     {p.name}
                     <ArrowUpRight size={19} aria-hidden="true" />
                   </Link>
@@ -89,17 +90,14 @@ export function ProgramExplorer({
                 <p>
                   <T text="หลักสูตร พ.ศ." /> {p.year}
                 </p>
-                <div className="program-card-bottom">
-                  <span>
-                    <T text="สถานะรับสมัคร: รอยืนยัน" />
-                  </span>
-                  {p.pdfUrl && (
+                {p.pdfUrl && (
+                  <div className="program-card-bottom">
                     <a href={p.pdfUrl} aria-label={`เอกสารหลักสูตร ${p.name}`}>
                       <T text="เอกสาร" />
                       <ArrowUpRight size={15} aria-hidden="true" />
                     </a>
-                  )}
-                </div>
+                  </div>
+                )}
               </article>
             ))}
           </div>

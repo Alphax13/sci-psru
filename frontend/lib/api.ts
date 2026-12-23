@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import type { UniversityService } from "@/components/university-services";
 import initial from "../data/site.json";
 import type { NewsPage, ContentResult, NewsCategory } from "@/types/content";
 export type SiteData = Omit<
@@ -9,6 +10,7 @@ export type SiteData = Omit<
   downloads?: import("@/features/faculty/downloads").Change[];
   news: NewsPage;
   loadingNews?: boolean;
+  universityServices?: UniversityService[];
   researchNews: NewsPage;
   categories: ContentResult<NewsCategory>;
 };
@@ -133,7 +135,9 @@ export async function mutate(
   if (r.status === 419) token = "";
   if (path === "/login" && r.status === 429) {
     const seconds = Number(r.headers.get("Retry-After"));
-    throw new LoginThrottle(Number.isInteger(seconds) && seconds > 0 ? seconds : 0);
+    throw new LoginThrottle(
+      Number.isInteger(seconds) && seconds > 0 ? seconds : 0,
+    );
   }
   const result = await r.json();
   if (!r.ok) throw Error(result.message || "บันทึกไม่สำเร็จ");

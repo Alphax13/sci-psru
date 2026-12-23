@@ -14,7 +14,7 @@ for (const width of widths) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "สร้างอนาคตด้วยวิทยาศาสตร์และเทคโนโลยี",
     );
-    await expect(page.locator(".smart-card")).toHaveCount(5);
+    await expect(page.locator(".smart-card")).toHaveCount(9);
     await expect(page.locator(".program-card").first()).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     const videoPanel = await page.locator(".faculty-video-panel").boundingBox();

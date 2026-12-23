@@ -15,7 +15,7 @@ for (const width of [320, 375, 768, 1024, 1440]) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "บริการดิจิทัล",
     );
-    await expect(page.locator(".service-row")).toHaveCount(5);
+    await expect(page.locator(".service-row")).toHaveCount(9);
     await expect(
       page.getByRole("heading", { name: "ยังไม่มีเอกสารสาธารณะ", exact: true }),
     ).toBeVisible();
@@ -25,7 +25,7 @@ for (const width of [320, 375, 768, 1024, 1440]) {
       ),
     ).toBe(true);
     for (const href of await page
-      .locator(".service-row, .services-portal .button")
+      .locator('[aria-labelledby="directory-title"] .service-row, .services-portal .button')
       .evaluateAll((elements) =>
         elements.map((element) => (element as HTMLAnchorElement).href),
       ))

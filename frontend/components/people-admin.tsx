@@ -1,3 +1,4 @@
+import { Remove } from "./manage-actions";
 import { useState } from "react";
 import Image from "next/image";
 import {
@@ -28,8 +29,9 @@ const branch = (row: RecordRow) =>
   ["academic", "chairs"].includes(groupOf(row)) ? details(row)[0] : "";
 export function RoleFields({ row }: { row: RecordRow }) {
   const lines = details(row);
-  const academic = ["academic", "chairs"].includes(groupOf(row));
-  const executive = groupOf(row) === "executive";
+  const [group, setGroup] = useState(groupOf(row));
+  const academic = ["academic", "chairs"].includes(group);
+  const executive = group === "executive";
   const labelled = (key: string) =>
     lines
       .find((l) => l.startsWith(key) && /[:：]/.test(l))
@@ -39,6 +41,29 @@ export function RoleFields({ row }: { row: RecordRow }) {
     .filter((l) => !/^(ตำแหน่ง|ระดับ)\s*[:：]/.test(l));
   return (
     <>
+      <label>
+        กลุ่มบุคลากร
+        <select
+          name="group"
+          value={group}
+          onChange={(e) => setGroup(e.target.value)}
+        >
+          {groups.map(([id, label]) => (
+            <option key={id} value={id}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        หน่วยงาน / ส่วนงาน
+        <input
+          name="unit"
+          required
+          maxLength={200}
+          defaultValue={String(row.data.section || "")}
+        />
+      </label>
       <input type="hidden" name="structuredRole" value="1" />
       {academic && (
         <label>
@@ -251,18 +276,26 @@ export function PeopleAdmin({
                             ? details(row).map((d, i) => <div key={i}>{d}</div>)
                             : "ยังไม่ระบุ"}
                         </div>
-                        <a
-                          href={
-                            "/admin/?" +
-                            params.toString() +
-                            "&edit=" +
-                            encodeURIComponent(row.code)
-                          }
-                          aria-label={"แก้ไข " + name + " " + title}
-                        >
-                          <SquarePen size={16} />
-                          แก้ไข
-                        </a>
+                        <div className="staff-actions">
+                          <a
+                            href={
+                              "/admin/?" +
+                              params.toString() +
+                              "&edit=" +
+                              encodeURIComponent(row.code)
+                            }
+                            aria-label={"แก้ไข " + name + " " + title}
+                          >
+                            <SquarePen size={16} />
+                            แก้ไข
+                          </a>
+                          <Remove
+                            section="people"
+                            code={row.code}
+                            label={name}
+                            revision={row.revision}
+                          />
+                        </div>
                       </div>
                     );
                   })}

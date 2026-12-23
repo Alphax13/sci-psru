@@ -1,3 +1,7 @@
+import {
+  universityLinks,
+  type UniversityService,
+} from "@/components/university-services";
 import { T } from "@/components/language";
 import {
   Layers3,
@@ -9,12 +13,30 @@ import {
 } from "lucide-react";
 import { ActionLink } from "@/components/ui/links";
 import type { ContentResult, SmartService } from "@/types/content";
-const icons = [Layers3, FileCheck2, CalendarDays, FlaskConical, MonitorCheck];
+const icons: Record<string, typeof Layers3> = {
+  asset: Layers3,
+  tqf: FileCheck2,
+  room: CalendarDays,
+  research: FlaskConical,
+  work: MonitorCheck,
+};
 export function SmartSection({
   result,
+  university,
 }: {
+  university?: UniversityService[];
   result: ContentResult<SmartService>;
 }) {
+  const external = universityLinks(university);
+  const links = [
+    ...result.items.map((s) => ({
+      ...s,
+      href: s.url,
+      icon: icons[s.id] ?? Layers3,
+      portal: true,
+    })),
+    ...external.map((s) => ({ ...s, portal: false })),
+  ];
   return (
     <section className="section smart-section" id="services">
       <div className="container">
@@ -33,20 +55,30 @@ export function SmartSection({
           </ActionLink>
         </div>
         <div className="smart-grid">
-          {result.items.map((s, i) => {
-            const Icon = icons[i];
+          {links.map((s) => {
+            const Icon = s.icon;
             return (
-              <a className="smart-card" href={s.url} key={s.id}>
+              <a
+                className="smart-card"
+                href={s.href}
+                key={s.id}
+                referrerPolicy="no-referrer"
+              >
                 <span className="smart-icon">
                   <Icon size={26} strokeWidth={1.7} aria-hidden="true" />
                 </span>
                 <div>
-                  <h3>{s.name}</h3>
+                  <h3>
+                    <T text={s.name} />
+                  </h3>
                   <p>
                     <T text={s.description} />
+                    {s.href.startsWith("http:") && " (HTTP)"}
                   </p>
                   <small>
-                    <T text="เปิดผ่าน SCI SMART" />
+                    <T
+                      text={s.portal ? "เปิดผ่าน SCI SMART" : "บริการของมหาวิทยาลัย"}
+                    />
                   </small>
                 </div>
                 <ArrowUpRight size={19} aria-hidden="true" />
@@ -54,7 +86,9 @@ export function SmartSection({
             );
           })}
         </div>
-        <p className="source-note">{result.message}</p>
+        {!external.length && result.message && (
+          <p className="source-note">{result.message}</p>
+        )}
       </div>
     </section>
   );

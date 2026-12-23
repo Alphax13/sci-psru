@@ -28,6 +28,8 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
+import { RecordLibrary } from "./record-library";
+import { Remove, ExtraFields } from "./manage-actions";
 import { Dashboard } from "./news-dashboard";
 import { ProgramForm, ProgramList } from "./programs-admin";
 import { PeopleAdmin, PersonContext, RoleFields } from "./people-admin";
@@ -50,6 +52,7 @@ const icons: Record<string, typeof Newspaper> = {
 export type Article = {
   versions?: Record<string, { title: string; html: string }>;
   thumbnail?: string;
+  excerpt?: string;
   id: number;
   title: string;
   body: string;
@@ -86,6 +89,7 @@ const tabs = {
   downloads: "ไฟล์ดาวน์โหลด",
   categories: "หมวดข่าว",
   ...Object.fromEntries(Object.entries(sections).map(([k, v]) => [k, v.label])),
+  services: "บริการดิจิทัล",
   audit: "ประวัติการแก้ไข",
 };
 export default function Admin() {
@@ -109,7 +113,7 @@ export default function Admin() {
     [pending, setPending] = useState(false),
     [open, setOpen] = useState(false);
   const { data, status, loading } = useApi<ResponseData | null>(
-    `/admin?section=${section}&edit=${encodeURIComponent(edit || "")}&q=${encodeURIComponent(["news", "people", "programs"].includes(section) ? "" : q)}&refresh=${generation}`,
+    `/admin?section=${section}&edit=${encodeURIComponent(edit || "")}&q=${encodeURIComponent(["news", "people", "programs", "album", "facebook", "services", "pages"].includes(section) ? "" : q)}&refresh=${generation}`,
     null,
   );
   const [wait, setWait] = useState(0);
@@ -244,7 +248,22 @@ export default function Admin() {
     );
   const key = sectionKey(section);
   const records = key ? (data.items as RecordRow[]) : [];
-  const row = records.find((r) => r.code === edit);
+  const row: RecordRow | undefined =
+    edit === "new" && key
+      ? {
+          code: "new",
+          revision: 0,
+          data: { group: "executive", level: "bachelor", details: [] },
+        }
+      : records.find((r) => r.code === edit);
+  const names: Record<string, string> = {
+    people: "บุคลากร",
+    pages: "หน้าคณะ",
+    services: "บริการ",
+    programs: "หลักสูตร",
+    album: "ภาพกิจกรรม",
+    facebook: "โพสต์ Facebook",
+  };
   const article =
     section === "news"
       ? (data.items as Article[]).find((r) => String(r.id) === edit)
@@ -293,6 +312,7 @@ export default function Admin() {
           </div>
         </nav>
         <section className={section === "news" && !edit ? "desk-overview" : ""}>
+          {params.get("removed") && <p role="status">ลบรายการเรียบร้อยแล้ว</p>}
           {(message || params.get("saved")) && (
             <p role="status">{message || "บันทึกเรียบร้อยแล้ว"}</p>
           )}
@@ -302,6 +322,38 @@ export default function Admin() {
               {edit && <h2>{article ? "แก้ไขข่าว" : "เขียนข่าวใหม่"}</h2>}
               {edit && edit !== "new" && !article ? (
                 <p role="alert">ไม่พบข่าวที่แก้ไขได้</p>
+              ) : article && article.id < 0 ? (
+                <form
+                  key={edit}
+                  onSubmit={(e) => submit(e, "/admin/wordpress/" + article.id)}
+                >
+                  <p>แก้ไขเฉพาะชื่อและคำโปรยบนเว็บคณะ เนื้อหาฉบับเต็มมาจาก WordPress</p>
+                  <input
+                    type="hidden"
+                    name="revision"
+                    value={article.revision}
+                  />
+                  <label>
+                    หัวข้อข่าว
+                    <input
+                      name="title"
+                      required
+                      maxLength={500}
+                      defaultValue={article.title}
+                    />
+                  </label>
+                  <label>
+                    คำโปรย
+                    <textarea
+                      rows={6}
+                      name="excerpt"
+                      maxLength={6000}
+                      defaultValue={article.excerpt}
+                    />
+                  </label>
+                  <button disabled={pending}>บันทึกการแก้ไข</button>
+                  <a href={listUrl}>ยกเลิก</a>
+                </form>
               ) : edit ? (
                 <form
                   className="desk-form"
@@ -423,17 +475,48 @@ export default function Admin() {
                 <button disabled={pending}>เพิ่มหมวด</button>
               </form>
               {(data.items as ResponseData["categories"]).map((c) => (
-                <div key={c.id} className="cms-row">
-                  {c.name}
-                  <small>{c.count} ข่าวเผยแพร่</small>
+                <div key={c.id} className="record-category">
+                  {edit === String(c.id) ? (
+                    <form onSubmit={(e) => submit(e, "/admin/categories")}>
+                      <input type="hidden" name="id" value={c.id} />
+                      <input type="hidden" name="previous" value={c.name} />
+                      <label>
+                        ชื่อหมวด
+                        <input
+                          required
+                          name="name"
+                          maxLength={80}
+                          defaultValue={c.name}
+                        />
+                      </label>
+                      <button disabled={pending}>บันทึก</button>
+                      <a href={listUrl}>ยกเลิก</a>
+                    </form>
+                  ) : (
+                    <>
+                      <strong>{c.name}</strong>
+                      <small>
+                        {!data.categories.some((local) => local.id === c.id) &&
+                          "WordPress · "}
+                        {c.count} ข่าวเผยแพร่
+                      </small>
+                      <a href={listUrl + "&edit=" + c.id}>แก้ไข</a>
+                      <Remove
+                        section="categories"
+                        code={c.id}
+                        revision={0}
+                        label={c.name}
+                      />
+                    </>
+                  )}
                 </div>
               ))}
             </>
           )}
           {key && (
             <>
-              {key === "facebook" && (
-                <div className="cms-row">
+              {key === "facebook" && !row && (
+                <div className="library-sync">
                   <button
                     disabled={pending || !data.sync?.enabled}
                     onClick={async () => {
@@ -453,14 +536,40 @@ export default function Admin() {
                   </button>
                   <small>
                     {data.sync?.enabled
-                      ? data.sync.status.result || "ยังไม่ดึงโพสต์"
+                      ? (
+                          {
+                            success: "ดึงโพสต์สำเร็จ",
+                            empty: "ไม่พบโพสต์ใหม่",
+                            error: "ดึงโพสต์ไม่สำเร็จ",
+                          } as Record<string, string>
+                        )[data.sync.status.result || ""] || "ยังไม่ดึงโพสต์"
                       : "ยังไม่ได้ตั้งค่า Page token"}
                   </small>
                 </div>
               )}
-              <h2>{sections[key].label}</h2>
+              <div className="record-heading">
+                <h2>
+                  {row
+                    ? (edit === "new" ? "เพิ่ม" : "แก้ไข") + names[key]
+                    : key === "services"
+                      ? "บริการดิจิทัล"
+                      : sections[key].label}
+                </h2>
+                {!row && (
+                  <a
+                    className="cms-primary"
+                    href={"/admin/?section=" + key + "&edit=new"}
+                  >
+                    + เพิ่ม{names[key]}
+                  </a>
+                )}
+              </div>
+              {edit && !row && (
+                <p role="alert">ไม่พบรายการนี้ กรุณาเลือกรายการอีกครั้ง</p>
+              )}
               {row ? (
                 <form
+                  className="record-form"
                   key={row.code}
                   onSubmit={(e) =>
                     submit(
@@ -473,7 +582,9 @@ export default function Admin() {
                   }
                 >
                   <input type="hidden" name="revision" value={row.revision} />
-                  {key === "people" && <PersonContext row={row} />}
+                  {key === "people" && edit !== "new" && (
+                    <PersonContext row={row} />
+                  )}
                   {key === "programs" ? (
                     <ProgramForm row={row} />
                   ) : (
@@ -482,16 +593,20 @@ export default function Admin() {
                         <RoleFields key={field} row={row} />
                       ) : (
                         <label key={field}>
-                          {fieldLabels[field]}
-                          {field === "html" ? (
+                          {key === "facebook" && field === "title"
+                            ? "ข้อความโพสต์"
+                            : fieldLabels[field]}
+                          {field === "html" ||
+                          (key === "facebook" && field === "title") ? (
                             <textarea
                               name={field}
-                              rows={20}
+                              rows={key === "facebook" ? 8 : 20}
                               defaultValue={String(row.data[field] ?? "")}
                             />
                           ) : (
                             <input
                               name={field}
+                              required={field !== "email"}
                               type={field === "email" ? "email" : "text"}
                               defaultValue={String(row.data[field] ?? "")}
                             />
@@ -509,7 +624,20 @@ export default function Admin() {
                       }
                     />
                   )}
-                  <button disabled={pending}>บันทึกการแก้ไข</button>
+                  {key === "album" && row.data.url ? (
+                    <Image
+                      className="current-photo"
+                      alt={String(row.data.alt)}
+                      src={String(row.data.url)}
+                      width={320}
+                      height={230}
+                      unoptimized
+                    />
+                  ) : null}
+                  <ExtraFields row={row} section={key} />
+                  <button disabled={pending}>
+                    {edit === "new" ? "บันทึกรายการ" : "บันทึกการแก้ไข"}
+                  </button>
                   <a href={listUrl}>ยกเลิก</a>
                 </form>
               ) : key === "programs" ? (
@@ -517,68 +645,20 @@ export default function Admin() {
               ) : key === "people" ? (
                 <PeopleAdmin rows={records} initial={listParams} />
               ) : (
-                <>
-                  <Filter section={section} q={q} />
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>รายการ</th>
-                        <th>จัดการ</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {records.map((r) => (
-                        <tr key={r.code}>
-                          <td>
-                            {String(
-                              r.data.title ||
-                                r.data.name ||
-                                r.data.alt ||
-                                r.code,
-                            )}
-                          </td>
-                          <td>
-                            <a
-                              href={
-                                "/admin/?section=" +
-                                key +
-                                "&edit=" +
-                                encodeURIComponent(r.code)
-                              }
-                            >
-                              แก้ไข
-                            </a>
-                            {key === "facebook" && (
-                              <button
-                                onClick={async () => {
-                                  try {
-                                    await mutate(
-                                      "/admin/facebook/" +
-                                        r.code +
-                                        "/visibility",
-                                      { hidden: !r.data.hidden },
-                                    );
-                                    refresh();
-                                  } catch (e) {
-                                    setError(String(e));
-                                  }
-                                }}
-                              >
-                                {r.data.hidden ? "แสดง" : "ซ่อน"}
-                              </button>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </>
+                <RecordLibrary
+                  key={section}
+                  section={section}
+                  rows={records}
+                  initial={q}
+                  refresh={refresh}
+                />
               )}
             </>
           )}
           {section === "audit" && (
             <>
               <h2>การแก้ไขล่าสุด</h2>
+              <p>ประวัติระบบบันทึกอัตโนมัติ อ่านได้อย่างเดียวเพื่อใช้ตรวจสอบย้อนหลัง</p>
               {(
                 data.items as {
                   id: number;
@@ -599,22 +679,5 @@ export default function Admin() {
         </section>
       </div>
     </main>
-  );
-}
-function Filter({ section, q }: { section: string; q: string }) {
-  return (
-    <form action="/admin/" className="cms-filter">
-      <input type="hidden" name="section" value={section} />
-      <div>
-        <Search size={18} />
-        <input
-          aria-label="ค้นหารายการ"
-          name="q"
-          defaultValue={q}
-          placeholder={section === "news" ? "ค้นหาข่าว" : "ค้นหารายการ"}
-        />
-      </div>
-      <button>ค้นหา</button>
-    </form>
   );
 }

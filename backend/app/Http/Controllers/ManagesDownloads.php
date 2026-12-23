@@ -34,7 +34,7 @@ trait ManagesDownloads
             'file'=>'nullable|file|max:2048',
         ]);
         $code = $r->input('code') ?: (string) Str::uuid();
-        $page = $this->store->map('pages')[1000] ?? [];
+        $page = $this->store->map('pages')[1000] ?? collect(json_decode(DB::table('faculty_settings')->where('name','baseline')->value('payload'),true)['pages']['pages'])->firstWhere('path','/downloads');
         $original = collect($page['documents'] ?? [])->contains(fn($d)=>str_starts_with($d['url'] ?? '', '/files/faculty/'.$code.'.'));
         $file = $r->file('file');
         if ($file) {
@@ -53,8 +53,13 @@ trait ManagesDownloads
             $blob = ['name'=>'download:'.$code];
             $remove = $r->boolean('remove');
             if ($remove) {
-                abort_unless($row && !$original,422);
-                DB::table('faculty_content')->where($key)->delete();
+                abort_unless($row || $original,422);
+                if ($original) {
+                    DB::table('faculty_content')->updateOrInsert($key,[
+                        'revision'=>$r->integer('revision')+1,'updated_at'=>now(),
+                        'payload'=>json_encode(['removed'=>true,'published'=>false,'title'=>'','category'=>'','ext'=>'','size'=>0]),
+                    ]);
+                } else DB::table('faculty_content')->where($key)->delete();
                 DB::table('faculty_settings')->where($blob)->delete();
             } else {
                 abort_if(!$row && !$original && ($r->filled('code') || !$file),422,'กรุณาเลือกไฟล์');

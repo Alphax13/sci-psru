@@ -17,7 +17,7 @@ use Illuminate\Validation\Rule;
 
 class FacultyController extends Controller
 {
-    use ManagesDownloads;
+    use ManagesDownloads, ManagesRecords;
 
     public function __construct(private FacultyStore $store) {}
 
@@ -111,7 +111,7 @@ class FacultyController extends Controller
         $state=$this->store->state();$origin=rtrim(config('faculty.frontend_url'),'/');
         $paths=['/','/news/','/programs/','/research/','/services/','/personnel/','/gallery/','/accessibility/'];
         foreach($state['pages']['pages'] as $page)$paths[]=$page['path'];
-        foreach($state['programs']['items'] as $program)$paths[]='/programs/'.$program['slug'].'/';
+        foreach($state['programs']['items'] as $program)$paths[]=str_starts_with($program['slug'],'cms-') ? '/programs/detail/?slug='.$program['slug'] : '/programs/'.$program['slug'].'/';
         foreach(DB::table('faculty_articles')->where('state','published')->pluck('id') as $id)$paths[]='/news/detail/?id='.$id;
         $xml=new \DOMDocument('1.0','UTF-8');$root=$xml->createElementNS('http://www.sitemaps.org/schemas/sitemap/0.9','urlset');$xml->appendChild($root);
         foreach(array_unique($paths) as $path){$url=$xml->createElement('url');$loc=$xml->createElement('loc');$loc->appendChild($xml->createTextNode($origin.$path));$url->appendChild($loc);$root->appendChild($url);}
@@ -232,11 +232,13 @@ class FacultyController extends Controller
 
                 return $a;
             })->all();
-            if (!$r->filled('edit')) {
+            if (!$r->filled('edit') || $edit<0) {
+                $versions=DB::table('faculty_content')->where('section','wp_override')->pluck('revision','code');
                 $archive = app(WordPressNews::class)->read();
                 foreach ($archive['items'] as $post) {
+                    if ($edit && $post['id']!==$edit) continue;
                     $items[] = (object) [
-                        'id' => $post['id'], 'title' => $post['title'], 'state' => 'published',
+                        'revision'=>$versions[$post['id']] ?? 0, 'excerpt'=>$post['excerpt'], 'id' => $post['id'], 'title' => $post['title'], 'state' => 'published',
                         'category_names' => array_column($post['categories'], 'name'),
                         'thumbnail' => $post['image']['url'] ?? null, 'updated_at' => $post['date'],
                     ];
@@ -335,24 +337,14 @@ class FacultyController extends Controller
         return ['ok' => true, 'id' => $id];
     }
 
-    public function saveCategory(Request $r)
-    {
-        $this->guard($r);
-        $d = $r->validate(['name' => 'required|string|max:80|unique:faculty_categories,name']);
-        DB::transaction(function () use ($d) {
-            DB::table('faculty_categories')->insert($d);
-            DB::table('faculty_audit')->insert(['action' => 'create', 'target' => 'category', 'at' => now()]);
-        });
-
-        return ['ok' => true];
-    }
-
     public function saveRecord(Request $r, string $section, string $code)
     {
         $this->guard($r);
         $fields = ['pages' => ['title', 'html'], 'people' => ['name', 'email', 'details'], 'programs' => ['name', 'level', 'year'], 'services' => ['name', 'description'], 'facebook' => ['title'], 'album' => ['alt']];
         abort_unless(isset($fields[$section]), 404);
-        $rules = ['revision' => 'required|integer|min:1'];
+        $new = $code==='new';
+        if ($new) $code='cms-'.Str::lower(Str::random(16));
+        $rules = ['revision' => 'required|integer|min:0'];
         foreach ($fields[$section] as $field) {
             $rules[$field] = match ($field) {
                 'html' => 'present|nullable|string|max:900000','email' => 'nullable|email|max:200','details' => 'present|nullable|string|max:20000','year' => 'required|integer|min:2400|max:2700','level' => 'required|in:bachelor,master,doctoral',default => 'required|string|max:'.($section==='facebook'?1500:200)
@@ -362,15 +354,18 @@ class FacultyController extends Controller
             $rules += ['position'=>'nullable|string|max:300','rank'=>'nullable|string|max:150','branch'=>'nullable|string|max:300'];
         }
         $data = $r->validate($rules);
-        $portrait = $section === 'people' ? $this->photo($r, 'portrait', true) : null;
+        $portrait = $section === 'people' ? $this->photo($r, 'portrait', true) : ($section==='album' ? $this->photo($r,'photo') : null);
         try {
-            DB::transaction(function () use ($r, $section, $code, $fields, $data, $portrait) {
+            DB::transaction(function () use ($r, $section, $code, $fields, $data, $portrait, $new) {
                 $row = DB::table('faculty_content')->where(compact('section', 'code'))->lockForUpdate()->first();
-                abort_unless($row && $row->revision == $data['revision'], 409, 'ข้อมูลถูกแก้ไขแล้ว');
-                $payload = json_decode($row->payload, true);
+                $preset = $section==='services' ? (FacultyStore::university()[$code] ?? null) : null;
+                if ($preset && !$row) abort_if(isset($this->store->map('removed_service')[$code]),409);
+                abort_unless(($row || $new || $preset) && ($row->revision ?? 0)==$data['revision'],409,'ข้อมูลถูกแก้ไขแล้ว');
+                $payload = $row ? json_decode($row->payload,true) : ($preset ?? ['id'=>$code]);
                 foreach ($fields[$section] as $field) {
                     $payload[$field] = $data[$field] ?? null;
                 }
+                $this->extraFields($r,$section,$code,$payload,$new,$portrait);
                 if ($section === 'programs' && $r->has('programForm')) {
                     ProgramEditor::save($r, $code, $payload);
                 }
@@ -401,7 +396,7 @@ class FacultyController extends Controller
                     if ($portrait) {
                         $mediaCode = 'portrait-'.$code;
                         DB::table('faculty_media')->updateOrInsert(['code' => $mediaCode], ['path' => $portrait, 'mime' => 'image/webp']);
-                        $payload['image'] = $this->store->endpoint('media/'.$mediaCode).'?v='.($row->revision + 1);
+                        $payload['image'] = $this->store->endpoint('media/'.$mediaCode).'?v='.($data['revision'] + 1);
                     } elseif ($r->boolean('removePortrait')) {
                         DB::table('faculty_media')->where('code', 'portrait-'.$code)->delete();
                         $payload['image'] = null;
@@ -410,8 +405,10 @@ class FacultyController extends Controller
                 if ($section === 'facebook') {
                     $payload['customTitle'] = true;
                 }
-                DB::table('faculty_content')->where('id', $row->id)->update(['payload' => json_encode($payload, JSON_UNESCAPED_UNICODE), 'revision' => $row->revision + 1, 'updated_at' => now()]);
-                DB::table('faculty_audit')->insert(['action' => 'edit', 'target' => $section.'/'.$code, 'at' => now()]);
+                $values=['payload'=>json_encode($payload,JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), 'revision'=>$data['revision']+1,'updated_at'=>now()];
+                if ($row) DB::table('faculty_content')->where('id',$row->id)->update($values);
+                else DB::table('faculty_content')->insert(compact('section','code')+$values+['created_at'=>now()]);
+                $this->auditChange($new?'create':'edit',$section.'/'.$code);
             });
         } catch (\Throwable $e) {
             if ($portrait) {
@@ -426,9 +423,10 @@ class FacultyController extends Controller
     {
         $this->guard($r);
         $d = $r->validate(['hidden' => 'required|boolean']);
-        DB::transaction(function () use ($code, $d) {
+        DB::transaction(function () use ($r,$code, $d) {
             $row = DB::table('faculty_content')->where('section', 'facebook')->where('code', $code)->lockForUpdate()->first();
             abort_unless($row, 404);
+            abort_if($r->has('revision') && $r->integer('revision')!=$row->revision,409,'ข้อมูลถูกแก้ไขแล้ว');
             $p = json_decode($row->payload, true);
             $p['hidden'] = $d['hidden'];
             DB::table('faculty_content')->where('id',$row->id)->update(['payload' => json_encode($p), 'revision' => $row->revision + 1]);

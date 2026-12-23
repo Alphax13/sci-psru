@@ -1,4 +1,5 @@
 import { T } from "@/components/language";
+import { UniversityServices } from "@/components/university-services";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getPublicationConfig } from "@/config/publication";
@@ -104,6 +105,7 @@ export default async function ServicesPage() {
           })}
         </ul>
       </section>
+      <UniversityServices />
       <section
         className="services-documents"
         aria-labelledby="documents-title"

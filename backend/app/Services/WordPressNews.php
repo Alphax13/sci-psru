@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
@@ -14,6 +15,35 @@ class WordPressNews
     private const ORIGIN = 'https://science.psru.ac.th';
 
     public function read(): array
+    {
+        $archive = $this->archive();
+        if (!$archive['items']) return $archive;
+        $excluded=DB::table('faculty_content')->where('section','removed_category')->pluck('code')->flip();
+        $names=DB::table('faculty_categories')->pluck('name','id');
+        $overrides = DB::table('faculty_content')->where('section','wp_override')->get()->keyBy('code');
+        $items = [];
+        foreach ($archive['items'] as $item) {
+            $row = $overrides->get((string)$item['id']);
+            if ($row) {
+                $data = json_decode($row->payload,true);
+                if (!empty($data['removed'])) continue;
+                $item = array_merge($item, $data);
+            }
+            $categories = [];
+            foreach ($item['categories'] as $category) {
+                $id=$category['id'];
+                if ($excluded->has($id)) continue;
+                $category['name']=$names->get($id,$category['name']);
+                $categories[]=$category;
+            }
+            $item['categories']=$categories;
+            $items[] = $item;
+        }
+        $archive['items'] = $items;
+        return $archive;
+    }
+
+    private function archive(): array
     {
         $empty = ['items' => [], 'checkedAt' => null, 'message' => null];
         if (! config('faculty.wordpress_enabled')) {

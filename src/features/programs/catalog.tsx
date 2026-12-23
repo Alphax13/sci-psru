@@ -1,3 +1,4 @@
+import { programHref } from "@/features/programs/href";
 import { T, SearchInput } from "@/components/language";
 import Link from "next/link";
 import {
@@ -8,7 +9,6 @@ import {
   SearchX,
   Info,
   CalendarDays,
-  Clock3,
 } from "lucide-react";
 import { programLevels } from "@/config/program-labels";
 import { programsHref, type ProgramQuery } from "./query";
@@ -25,7 +25,7 @@ export function ProgramCard({ program }: { program: ProgramDetails }) {
         </span>
       </div>
       <h2>
-        <Link href={`/programs/${program.slug}`}>{program.name}</Link>
+        <Link href={programHref(program.slug)}>{program.name}</Link>
       </h2>
       <p className="catalog-year">
         <CalendarDays size={16} aria-hidden="true" />
@@ -35,14 +35,7 @@ export function ProgramCard({ program }: { program: ProgramDetails }) {
         <p className="catalog-excerpt">{program.overview}</p>
       )}
       <div className="catalog-card-bottom">
-        <p>
-          <Clock3 size={15} aria-hidden="true" />
-          <T text="สถานะรับสมัคร: รอยืนยัน" />
-        </p>
-        <Link
-          className="catalog-detail-link"
-          href={`/programs/${program.slug}`}
-        >
+        <Link className="catalog-detail-link" href={programHref(program.slug)}>
           <T text="ดูรายละเอียด" />
           <ArrowRight size={17} aria-hidden="true" />
         </Link>

@@ -12,6 +12,7 @@ export type Change = {
     category: string;
     ext: string;
     size: number;
+    removed?: boolean;
     published: boolean;
   };
 };
@@ -40,6 +41,10 @@ export function catalog(
     }),
   );
   for (const { code, revision, data } of changes) {
+    if (data.removed) {
+      rows.delete(code);
+      continue;
+    }
     const old = rows.get(code);
     rows.set(code, {
       ...data,

@@ -149,7 +149,7 @@ test("homepage view-all and header open the local archive, removed service stays
       .getByRole("link", { name: "ข่าวสาร", exact: true }),
   ).toHaveAttribute("aria-current", "page");
   await page.goto("/");
-  await expect(page.locator(".smart-card")).toHaveCount(5);
+  await expect(page.locator(".smart-card")).toHaveCount(9);
   await expect(
     page.getByRole("heading", { name: "Cleanliness Report", exact: true }),
   ).toHaveCount(0);

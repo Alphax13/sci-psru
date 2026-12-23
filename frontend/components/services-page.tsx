@@ -1,5 +1,6 @@
 "use client";
 import { T } from "@/components/language";
+import { UniversityServices } from "@/components/university-services";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -29,7 +30,8 @@ const icons = {
 };
 
 export default function Services() {
-  const directory = useSite().services as ContentResult<SmartService>;
+  const state = useSite();
+  const directory = state.services as ContentResult<SmartService>;
   const { data: documents } = useApi<PublicTqfResult>("/tqf", {
     state: "unavailable",
     items: [],
@@ -100,6 +102,7 @@ export default function Services() {
           })}
         </ul>
       </section>
+      <UniversityServices items={state.universityServices} />
       <section
         className="services-documents"
         aria-labelledby="documents-title"

@@ -99,9 +99,7 @@ test("detail links are local and source/career/PDF references match verified evi
   await expect(
     page.getByRole("link", { name: "ตรวจสอบการรับสมัคร", exact: true }),
   ).toHaveAttribute("href", "https://reg.psru.ac.th/");
-  await expect(page.locator(".program-facts")).toContainText(
-    "รอยืนยันจากประกาศล่าสุด",
-  );
+  await expect(page.locator(".program-facts")).not.toContainText(/สถานะรับสมัคร|รอยืนยัน/);
 });
 test("conflicting public health document and absent graduate sources never claim verified content", async ({
   page,

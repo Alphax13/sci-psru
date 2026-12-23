@@ -32,7 +32,16 @@ export function DownloadAdmin({
     e.preventDefault();
     const button = (e.nativeEvent as SubmitEvent).submitter;
     const remove = button?.getAttribute("name") === "remove";
-    if (remove && !confirm("ลบไฟล์ “" + editing?.title + "” อย่างถาวรหรือไม่"))
+    if (
+      remove &&
+      !confirm(
+        editing?.code.length === 20
+          ? "ลบรายการ “" +
+              editing.title +
+              "” จากเว็บไซต์นี้หรือไม่? ไฟล์ต้นฉบับยังเปิดได้ด้วยลิงก์เดิม"
+          : "ลบไฟล์ “" + editing?.title + "” อย่างถาวรหรือไม่",
+      )
+    )
       return;
     const body = new FormData(e.currentTarget);
     if (remove) {
@@ -141,7 +150,7 @@ export function DownloadAdmin({
             >
               ยกเลิก
             </button>
-            {editing?.code.length === 36 && (
+            {editing && (save || editing.code.length === 36) && (
               <button disabled={busy} name="remove" formNoValidate>
                 <Trash2 size={16} />
                 ลบไฟล์

@@ -27,6 +27,8 @@ Route::prefix('api/v1')->group(function () {
     Route::get('admin', [FacultyController::class, 'admin']);
     Route::post('admin/news', [FacultyController::class, 'saveArticle']);
     Route::get('admin/news/{id}/image', [FacultyController::class, 'previewImage'])->whereNumber('id');
+    Route::post('admin/remove/{section}/{code}', [FacultyController::class,'removeRecord']);
+    Route::post('admin/wordpress/{code}', [FacultyController::class,'wordpressChange'])->where('code','-[1-9][0-9]{0,16}');
     Route::post('admin/categories', [FacultyController::class, 'saveCategory']);
     Route::post('admin/content/{section}/{code}', [FacultyController::class, 'saveRecord']);
     Route::post('admin/facebook/{code}/visibility', [FacultyController::class, 'toggle']);

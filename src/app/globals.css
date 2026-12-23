@@ -1285,9 +1285,6 @@ address svg {
   .program-card p {
     font-size: 11px;
   }
-  .program-card-bottom > span {
-    font-size: 9px;
-  }
   .research-grid {
     grid-template-columns: 1fr;
     gap: 32px;

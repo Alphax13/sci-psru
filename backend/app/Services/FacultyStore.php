@@ -27,7 +27,32 @@ class FacultyStore
 
     public function rows(string $section): array
     {
-        return DB::table('faculty_content')->where('section', $section)->orderBy('id')->get()->map(fn ($r) => ['code' => $r->code, 'data' => json_decode($r->payload, true, 512, JSON_THROW_ON_ERROR), 'revision' => $r->revision])->all();
+        $rows = DB::table('faculty_content')->where('section', $section)->orderBy('id')->get()->map(fn ($r) => ['code' => $r->code, 'data' => json_decode($r->payload, true, 512, JSON_THROW_ON_ERROR), 'revision' => $r->revision])->all();
+        if ($section === 'services') {
+            $existing = array_column($rows, 'code');
+            $deleted = $this->map('removed_service');
+            foreach (self::university() as $code => $data) {
+                if (!in_array($code, $existing, true) && !isset($deleted[$code])) {
+                    $rows[] = compact('code','data') + ['revision'=>0];
+                }
+            }
+        }
+        return $rows;
+    }
+
+    public static function university(): array
+    {
+        $items = [
+            'imis'=>['IMIS','https://imis.psru.ac.th/main/login.php'],
+            'edoc'=>['e-Document','http://edoc.psru.ac.th/e-document3/e-document/loging.php'],
+            'digidocs'=>['DIGIDOCS','https://digidocs.psru.ac.th/index.php'],
+            'assess'=>['ระบบประเมินการสอนออนไลน์','https://assess.psru.ac.th/'],
+        ];
+        $out = [];
+        foreach ($items as $id=>[$name,$url]) {
+            $out[$id] = compact('id','name','url') + ['description'=>parse_url($url, PHP_URL_HOST),'university'=>true];
+        }
+        return $out;
     }
 
     public function map(string $section): array
@@ -154,22 +179,27 @@ class FacultyStore
         $base = json_decode(DB::table('faculty_settings')->where('name', 'baseline')->value('payload') ?? 'null', true);
         abort_unless(is_array($base), 503, 'Faculty data unavailable');
         $programs = array_column(ProgramEditor::rows($this), 'data', 'code');
-        $base['programs']['items'] = array_map(fn ($p)=>array_merge($p, $programs[$p['id']] ?? []), $base['programs']['items']);
-        foreach (['personnel' => 'people', 'album' => 'album', 'services' => 'services'] as $key => $section) {
-            $current = $this->map($section);
-            $items = array_map(fn ($item) => array_merge($item, $current[(string) $item['id']] ?? []), $base[$key]['items']);
-            $base[$key]['items'] = $items;
+        foreach (['programs'=>'programs','personnel'=>'people','album'=>'album','services'=>'services','pages'=>'pages'] as $key=>$section) {
+            $list = $key === 'pages' ? 'pages' : 'items';
+            $defaults = array_column($base[$key][$list], null, 'id');
+            $records = $section === 'programs' ? $programs : $this->map($section);
+            $base[$key][$list] = [];
+            foreach ($records as $id=>$record) {
+                $base[$key][$list][] = array_merge($defaults[$id] ?? [], $record);
+            }
         }
+        $base['universityServices'] = array_values(array_filter($base['services']['items'], fn($s)=>!empty($s['university'])));
+        $base['services']['items'] = array_values(array_filter($base['services']['items'], fn($s)=>empty($s['university'])));
         $base['downloads'] = [];
         foreach ($this->rows('downloads') as $row) {
-            if ($row['data']['published']) {
+            if (!empty($row['data']['removed'])) {
+                $base['downloads'][] = $row;
+            } elseif ($row['data']['published']) {
                 $base['downloads'][] = $row;
             } elseif (strlen($row['code']) === 20) {
                 $base['downloads'][] = ['code'=>$row['code'], 'revision'=>0, 'data'=>['published'=>false,'category'=>'','title'=>'','ext'=>'','size'=>0]];
             }
         }
-        $current = $this->map('pages');
-        $base['pages']['pages'] = array_map(fn ($p) => array_merge($p, $current[(string) $p['id']] ?? []), $base['pages']['pages']);
         $base['news'] = $this->news([], 24);
         $base['researchNews'] = $this->news(['category' => 7], 24);
         $base['categories'] = $this->publicCategories();
