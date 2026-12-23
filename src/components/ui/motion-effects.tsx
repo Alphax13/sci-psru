@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useAnimate } from "motion/react-mini";
 import { hover, inView } from "motion";
 import Lenis from "lenis";
+import { bindCardLight } from "./card-light";
 
 const revealSelector = [
   "main .hero-copy",
@@ -42,6 +43,7 @@ function RouteMotion() {
         !location.pathname.startsWith("/admin") &&
         matchMedia("(any-pointer: fine)").matches
       ) {
+        disposers.push(bindCardLight());
         const scroll = new Lenis({
           autoRaf: true,
           lerp: 0.145,

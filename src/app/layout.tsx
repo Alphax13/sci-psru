@@ -7,6 +7,7 @@ import "@fontsource-variable/noto-sans-thai";
 import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 import "./home-refresh.css";
+import "./card-light.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MotionEffects } from "@/components/ui/motion-effects";
