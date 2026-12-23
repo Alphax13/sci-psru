@@ -88,7 +88,7 @@ export function ExtraFields({
             d.url || (row.code === "new" ? "" : site.smartUrl),
           )}
         />
-        <small>ใช้ HTTPS ของมหาวิทยาลัย ยกเว้นลิงก์ e-Document เดิม</small>
+        <small>ใช้ HTTPS ได้ทั้งเว็บไซต์มหาวิทยาลัยและเว็บไซต์ภายนอก ยกเว้น e-Document ให้ใช้ http://edoc.psru.ac.th/ เท่านั้น</small>
       </label>
     );
   if (section === "facebook")

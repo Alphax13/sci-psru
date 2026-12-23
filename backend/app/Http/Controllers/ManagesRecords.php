@@ -132,11 +132,14 @@ trait ManagesRecords
         if ($section==='services' && ($new || $r->filled('url'))) {
             $url = $r->validate(['url'=>'required|url:http,https|max:1500'])['url'];
             $parts = parse_url($url);
-            $official = str_ends_with(strtolower($parts['host'] ?? ''),'.psru.ac.th') || ($parts['host'] ?? '')==='psru.ac.th';
-            abort_unless($official && !isset($parts['user']) && !isset($parts['port']) && !str_contains($url,'\\') &&
-                ($parts['scheme']==='https' || $url===FacultyStore::university()['edoc']['url']),422,'ใช้ลิงก์ HTTPS ของมหาวิทยาลัย หรือที่อยู่ e-Document ที่กำหนด');
+            $host = strtolower($parts['host'] ?? '');
+            abort_if($host==='' || isset($parts['user']) || isset($parts['port']) || str_contains($url,'\\'),
+                422,'กรุณาใช้ลิงก์ที่ไม่มีข้อมูลผู้ใช้ หมายเลขพอร์ต หรือเครื่องหมายแบ็กสแลช');
+            $edoc = $host===parse_url(FacultyStore::university()['edoc']['url'], PHP_URL_HOST);
+            abort_unless(strtolower($parts['scheme'])===($edoc ? 'http' : 'https'),422,
+                $edoc ? 'กรุณาใช้ http://edoc.psru.ac.th/ สำหรับ e-Document' : 'กรุณาใช้ HTTPS ยกเว้น e-Document ที่ edoc.psru.ac.th');
             $payload['url']=$url;
-            $payload['university']=($parts['host'] !== 'sciplatform.psru.ac.th');
+            $payload['university']=($host !== 'sciplatform.psru.ac.th');
         }
         if ($section==='facebook' && ($new || $r->filled('permalink'))) {
             $url = $r->validate(['permalink'=>'required|url:https|max:1500'])['permalink'];

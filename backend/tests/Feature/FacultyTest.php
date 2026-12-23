@@ -104,9 +104,12 @@ class FacultyTest extends TestCase
         $this->postJson('/api/v1/admin/remove/pages/131',['revision'=>1])->assertUnauthorized();
         $this->admin();
         $this->postJson('/api/v1/admin/remove/audit/1',['revision'=>0])->assertNotFound();
-        $this->postJson('/api/v1/admin/content/services/new',['revision'=>0,'url'=>'https://example.org','name'=>'test','description'=>'test'])->assertUnprocessable();
+        foreach (['http://example.org','http://edoc.psru.ac.th.example.org','https://edoc.psru.ac.th/',
+            'https://user@example.org','https://example.org:444','javascript:alert(1)'] as $url) {
+            $this->postJson('/api/v1/admin/content/services/new',['revision'=>0,'url'=>$url,'name'=>'test','description'=>'test'])->assertUnprocessable();
+        }
         foreach ([
-            'services'=>['name'=>'test','description'=>'test','url'=>'https://reg.psru.ac.th/'],
+            'services'=>['name'=>'test','description'=>'test','url'=>'https://example.org/'],
             'people'=>['name'=>'test','details'=>'test','group'=>'support','unit'=>'test','position'=>'test','structuredRole'=>1],
             'programs'=>['name'=>'test','level'=>'master','year'=>2569,'programForm'=>1,'url'=>'https://reg.psru.ac.th/'],
             'pages'=>['title'=>'test','html'=>'<p>hello</p>'],
@@ -119,10 +122,12 @@ class FacultyTest extends TestCase
             unset($fields['photo']);
             $label=array_key_first($fields);
             $fields[$label]='changed';
+            if ($section==='services') $fields['url']='http://edoc.psru.ac.th/login?lang=th';
             $this->postJson($path.$code,['revision'=>1]+$fields)->assertOk();
             $list=['services'=>'universityServices','pages'=>'pages.pages','people'=>'personnel.items'][$section] ?? $section.'.items';
             $items=$this->getJson('/api/v1/site')->assertOk()->json($list);
             $this->assertSame('changed',collect($items)->firstWhere('id',$code)[$label],$section);
+            if ($section==='services') $this->assertSame($fields['url'],collect($items)->firstWhere('id',$code)['url']);
             $delete='/api/v1/admin/remove/'.$section.'/'.$code;
             $this->postJson($delete,['revision'=>1])->assertConflict();
             $this->postJson($delete,['revision'=>2])->assertOk();
